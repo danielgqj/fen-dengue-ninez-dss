@@ -1,19 +1,982 @@
 [
   {
-    "ubigeo": "200101",
-    "departamento": "Piura",
-    "distrito": "Piura",
-    "se": "2026-W51",
-    "casos_domicilio": 140,
-    "pct_geo_domicilio": 0.68,
-    "colegios_afectados": 4,
-    "uci_ocupacion_pct": 0.85,
-    "lluvia_anomalia_mm": 42.0,
-    "ipi": 0.84,
+    "ubigeo": "200601",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "SULLANA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 230,
+    "casos_ref": 14,
+    "pct_geo_domicilio": 0.943,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 165,
-      "regular_6s": 240,
-      "malo_6s": 365
+      "bueno_6s": 264,
+      "regular_6s": 345,
+      "malo_6s": 483
+    }
+  },
+  {
+    "ubigeo": "200115",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "VEINTISEIS DE OCTUBRE",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 159,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.994,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 183,
+      "regular_6s": 238,
+      "malo_6s": 334
+    }
+  },
+  {
+    "ubigeo": "200104",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "CASTILLA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 151,
+    "casos_ref": 18,
+    "pct_geo_domicilio": 0.893,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 174,
+      "regular_6s": 226,
+      "malo_6s": 317
+    }
+  },
+  {
+    "ubigeo": "200101",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "PIURA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 119,
+    "casos_ref": 16,
+    "pct_geo_domicilio": 0.881,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 137,
+      "regular_6s": 178,
+      "malo_6s": 250
+    }
+  },
+  {
+    "ubigeo": "200401",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "CHULUCANAS",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 79,
+    "casos_ref": 17,
+    "pct_geo_domicilio": 0.823,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 91,
+      "regular_6s": 118,
+      "malo_6s": 166
+    }
+  },
+  {
+    "ubigeo": "200114",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "TAMBO GRANDE",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 75,
+    "casos_ref": 52,
+    "pct_geo_domicilio": 0.591,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 86,
+      "regular_6s": 112,
+      "malo_6s": 158
+    }
+  },
+  {
+    "ubigeo": "200701",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "PARIÑAS",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 72,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 83,
+      "regular_6s": 108,
+      "malo_6s": 151
+    }
+  },
+  {
+    "ubigeo": "200501",
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "PAITA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 66,
+    "casos_ref": 30,
+    "pct_geo_domicilio": 0.688,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 76,
+      "regular_6s": 99,
+      "malo_6s": 139
+    }
+  },
+  {
+    "ubigeo": "200602",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "BELLAVISTA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 62,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 71,
+      "regular_6s": 93,
+      "malo_6s": 130
+    }
+  },
+  {
+    "ubigeo": "200105",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "CATACAOS",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 56,
+    "casos_ref": 27,
+    "pct_geo_domicilio": 0.675,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 64,
+      "regular_6s": 84,
+      "malo_6s": 118
+    }
+  },
+  {
+    "ubigeo": "200109",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "LA ARENA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 44,
+    "casos_ref": 22,
+    "pct_geo_domicilio": 0.667,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 51,
+      "regular_6s": 66,
+      "malo_6s": 92
+    }
+  },
+  {
+    "ubigeo": "200407",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "SAN JUAN DE BIGOTE",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 38,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.974,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 44,
+      "regular_6s": 57,
+      "malo_6s": 80
+    }
+  },
+  {
+    "ubigeo": "200107",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "CURA MORI",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 25,
+    "casos_ref": 24,
+    "pct_geo_domicilio": 0.51,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 29,
+      "regular_6s": 38,
+      "malo_6s": 52
+    }
+  },
+  {
+    "ubigeo": "200404",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "LA MATANZA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 22,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.957,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 25,
+      "regular_6s": 33,
+      "malo_6s": 46
+    }
+  },
+  {
+    "ubigeo": "200606",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "MIGUEL CHECA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 20,
+    "casos_ref": 11,
+    "pct_geo_domicilio": 0.645,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 23,
+      "regular_6s": 30,
+      "malo_6s": 42
+    }
+  },
+  {
+    "ubigeo": "200111",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "LAS LOMAS",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 18,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 21,
+      "regular_6s": 27,
+      "malo_6s": 38
+    }
+  },
+  {
+    "ubigeo": "200402",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "BUENOS AIRES",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 17,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 20,
+      "regular_6s": 26,
+      "malo_6s": 36
+    }
+  },
+  {
+    "ubigeo": "200801",
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "SECHURA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 16,
+    "casos_ref": 6,
+    "pct_geo_domicilio": 0.727,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 18,
+      "regular_6s": 24,
+      "malo_6s": 34
+    }
+  },
+  {
+    "ubigeo": "200406",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "SALITRAL",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 15,
+    "casos_ref": 3,
+    "pct_geo_domicilio": 0.833,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 17,
+      "regular_6s": 22,
+      "malo_6s": 32
+    }
+  },
+  {
+    "ubigeo": "200705",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "LOS ORGANOS",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 13,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 15,
+      "regular_6s": 20,
+      "malo_6s": 27
+    }
+  },
+  {
+    "ubigeo": "200210",
+    "departamento": "PIURA",
+    "provincia": "AYABACA",
+    "distrito": "SUYO",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 10,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 12,
+      "regular_6s": 15,
+      "malo_6s": 21
+    }
+  },
+  {
+    "ubigeo": "200608",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "SALITRAL",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 10,
+    "casos_ref": 9,
+    "pct_geo_domicilio": 0.526,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 12,
+      "regular_6s": 15,
+      "malo_6s": 21
+    }
+  },
+  {
+    "ubigeo": "200504",
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "COLAN",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 9,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 10,
+      "regular_6s": 14,
+      "malo_6s": 19
+    }
+  },
+  {
+    "ubigeo": "200110",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "LA UNION",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 9,
+    "casos_ref": 55,
+    "pct_geo_domicilio": 0.141,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 10,
+      "regular_6s": 14,
+      "malo_6s": 19
+    }
+  },
+  {
+    "ubigeo": "200706",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "MANCORA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 8,
+    "casos_ref": 7,
+    "pct_geo_domicilio": 0.533,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 9,
+      "regular_6s": 12,
+      "malo_6s": 17
+    }
+  },
+  {
+    "ubigeo": "200207",
+    "departamento": "PIURA",
+    "provincia": "AYABACA",
+    "distrito": "PAIMAS",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 8,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 9,
+      "regular_6s": 12,
+      "malo_6s": 17
+    }
+  },
+  {
+    "ubigeo": "200505",
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "LA HUACA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 6,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.857,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 7,
+      "regular_6s": 9,
+      "malo_6s": 13
+    }
+  },
+  {
+    "ubigeo": "200605",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "MARCAVELICA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 5,
+    "casos_ref": 7,
+    "pct_geo_domicilio": 0.417,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 6,
+      "regular_6s": 8,
+      "malo_6s": 10
+    }
+  },
+  {
+    "ubigeo": "200607",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "QUERECOTILLO",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 5,
+    "casos_ref": 5,
+    "pct_geo_domicilio": 0.5,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 6,
+      "regular_6s": 8,
+      "malo_6s": 10
+    }
+  },
+  {
+    "ubigeo": "200301",
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "HUANCABAMBA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 5,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 6,
+      "regular_6s": 8,
+      "malo_6s": 10
+    }
+  },
+  {
+    "ubigeo": "200803",
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "BERNAL",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 5,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 6,
+      "regular_6s": 8,
+      "malo_6s": 10
+    }
+  },
+  {
+    "ubigeo": "200405",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "MORROPON",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 3,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 3,
+      "regular_6s": 4,
+      "malo_6s": 6
+    }
+  },
+  {
+    "ubigeo": "200804",
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "CRISTO NOS VALGA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 3,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 3,
+      "regular_6s": 4,
+      "malo_6s": 6
+    }
+  },
+  {
+    "ubigeo": "200502",
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "AMOTAPE",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 3,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 3,
+      "regular_6s": 4,
+      "malo_6s": 6
+    }
+  },
+  {
+    "ubigeo": "200202",
+    "departamento": "PIURA",
+    "provincia": "AYABACA",
+    "distrito": "FRIAS",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 2,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 2,
+      "regular_6s": 3,
+      "malo_6s": 4
+    }
+  },
+  {
+    "ubigeo": "200108",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "EL TALLAN",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 8,
+    "pct_geo_domicilio": 0.111,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200307",
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "SONDOR",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200308",
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "SONDORILLO",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200206",
+    "departamento": "PIURA",
+    "provincia": "AYABACA",
+    "distrito": "PACAIPAMPA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200703",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "LA BREA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 4,
+    "pct_geo_domicilio": 0.2,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200704",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "LOBITOS",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200806",
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "RINCONADA LLICUAR",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200306",
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "SAN MIGUEL DE EL FAIQUE",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200302",
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "CANCHAQUE",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200408",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "SANTA CATALINA DE MOSSA",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200603",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "IGNACIO ESCUDERO",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 8,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200507",
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "VICHAYAL",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200604",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "LANCONES",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 6,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200702",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "EL ALTO",
+    "se": "2026-12-06..2026-12-12",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 4,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
     }
   }
 ]

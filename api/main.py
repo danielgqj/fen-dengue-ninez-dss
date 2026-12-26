@@ -62,7 +62,7 @@ def get_mapa():
         raw_ubigeo = props.get("ubigeo") or props.get("UBIGEO") or ""
         ubigeo = _clean_str(raw_ubigeo).zfill(6)
 
-        distrito = _clean_str(props.get("nomdist") or props.get("distrito") or ubigeo)
+        distrito = _clean_str(props.get("nombdist") or props.get("distrito") or ubigeo)
         provincia = _clean_str(props.get("nombprov") or props.get("provincia") or "")
         departamento = _clean_str(props.get("nombdep") or props.get("departamento") or "")
 

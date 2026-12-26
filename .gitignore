@@ -160,3 +160,4 @@ data/raw/
 *.zip
 .env
 .venv/
+scripts/**/.cache/
