@@ -1,0 +1,25 @@
+{
+  "ipi_weights": {
+    "dengue_incidencia": 0.35,
+    "colegios_afectados": 0.25,
+    "deficit_uci_distancia": 0.25,
+    "riesgo_lluvia_fen": 0.15
+  },
+  "scenarios": {
+    "bueno": {
+      "label": "Con intervención",
+      "growth_multiplier": 0.75,
+      "horizon_weeks": 6
+    },
+    "regular": {
+      "label": "Tendencia actual",
+      "growth_multiplier": 1.0,
+      "horizon_weeks": 6
+    },
+    "malo": {
+      "label": "Sin intervención + FEN",
+      "growth_multiplier": 1.35,
+      "horizon_weeks": 6
+    }
+  }
+}
