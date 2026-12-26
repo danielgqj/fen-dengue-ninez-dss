@@ -1,0 +1,31 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { display: flex; height: 100vh; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; }
+#sidebar {
+  width: 320px;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+.subtitle { font-size: 0.85rem; color: #64748b; }
+label { font-size: 0.85rem; font-weight: 600; }
+select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.9rem;
+}
+.card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.card h3 { font-size: 1rem; margin-bottom: 6px; }
+.metric { font-size: 0.85rem; margin: 4px 0; }
+.alert { color: #b45309; font-weight: 600; }
+#map { flex: 1; }
