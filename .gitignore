@@ -161,3 +161,7 @@ data/raw/
 .env
 .venv/
 scripts/**/.cache/
+!scripts/dge_cdp/.cache/
+!scripts/dge_cdp/.cache/dge_2026/
+!scripts/dge_cdp/.cache/dge_2026/*.json
+!data/geo/distritos_peru_simp.geojson
