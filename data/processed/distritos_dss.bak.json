@@ -1,0 +1,2502 @@
+[
+  {
+    "ubigeo": "200601",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "SULLANA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 230,
+    "casos_ref": 14,
+    "pct_geo_domicilio": 0.943,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 264,
+      "regular_6s": 345,
+      "malo_6s": 483
+    }
+  },
+  {
+    "ubigeo": "200115",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "VEINTISEIS DE OCTUBRE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 159,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.994,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 183,
+      "regular_6s": 238,
+      "malo_6s": 334
+    }
+  },
+  {
+    "ubigeo": "200104",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "CASTILLA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 151,
+    "casos_ref": 18,
+    "pct_geo_domicilio": 0.893,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 174,
+      "regular_6s": 226,
+      "malo_6s": 317
+    }
+  },
+  {
+    "ubigeo": "200101",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "PIURA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 119,
+    "casos_ref": 16,
+    "pct_geo_domicilio": 0.881,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 137,
+      "regular_6s": 178,
+      "malo_6s": 250
+    }
+  },
+  {
+    "ubigeo": "160201",
+    "departamento": "LORETO",
+    "provincia": "ALTO AMAZONAS",
+    "distrito": "YURIMAGUAS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 117,
+    "casos_ref": 45,
+    "pct_geo_domicilio": 0.722,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 135,
+      "regular_6s": 176,
+      "malo_6s": 246
+    }
+  },
+  {
+    "ubigeo": "200401",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "CHULUCANAS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 79,
+    "casos_ref": 17,
+    "pct_geo_domicilio": 0.823,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 91,
+      "regular_6s": 118,
+      "malo_6s": 166
+    }
+  },
+  {
+    "ubigeo": "240101",
+    "departamento": "TUMBES",
+    "provincia": "TUMBES",
+    "distrito": "TUMBES",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 76,
+    "casos_ref": 91,
+    "pct_geo_domicilio": 0.455,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 87,
+      "regular_6s": 114,
+      "malo_6s": 160
+    }
+  },
+  {
+    "ubigeo": "200114",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "TAMBO GRANDE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 75,
+    "casos_ref": 52,
+    "pct_geo_domicilio": 0.591,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 86,
+      "regular_6s": 112,
+      "malo_6s": 158
+    }
+  },
+  {
+    "ubigeo": "200701",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "PARIÑAS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 72,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 83,
+      "regular_6s": 108,
+      "malo_6s": 151
+    }
+  },
+  {
+    "ubigeo": "140112",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "PIMENTEL",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 70,
+    "casos_ref": 5,
+    "pct_geo_domicilio": 0.933,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 80,
+      "regular_6s": 105,
+      "malo_6s": 147
+    }
+  },
+  {
+    "ubigeo": "200501",
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "PAITA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 66,
+    "casos_ref": 30,
+    "pct_geo_domicilio": 0.688,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 76,
+      "regular_6s": 99,
+      "malo_6s": 139
+    }
+  },
+  {
+    "ubigeo": "200602",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "BELLAVISTA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 62,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 71,
+      "regular_6s": 93,
+      "malo_6s": 130
+    }
+  },
+  {
+    "ubigeo": "140201",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "FERREÑAFE",
+    "distrito": "FERREÑAFE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 62,
+    "casos_ref": 33,
+    "pct_geo_domicilio": 0.653,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 71,
+      "regular_6s": 93,
+      "malo_6s": 130
+    }
+  },
+  {
+    "ubigeo": "160113",
+    "departamento": "LORETO",
+    "provincia": "MAYNAS",
+    "distrito": "SAN JUAN BAUTISTA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 58,
+    "casos_ref": 49,
+    "pct_geo_domicilio": 0.542,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 67,
+      "regular_6s": 87,
+      "malo_6s": 122
+    }
+  },
+  {
+    "ubigeo": "200105",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "CATACAOS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 56,
+    "casos_ref": 27,
+    "pct_geo_domicilio": 0.675,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 64,
+      "regular_6s": 84,
+      "malo_6s": 118
+    }
+  },
+  {
+    "ubigeo": "140106",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "LA VICTORIA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 49,
+    "casos_ref": 41,
+    "pct_geo_domicilio": 0.544,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 56,
+      "regular_6s": 74,
+      "malo_6s": 103
+    }
+  },
+  {
+    "ubigeo": "140101",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "CHICLAYO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 46,
+    "casos_ref": 200,
+    "pct_geo_domicilio": 0.187,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 53,
+      "regular_6s": 69,
+      "malo_6s": 97
+    }
+  },
+  {
+    "ubigeo": "200109",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "LA ARENA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 44,
+    "casos_ref": 22,
+    "pct_geo_domicilio": 0.667,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 51,
+      "regular_6s": 66,
+      "malo_6s": 92
+    }
+  },
+  {
+    "ubigeo": "240301",
+    "departamento": "TUMBES",
+    "provincia": "ZARUMILLA",
+    "distrito": "ZARUMILLA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 44,
+    "casos_ref": 8,
+    "pct_geo_domicilio": 0.846,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 51,
+      "regular_6s": 66,
+      "malo_6s": 92
+    }
+  },
+  {
+    "ubigeo": "160206",
+    "departamento": "LORETO",
+    "provincia": "ALTO AMAZONAS",
+    "distrito": "LAGUNAS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 44,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 51,
+      "regular_6s": 66,
+      "malo_6s": 92
+    }
+  },
+  {
+    "ubigeo": "200407",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "SAN JUAN DE BIGOTE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 38,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.974,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 44,
+      "regular_6s": 57,
+      "malo_6s": 80
+    }
+  },
+  {
+    "ubigeo": "140117",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "PATAPO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 36,
+    "casos_ref": 23,
+    "pct_geo_domicilio": 0.61,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 41,
+      "regular_6s": 54,
+      "malo_6s": 76
+    }
+  },
+  {
+    "ubigeo": "160501",
+    "departamento": "LORETO",
+    "provincia": "REQUENA",
+    "distrito": "REQUENA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 32,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 37,
+      "regular_6s": 48,
+      "malo_6s": 67
+    }
+  },
+  {
+    "ubigeo": "140118",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "POMALCA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 29,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.935,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 33,
+      "regular_6s": 44,
+      "malo_6s": 61
+    }
+  },
+  {
+    "ubigeo": "200107",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "CURA MORI",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 25,
+    "casos_ref": 24,
+    "pct_geo_domicilio": 0.51,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 29,
+      "regular_6s": 38,
+      "malo_6s": 52
+    }
+  },
+  {
+    "ubigeo": "160701",
+    "departamento": "LORETO",
+    "provincia": "DATEM DEL MARAÑON",
+    "distrito": "BARRANCA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 24,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 28,
+      "regular_6s": 36,
+      "malo_6s": 50
+    }
+  },
+  {
+    "ubigeo": "240102",
+    "departamento": "TUMBES",
+    "provincia": "TUMBES",
+    "distrito": "CORRALES",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 24,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 28,
+      "regular_6s": 36,
+      "malo_6s": 50
+    }
+  },
+  {
+    "ubigeo": "200404",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "LA MATANZA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 22,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.957,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 25,
+      "regular_6s": 33,
+      "malo_6s": 46
+    }
+  },
+  {
+    "ubigeo": "160101",
+    "departamento": "LORETO",
+    "provincia": "MAYNAS",
+    "distrito": "IQUITOS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 21,
+    "casos_ref": 3,
+    "pct_geo_domicilio": 0.875,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 24,
+      "regular_6s": 32,
+      "malo_6s": 44
+    }
+  },
+  {
+    "ubigeo": "200606",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "MIGUEL CHECA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 20,
+    "casos_ref": 11,
+    "pct_geo_domicilio": 0.645,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 23,
+      "regular_6s": 30,
+      "malo_6s": 42
+    }
+  },
+  {
+    "ubigeo": "140120",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "TUMAN",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 19,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.95,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 22,
+      "regular_6s": 28,
+      "malo_6s": 40
+    }
+  },
+  {
+    "ubigeo": "200111",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "LAS LOMAS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 18,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 21,
+      "regular_6s": 27,
+      "malo_6s": 38
+    }
+  },
+  {
+    "ubigeo": "200402",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "BUENOS AIRES",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 17,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 20,
+      "regular_6s": 26,
+      "malo_6s": 36
+    }
+  },
+  {
+    "ubigeo": "240104",
+    "departamento": "TUMBES",
+    "provincia": "TUMBES",
+    "distrito": "PAMPAS DE HOSPITAL",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 16,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 18,
+      "regular_6s": 24,
+      "malo_6s": 34
+    }
+  },
+  {
+    "ubigeo": "200801",
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "SECHURA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 16,
+    "casos_ref": 6,
+    "pct_geo_domicilio": 0.727,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 18,
+      "regular_6s": 24,
+      "malo_6s": 34
+    }
+  },
+  {
+    "ubigeo": "010701",
+    "departamento": "AMAZONAS",
+    "provincia": "UTCUBAMBA",
+    "distrito": "BAGUA GRANDE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 15,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.938,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 17,
+      "regular_6s": 22,
+      "malo_6s": 32
+    }
+  },
+  {
+    "ubigeo": "200406",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "SALITRAL",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 15,
+    "casos_ref": 3,
+    "pct_geo_domicilio": 0.833,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 17,
+      "regular_6s": 22,
+      "malo_6s": 32
+    }
+  },
+  {
+    "ubigeo": "140303",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "LAMBAYEQUE",
+    "distrito": "ILLIMO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 14,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 16,
+      "regular_6s": 21,
+      "malo_6s": 29
+    }
+  },
+  {
+    "ubigeo": "010201",
+    "departamento": "AMAZONAS",
+    "provincia": "BAGUA",
+    "distrito": "BAGUA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 14,
+    "casos_ref": 5,
+    "pct_geo_domicilio": 0.737,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 16,
+      "regular_6s": 21,
+      "malo_6s": 29
+    }
+  },
+  {
+    "ubigeo": "240203",
+    "departamento": "TUMBES",
+    "provincia": "CONTRALMIRANTE VILLAR",
+    "distrito": "CANOAS DE PUNTA SAL",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 14,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.875,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 16,
+      "regular_6s": 21,
+      "malo_6s": 29
+    }
+  },
+  {
+    "ubigeo": "200705",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "LOS ORGANOS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 13,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 15,
+      "regular_6s": 20,
+      "malo_6s": 27
+    }
+  },
+  {
+    "ubigeo": "140110",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "OYOTUN",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 13,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 15,
+      "regular_6s": 20,
+      "malo_6s": 27
+    }
+  },
+  {
+    "ubigeo": "160606",
+    "departamento": "LORETO",
+    "provincia": "UCAYALI",
+    "distrito": "VARGAS GUERRA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 13,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 15,
+      "regular_6s": 20,
+      "malo_6s": 27
+    }
+  },
+  {
+    "ubigeo": "140108",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "MONSEFU",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 11,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 13,
+      "regular_6s": 16,
+      "malo_6s": 23
+    }
+  },
+  {
+    "ubigeo": "240201",
+    "departamento": "TUMBES",
+    "provincia": "CONTRALMIRANTE VILLAR",
+    "distrito": "ZORRITOS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 11,
+    "casos_ref": 7,
+    "pct_geo_domicilio": 0.611,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 13,
+      "regular_6s": 16,
+      "malo_6s": 23
+    }
+  },
+  {
+    "ubigeo": "140116",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "CAYALTI",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 11,
+    "casos_ref": 50,
+    "pct_geo_domicilio": 0.18,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 13,
+      "regular_6s": 16,
+      "malo_6s": 23
+    }
+  },
+  {
+    "ubigeo": "200608",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "SALITRAL",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 10,
+    "casos_ref": 9,
+    "pct_geo_domicilio": 0.526,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 12,
+      "regular_6s": 15,
+      "malo_6s": 21
+    }
+  },
+  {
+    "ubigeo": "140312",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "LAMBAYEQUE",
+    "distrito": "TUCUME",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 10,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 12,
+      "regular_6s": 15,
+      "malo_6s": 21
+    }
+  },
+  {
+    "ubigeo": "140111",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "PICSI",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 10,
+    "casos_ref": 14,
+    "pct_geo_domicilio": 0.417,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 12,
+      "regular_6s": 15,
+      "malo_6s": 21
+    }
+  },
+  {
+    "ubigeo": "200210",
+    "departamento": "PIURA",
+    "provincia": "AYABACA",
+    "distrito": "SUYO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 10,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 12,
+      "regular_6s": 15,
+      "malo_6s": 21
+    }
+  },
+  {
+    "ubigeo": "240302",
+    "departamento": "TUMBES",
+    "provincia": "ZARUMILLA",
+    "distrito": "AGUAS VERDES",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 10,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.909,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 12,
+      "regular_6s": 15,
+      "malo_6s": 21
+    }
+  },
+  {
+    "ubigeo": "200504",
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "COLAN",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 9,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 10,
+      "regular_6s": 14,
+      "malo_6s": 19
+    }
+  },
+  {
+    "ubigeo": "200110",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "LA UNION",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 9,
+    "casos_ref": 55,
+    "pct_geo_domicilio": 0.141,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 10,
+      "regular_6s": 14,
+      "malo_6s": 19
+    }
+  },
+  {
+    "ubigeo": "010702",
+    "departamento": "AMAZONAS",
+    "provincia": "UTCUBAMBA",
+    "distrito": "CAJARURO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 9,
+    "casos_ref": 6,
+    "pct_geo_domicilio": 0.6,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 10,
+      "regular_6s": 14,
+      "malo_6s": 19
+    }
+  },
+  {
+    "ubigeo": "010205",
+    "departamento": "AMAZONAS",
+    "provincia": "BAGUA",
+    "distrito": "IMAZA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 9,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.818,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 10,
+      "regular_6s": 14,
+      "malo_6s": 19
+    }
+  },
+  {
+    "ubigeo": "140119",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "PUCALA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 9,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 10,
+      "regular_6s": 14,
+      "malo_6s": 19
+    }
+  },
+  {
+    "ubigeo": "140206",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "FERREÑAFE",
+    "distrito": "PUEBLO NUEVO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 9,
+    "casos_ref": 7,
+    "pct_geo_domicilio": 0.562,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 10,
+      "regular_6s": 14,
+      "malo_6s": 19
+    }
+  },
+  {
+    "ubigeo": "200706",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "MANCORA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 8,
+    "casos_ref": 7,
+    "pct_geo_domicilio": 0.533,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 9,
+      "regular_6s": 12,
+      "malo_6s": 17
+    }
+  },
+  {
+    "ubigeo": "200207",
+    "departamento": "PIURA",
+    "provincia": "AYABACA",
+    "distrito": "PAIMAS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 8,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 9,
+      "regular_6s": 12,
+      "malo_6s": 17
+    }
+  },
+  {
+    "ubigeo": "010202",
+    "departamento": "AMAZONAS",
+    "provincia": "BAGUA",
+    "distrito": "ARAMANGO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 7,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.875,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 8,
+      "regular_6s": 10,
+      "malo_6s": 15
+    }
+  },
+  {
+    "ubigeo": "240105",
+    "departamento": "TUMBES",
+    "provincia": "TUMBES",
+    "distrito": "SAN JACINTO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 7,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 8,
+      "regular_6s": 10,
+      "malo_6s": 15
+    }
+  },
+  {
+    "ubigeo": "140105",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "JOSE LEONARDO ORTIZ",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 6,
+    "casos_ref": 19,
+    "pct_geo_domicilio": 0.24,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 7,
+      "regular_6s": 9,
+      "malo_6s": 13
+    }
+  },
+  {
+    "ubigeo": "140114",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "SANTA ROSA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 6,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 7,
+      "regular_6s": 9,
+      "malo_6s": 13
+    }
+  },
+  {
+    "ubigeo": "010401",
+    "departamento": "AMAZONAS",
+    "provincia": "CONDORCANQUI",
+    "distrito": "NIEVA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 6,
+    "casos_ref": 4,
+    "pct_geo_domicilio": 0.6,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 7,
+      "regular_6s": 9,
+      "malo_6s": 13
+    }
+  },
+  {
+    "ubigeo": "160112",
+    "departamento": "LORETO",
+    "provincia": "MAYNAS",
+    "distrito": "BELEN",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 6,
+    "casos_ref": 7,
+    "pct_geo_domicilio": 0.462,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 7,
+      "regular_6s": 9,
+      "malo_6s": 13
+    }
+  },
+  {
+    "ubigeo": "200505",
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "LA HUACA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 6,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.857,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 7,
+      "regular_6s": 9,
+      "malo_6s": 13
+    }
+  },
+  {
+    "ubigeo": "200301",
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "HUANCABAMBA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 5,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 6,
+      "regular_6s": 8,
+      "malo_6s": 10
+    }
+  },
+  {
+    "ubigeo": "200607",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "QUERECOTILLO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 5,
+    "casos_ref": 5,
+    "pct_geo_domicilio": 0.5,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 6,
+      "regular_6s": 8,
+      "malo_6s": 10
+    }
+  },
+  {
+    "ubigeo": "200605",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "MARCAVELICA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 5,
+    "casos_ref": 7,
+    "pct_geo_domicilio": 0.417,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 6,
+      "regular_6s": 8,
+      "malo_6s": 10
+    }
+  },
+  {
+    "ubigeo": "160108",
+    "departamento": "LORETO",
+    "provincia": "MAYNAS",
+    "distrito": "PUNCHANA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 5,
+    "casos_ref": 7,
+    "pct_geo_domicilio": 0.417,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 6,
+      "regular_6s": 8,
+      "malo_6s": 10
+    }
+  },
+  {
+    "ubigeo": "200803",
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "BERNAL",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 5,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 6,
+      "regular_6s": 8,
+      "malo_6s": 10
+    }
+  },
+  {
+    "ubigeo": "140301",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "LAMBAYEQUE",
+    "distrito": "LAMBAYEQUE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 5,
+    "casos_ref": 39,
+    "pct_geo_domicilio": 0.114,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 6,
+      "regular_6s": 8,
+      "malo_6s": 10
+    }
+  },
+  {
+    "ubigeo": "140309",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "LAMBAYEQUE",
+    "distrito": "PACORA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 4,
+    "casos_ref": 9,
+    "pct_geo_domicilio": 0.308,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 5,
+      "regular_6s": 6,
+      "malo_6s": 8
+    }
+  },
+  {
+    "ubigeo": "010203",
+    "departamento": "AMAZONAS",
+    "provincia": "BAGUA",
+    "distrito": "COPALLIN",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 4,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 5,
+      "regular_6s": 6,
+      "malo_6s": 8
+    }
+  },
+  {
+    "ubigeo": "140115",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "SAÑA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 4,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 5,
+      "regular_6s": 6,
+      "malo_6s": 8
+    }
+  },
+  {
+    "ubigeo": "200405",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "MORROPON",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 3,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 3,
+      "regular_6s": 4,
+      "malo_6s": 6
+    }
+  },
+  {
+    "ubigeo": "200502",
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "AMOTAPE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 3,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 3,
+      "regular_6s": 4,
+      "malo_6s": 6
+    }
+  },
+  {
+    "ubigeo": "140113",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "REQUE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 3,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 3,
+      "regular_6s": 4,
+      "malo_6s": 6
+    }
+  },
+  {
+    "ubigeo": "200804",
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "CRISTO NOS VALGA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 3,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 3,
+      "regular_6s": 4,
+      "malo_6s": 6
+    }
+  },
+  {
+    "ubigeo": "010704",
+    "departamento": "AMAZONAS",
+    "provincia": "UTCUBAMBA",
+    "distrito": "EL MILAGRO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 3,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.75,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 3,
+      "regular_6s": 4,
+      "malo_6s": 6
+    }
+  },
+  {
+    "ubigeo": "140103",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "ETEN",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 3,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 3,
+      "regular_6s": 4,
+      "malo_6s": 6
+    }
+  },
+  {
+    "ubigeo": "140307",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "LAMBAYEQUE",
+    "distrito": "MOTUPE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 3,
+    "casos_ref": 20,
+    "pct_geo_domicilio": 0.13,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 3,
+      "regular_6s": 4,
+      "malo_6s": 6
+    }
+  },
+  {
+    "ubigeo": "200202",
+    "departamento": "PIURA",
+    "provincia": "AYABACA",
+    "distrito": "FRIAS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 2,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 2,
+      "regular_6s": 3,
+      "malo_6s": 4
+    }
+  },
+  {
+    "ubigeo": "240304",
+    "departamento": "TUMBES",
+    "provincia": "ZARUMILLA",
+    "distrito": "PAPAYAL",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 2,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.5,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 2,
+      "regular_6s": 3,
+      "malo_6s": 4
+    }
+  },
+  {
+    "ubigeo": "240103",
+    "departamento": "TUMBES",
+    "provincia": "TUMBES",
+    "distrito": "LA CRUZ",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 2,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 2,
+      "regular_6s": 3,
+      "malo_6s": 4
+    }
+  },
+  {
+    "ubigeo": "160210",
+    "departamento": "LORETO",
+    "provincia": "ALTO AMAZONAS",
+    "distrito": "SANTA CRUZ",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 2,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 2,
+      "regular_6s": 3,
+      "malo_6s": 4
+    }
+  },
+  {
+    "ubigeo": "140107",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "LAGUNAS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 2,
+    "casos_ref": 5,
+    "pct_geo_domicilio": 0.286,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 2,
+      "regular_6s": 3,
+      "malo_6s": 4
+    }
+  },
+  {
+    "ubigeo": "160211",
+    "departamento": "LORETO",
+    "provincia": "ALTO AMAZONAS",
+    "distrito": "TENIENTE CESAR LOPEZ ROJAS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "140302",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "LAMBAYEQUE",
+    "distrito": "CHOCHOPE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.5,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "010206",
+    "departamento": "AMAZONAS",
+    "provincia": "BAGUA",
+    "distrito": "LA PECA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "010204",
+    "departamento": "AMAZONAS",
+    "provincia": "BAGUA",
+    "distrito": "EL PARCO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "140204",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "FERREÑAFE",
+    "distrito": "MANUEL ANTONIO MESONES MURO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.5,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "140102",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "CHICLAYO",
+    "distrito": "CHONGOYAPE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.333,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200108",
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "EL TALLAN",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 8,
+    "pct_geo_domicilio": 0.111,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "160104",
+    "departamento": "LORETO",
+    "provincia": "MAYNAS",
+    "distrito": "INDIANA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "160706",
+    "departamento": "LORETO",
+    "provincia": "DATEM DEL MARAÑON",
+    "distrito": "ANDOAS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "160205",
+    "departamento": "LORETO",
+    "provincia": "ALTO AMAZONAS",
+    "distrito": "JEBEROS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "160705",
+    "departamento": "LORETO",
+    "provincia": "DATEM DEL MARAÑON",
+    "distrito": "PASTAZA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "160604",
+    "departamento": "LORETO",
+    "provincia": "UCAYALI",
+    "distrito": "PAMPA HERMOSA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "160202",
+    "departamento": "LORETO",
+    "provincia": "ALTO AMAZONAS",
+    "distrito": "BALSAPUERTO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.333,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "160503",
+    "departamento": "LORETO",
+    "provincia": "REQUENA",
+    "distrito": "CAPELO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200703",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "LA BREA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 4,
+    "pct_geo_domicilio": 0.2,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200206",
+    "departamento": "PIURA",
+    "provincia": "AYABACA",
+    "distrito": "PACAIPAMPA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200307",
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "SONDOR",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200308",
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "SONDORILLO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "200704",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "LOBITOS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 0,
+    "pct_geo_domicilio": 1.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "240106",
+    "departamento": "TUMBES",
+    "provincia": "TUMBES",
+    "distrito": "SAN JUAN DE LA VIRGEN",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 1,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.333,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 1,
+      "regular_6s": 2,
+      "malo_6s": 2
+    }
+  },
+  {
+    "ubigeo": "140311",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "LAMBAYEQUE",
+    "distrito": "SAN JOSE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 9,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "140205",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "FERREÑAFE",
+    "distrito": "PITIPO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 14,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "140305",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "LAMBAYEQUE",
+    "distrito": "MOCHUMI",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 3,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "140306",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "LAMBAYEQUE",
+    "distrito": "MORROPE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 3,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "140304",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "LAMBAYEQUE",
+    "distrito": "JAYANCA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 34,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "140203",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "FERREÑAFE",
+    "distrito": "INCAHUASI",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "140308",
+    "departamento": "LAMBAYEQUE",
+    "provincia": "LAMBAYEQUE",
+    "distrito": "OLMOS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 41,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "160601",
+    "departamento": "LORETO",
+    "provincia": "UCAYALI",
+    "distrito": "CONTAMANA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 25,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "160401",
+    "departamento": "LORETO",
+    "provincia": "MARISCAL RAMON CASTILLA",
+    "distrito": "RAMON CASTILLA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200806",
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "RINCONADA LLICUAR",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200306",
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "SAN MIGUEL DE EL FAIQUE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200302",
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "CANCHAQUE",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 2,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200408",
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "SANTA CATALINA DE MOSSA",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200603",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "IGNACIO ESCUDERO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 8,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200507",
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "VICHAYAL",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200604",
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "LANCONES",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 6,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "200702",
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "EL ALTO",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 4,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  },
+  {
+    "ubigeo": "240202",
+    "departamento": "TUMBES",
+    "provincia": "CONTRALMIRANTE VILLAR",
+    "distrito": "CASITAS",
+    "se": "2026-SIN-PERIODO",
+    "fuente_dge": "dge_cdp_range",
+    "casos_domicilio": 0,
+    "casos_ref": 1,
+    "pct_geo_domicilio": 0.0,
+    "colegios_afectados": 0,
+    "uci_ocupacion_pct": 0.0,
+    "lluvia_anomalia_mm": 0.0,
+    "ipi": 0.0,
+    "escenarios": {
+      "bueno_6s": 0,
+      "regular_6s": 0,
+      "malo_6s": 0
+    }
+  }
+]

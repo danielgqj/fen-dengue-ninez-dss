@@ -35,9 +35,36 @@ const ALL_DEPARTMENTS = [
   "PUNO", "SAN MARTIN", "TACNA", "TUMBES", "UCAYALI"
 ];
 
+const FALLBACK_OSM_STYLE = {
+  version: 8,
+  sources: {
+    osm: {
+      type: "raster",
+      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      tileSize: 256,
+      attribution: "© OpenStreetMap contributors"
+    }
+  },
+  layers: [
+    {
+      id: "osm-base",
+      type: "raster",
+      source: "osm",
+      minzoom: 0,
+      maxzoom: 19
+    }
+  ]
+};
+
+const EMPTY_STYLE = {
+  version: 8,
+  sources: {},
+  layers: []
+};
+
 const map = new maplibregl.Map({
   container: "map",
-  style: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+  style: FALLBACK_OSM_STYLE,
   center: DEPT_CENTERS.ALL.center,
   zoom: DEPT_CENTERS.ALL.zoom
 });
@@ -45,12 +72,53 @@ const map = new maplibregl.Map({
 let distritosData = [];
 let mapaGeoJSON = null;
 let denguePuntosGeoJSON = null;
+let senamhiStaGeoJSON = null;
 let selectedDepartamento = "ALL";
 let drillProvincia = null;
 let drillDistritoUbigeo = null;
+let selectedDistrictUbigeo = null;
 let heatmapVisible = true;
 let distritosVisible = true;
+let senamhiVisible = true;
 let mapEventsBound = false;
+let styleFallbackStage = 0; // 0 = OSM, 1 = EMPTY_STYLE
+let initialDataLoaded = false;
+
+// Estado de la línea temporal SE
+let historyCortes = [];
+let activeSe = null; // null = corte vigente / caché actual
+let timelineTimer = null;
+let heatmapFetchSeq = 0;
+let senamhiFetchSeq = 0;
+
+// Caché global del historial observado por ubigeo
+const districtHistoryCache = new Map();
+
+function showMapNotice(message) {
+  const host = document.getElementById("map");
+  if (!host) return;
+  let box = document.getElementById("map-status-notice");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "map-status-notice";
+    box.style.position = "absolute";
+    box.style.top = "12px";
+    box.style.right = "12px";
+    box.style.zIndex = "5";
+    box.style.background = "rgba(15, 23, 42, 0.9)";
+    box.style.color = "#f8fafc";
+    box.style.padding = "8px 12px";
+    box.style.borderRadius = "8px";
+    box.style.fontSize = "0.82rem";
+    box.style.maxWidth = "340px";
+    host.appendChild(box);
+  }
+  box.textContent = message;
+}
+
+function clearMapNotice() {
+  document.getElementById("map-status-notice")?.remove();
+}
 
 function normDepa(val) {
   return String(val || "")
@@ -101,6 +169,512 @@ function setDistritosVisibility(visible) {
   if (checkbox && checkbox.checked !== visible) {
     checkbox.checked = visible;
   }
+}
+
+function setSenamhiVisibility(visible) {
+  senamhiVisible = visible;
+  const vis = visible ? "visible" : "none";
+  if (map.getLayer("senamhi-sta-layer")) {
+    map.setLayoutProperty("senamhi-sta-layer", "visibility", vis);
+  }
+  const checkbox = document.getElementById("toggle-senamhi-sta");
+  if (checkbox && checkbox.checked !== visible) {
+    checkbox.checked = visible;
+  }
+}
+
+function setActiveSeLabel(txt) {
+  const lbl = document.getElementById("timeline-se-label");
+  if (lbl) lbl.textContent = txt;
+}
+
+function stopTimelinePlay() {
+  if (timelineTimer) {
+    clearInterval(timelineTimer);
+    timelineTimer = null;
+  }
+  const btn = document.getElementById("timeline-play-btn");
+  if (btn) btn.textContent = "Play";
+}
+
+function flyToDistrictFeature(ubigeo, fallbackDepCode) {
+  const targetUb = String(ubigeo || "").trim().padStart(6, "0");
+  const feat = (mapaGeoJSON?.features || []).find(f => {
+    const p = f.properties || {};
+    return String(p.ubigeo || p.UBIGEO || "").trim().padStart(6, "0") === targetUb;
+  });
+
+  if (feat?.geometry) {
+    let minLng = Infinity, minLat = Infinity, maxLng = -Infinity, maxLat = -Infinity;
+    const walkCoords = (coords) => {
+      if (!Array.isArray(coords)) return;
+      if (typeof coords[0] === "number" && typeof coords[1] === "number") {
+        const [lng, lat] = coords;
+        if (lng < minLng) minLng = lng;
+        if (lat < minLat) minLat = lat;
+        if (lng > maxLng) maxLng = lng;
+        if (lat > maxLat) maxLat = lat;
+        return;
+      }
+      coords.forEach(walkCoords);
+    };
+    walkCoords(feat.geometry.coordinates);
+
+    if (Number.isFinite(minLng) && Number.isFinite(minLat)) {
+      if (minLng === maxLng && minLat === maxLat) {
+        map.flyTo({ center: [minLng, minLat], zoom: 11.5, duration: 700 });
+      } else {
+        map.fitBounds(
+          [[minLng, minLat], [maxLng, maxLat]],
+          { padding: 48, maxZoom: 12, duration: 700 }
+        );
+      }
+      return;
+    }
+  }
+
+  const cam = DEPT_CENTERS[fallbackDepCode] || DEPT_CENTERS.ALL;
+  map.flyTo({ center: cam.center, zoom: Math.max(cam.zoom, 9.5), duration: 700 });
+}
+
+function ensureRightProjectionPanel() {
+  let panel = document.getElementById("right-projection-panel");
+  if (panel) return panel;
+
+  panel = document.createElement("aside");
+  panel.id = "right-projection-panel";
+  panel.innerHTML = `
+    <div class="proj-header">
+      <div>
+        <h3 class="proj-title" id="proj-district-title">Proyección distrital</h3>
+        <div class="proj-sub" id="proj-district-sub">Selecciona un distrito en el mapa</div>
+      </div>
+      <button type="button" class="proj-close" id="proj-close-btn" title="Cerrar">✕</button>
+    </div>
+
+    <div class="proj-filters">
+      <div>
+        <label class="proj-filter-label" for="proj-dep-select">Departamento</label>
+        <select id="proj-dep-select" class="proj-select"></select>
+      </div>
+      <div class="proj-filters-row">
+        <div>
+          <label class="proj-filter-label" for="proj-prov-select">Provincia</label>
+          <select id="proj-prov-select" class="proj-select"></select>
+        </div>
+        <div>
+          <label class="proj-filter-label" for="proj-district-select">Distrito</label>
+          <select id="proj-district-select" class="proj-select"></select>
+        </div>
+      </div>
+    </div>
+
+    <div id="proj-chart-wrap"></div>
+    <div class="proj-legend-grid" id="proj-kpis"></div>
+  `;
+  document.body.appendChild(panel);
+
+  document.getElementById("proj-close-btn").onclick = () => {
+    panel.classList.add("collapsed");
+  };
+
+  document.getElementById("proj-dep-select").onchange = async (e) => {
+    const depCode = e.target.value || "ALL";
+    selectedDepartamento = depCode;
+    drillProvincia = null;
+    selectedDistrictUbigeo = null;
+
+    const depSelect = document.getElementById("departamento");
+    if (depSelect) depSelect.value = depCode;
+
+    await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap(), loadSenamhiSta()]);
+    await renderDistrictProjectionPanel(true);
+
+    const cam = DEPT_CENTERS[depCode] || DEPT_CENTERS.ALL;
+    map.flyTo({ center: cam.center, zoom: cam.zoom, duration: 700 });
+  };
+
+  document.getElementById("proj-prov-select").onchange = async (e) => {
+    const prov = e.target.value || "";
+    drillProvincia = prov || null;
+    selectedDistrictUbigeo = null;
+    await renderDistrictProjectionPanel(true);
+    renderPanel();
+    const currentUb = document.getElementById("proj-district-select")?.value;
+    if (currentUb) {
+      flyToDistrictFeature(currentUb, selectedDepartamento);
+    }
+  };
+
+  document.getElementById("proj-district-select").onchange = async (e) => {
+    selectedDistrictUbigeo = e.target.value || null;
+    await renderDistrictProjectionPanel(true);
+    const rows = getEnrichedDistritos();
+    const chosen = rows.find(r => r.ubigeo === selectedDistrictUbigeo);
+    if (chosen) {
+      flyToDistrictFeature(chosen.ubigeo, chosen._depCode);
+    }
+  };
+
+  return panel;
+}
+
+function populateCascadeSelectors(allRows) {
+  const depSel = document.getElementById("proj-dep-select");
+  const provSel = document.getElementById("proj-prov-select");
+  const distSel = document.getElementById("proj-district-select");
+  if (!depSel || !provSel || !distSel) return allRows;
+
+  // Base fija con todos los departamentos (24 + Callao si está en ALL_DEPARTMENTS)
+  const deps = Array.from(
+    new Set([
+      ...ALL_DEPARTMENTS.map(normDepa),
+      ...allRows.map(r => r._depCode).filter(Boolean)
+    ])
+  ).sort((a, b) => a.localeCompare(b, "es"));
+
+  depSel.innerHTML =
+    `<option value="ALL">Todos (${deps.length} deptos)</option>` +
+    deps.map(d => `<option value="${d}">${d.replace(/_/g, " ")}</option>`).join("");
+
+  const activeDep = selectedDepartamento !== "ALL" && deps.includes(selectedDepartamento)
+    ? selectedDepartamento
+    : "ALL";
+  depSel.value = activeDep;
+
+  const depRows = activeDep === "ALL"
+    ? allRows
+    : allRows.filter(r => r._depCode === activeDep);
+
+  const provs = Array.from(new Set(depRows.map(r => r._prov).filter(Boolean)))
+    .sort((a, b) => a.localeCompare(b, "es"));
+
+  provSel.innerHTML =
+    `<option value="">Todas las provincias</option>` +
+    provs.map(p => `<option value="${p}">${p}</option>`).join("");
+
+  const activeProv = drillProvincia && provs.includes(drillProvincia) ? drillProvincia : "";
+  provSel.value = activeProv;
+
+  const distRows = (activeProv
+    ? depRows.filter(r => r._prov === activeProv)
+    : depRows
+  ).slice().sort((a, b) => a._dist.localeCompare(b._dist, "es"));
+
+  if (!distRows.length) {
+    distSel.innerHTML = `<option value="">Sin distritos en caché para este ámbito</option>`;
+    return [];
+  }
+
+  distSel.innerHTML = distRows
+    .map(r => `<option value="${r.ubigeo}">${r._dist} (${r._depCode.replace(/_/g, " ")})</option>`)
+    .join("");
+
+  if (selectedDistrictUbigeo && distRows.some(r => r.ubigeo === selectedDistrictUbigeo)) {
+    distSel.value = selectedDistrictUbigeo;
+  } else {
+    selectedDistrictUbigeo = distRows[0].ubigeo;
+    distSel.value = selectedDistrictUbigeo;
+  }
+
+  return distRows;
+}
+
+async function loadDistrictObservedSeries(row) {
+  const ub = row.ubigeo;
+  if (!districtHistoryCache.has(ub)) {
+    try {
+      const res = await fetch(`/api/historico/distrito?ubigeo=${encodeURIComponent(ub)}`);
+      const data = res.ok ? await res.json() : { serie: [] };
+      districtHistoryCache.set(ub, Array.isArray(data.serie) ? data.serie : []);
+    } catch (_) {
+      districtHistoryCache.set(ub, []);
+    }
+  }
+
+  const serie = districtHistoryCache.get(ub) || [];
+  const validas = serie.filter(s => typeof s.casos === "number");
+  if (validas.length) {
+    return validas.map(s => ({
+      label: String(s.se || "").replace("-2026", ""),
+      value: s.casos,
+      active: activeSe === s.se,
+      aproximado: Boolean(s.aproximado)
+    }));
+  }
+
+  // Si ninguna carpeta tiene desglose por ubigeo, muestra solo el corte vigente sin inventar SE 40-49
+  const cortes = (historyCortes || []).filter(c => {
+    const m = String(c.se || "").match(/SE\s*(\d+)/i);
+    return !m || (Number(m[1]) >= 40 && Number(m[1]) <= 50);
+  });
+  return cortes.map((c, idx) => ({
+    label: String(c.se || "").replace("-2026", ""),
+    value: idx === cortes.length - 1 ? Number(row._casos || 0) : null,
+    active: activeSe === c.se,
+    aproximado: false
+  }));
+}
+
+function renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo) {
+  const W = 330;
+  const H = 190;
+  const padL = 42;
+  const padR = 16;
+  const padT = 22;
+  const padB = 28;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const safeObs = Array.isArray(obs) && obs.length
+    ? obs
+    : [{ label: "SE 50", value: 0, active: true }];
+
+  const validVals = safeObs
+    .map(d => d.value)
+    .filter(v => typeof v === "number" && Number.isFinite(v));
+
+  const minV = 0;
+  const maxV = Math.max(...validVals, bueno6, regular6, malo6, 1) * 1.15;
+
+  // Mantiene SE 40..SE 50 en sus índices y deja el último slot para +6s
+  const totalSlots = safeObs.length + 1;
+  const xAt = (idx) => padL + (idx / Math.max(1, totalSlots - 1)) * plotW;
+  const yAt = (val) => padT + plotH - ((val - minV) / Math.max(1, maxV - minV)) * plotH;
+
+  // 1) Segmentos continuos omitiendo value === null / no numérico
+  const segments = [];
+  let current = [];
+  safeObs.forEach((d, i) => {
+    const isValid = typeof d.value === "number" && Number.isFinite(d.value);
+    if (isValid) {
+      current.push({ x: xAt(i), y: yAt(d.value), value: d.value, idx: i, active: Boolean(d.active) });
+    } else if (current.length) {
+      segments.push(current);
+      current = [];
+    }
+  });
+  if (current.length) segments.push(current);
+
+  const polylinesSvg = segments
+    .filter(seg => seg.length >= 2)
+    .map(seg => {
+      const pts = seg.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      return `<polyline fill="none" stroke="#0f172a" stroke-width="2.2" points="${pts}" />`;
+    })
+    .join("");
+
+  const pointsSvg = segments
+    .flat()
+    .map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="#0f172a" />`)
+    .join("");
+
+  // 2) Aro sobre la SE activa en el slider (si tiene valor numérico)
+  const activePoint = segments.flat().find(p => p.active);
+  const activeRingSvg = activePoint
+    ? `
+      <circle cx="${activePoint.x.toFixed(1)}" cy="${activePoint.y.toFixed(1)}" r="7.5" fill="none" stroke="#dc2626" stroke-width="2" />
+      <circle cx="${activePoint.x.toFixed(1)}" cy="${activePoint.y.toFixed(1)}" r="3.5" fill="#dc2626" />
+    `
+    : "";
+
+  // 3) Conexión al abanico +6s desde el último punto observado válido
+  const lastValid = segments.length ? segments[segments.length - 1].at(-1) : null;
+  const projX = xAt(safeObs.length);
+  const yBueno = yAt(bueno6);
+  const yReg = yAt(regular6);
+  const yMalo = yAt(malo6);
+
+  const activeColor = escenarioActivo === "bueno_6s"
+    ? "#16a34a"
+    : escenarioActivo === "malo_6s"
+      ? "#dc2626"
+      : "#2563eb";
+  const activeY = escenarioActivo === "bueno_6s"
+    ? yBueno
+    : escenarioActivo === "malo_6s"
+      ? yMalo
+      : yReg;
+
+  const fanSvg = lastValid
+    ? `
+      <path d="M ${lastValid.x.toFixed(1)} ${lastValid.y.toFixed(1)} L ${projX.toFixed(1)} ${yMalo.toFixed(1)} L ${projX.toFixed(1)} ${yBueno.toFixed(1)} Z" fill="rgba(37, 99, 235, 0.16)" stroke="#3b82f6" stroke-dasharray="3 2" stroke-width="1" />
+      <line x1="${lastValid.x.toFixed(1)}" y1="${lastValid.y.toFixed(1)}" x2="${projX.toFixed(1)}" y2="${activeY.toFixed(1)}" stroke="${activeColor}" stroke-width="2.5" />
+      <text x="${lastValid.x.toFixed(1)}" y="${Math.max(13, lastValid.y - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">${lastValid.value}</text>
+    `
+    : "";
+
+  const yTicks = [0, 0.5, 1].map(t => {
+    const v = Math.round(minV + t * (maxV - minV));
+    const y = yAt(v);
+    return `
+      <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />
+      <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${v}</text>
+    `;
+  }).join("");
+
+  const xLabels = safeObs.map((d, i) => {
+    const show = safeObs.length <= 7 || i === 0 || i === safeObs.length - 1 || d.active || i % 2 === 0;
+    if (!show) return "";
+    return `
+      <text x="${xAt(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="8.5" fill="${d.active ? "#0f172a" : "#64748b"}" font-weight="${d.active ? "700" : "400"}">${d.label}</text>
+    `;
+  }).join("");
+
+  return `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;">
+      ${yTicks}
+      ${fanSvg}
+      ${polylinesSvg}
+      ${pointsSvg}
+      ${activeRingSvg}
+      <circle cx="${projX.toFixed(1)}" cy="${yMalo.toFixed(1)}" r="3.5" fill="#dc2626" />
+      <circle cx="${projX.toFixed(1)}" cy="${yReg.toFixed(1)}" r="4" fill="#2563eb" />
+      <circle cx="${projX.toFixed(1)}" cy="${yBueno.toFixed(1)}" r="3.5" fill="#16a34a" />
+      ${xLabels}
+      <text x="${projX.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeColor}">+6s</text>
+    </svg>
+  `;
+}
+
+async function renderDistrictProjectionPanel(openPanel = false) {
+  const panel = ensureRightProjectionPanel();
+  const allRows = getEnrichedDistritos();
+  if (!allRows.length) return;
+
+  const distRows = populateCascadeSelectors(allRows);
+  const row = distRows.find(r => r.ubigeo === selectedDistrictUbigeo) || distRows[0] || allRows[0];
+  if (!row) return;
+
+  selectedDistrictUbigeo = row.ubigeo;
+
+  const escenarioActivo = document.getElementById("escenario")?.value || "regular_6s";
+  const esc = row.escenarios || {};
+  const bueno6 = Number(esc.bueno_6s ?? Math.round(row._casos * 4.5));
+  const regular6 = Number(esc.regular_6s ?? row._casos * 6);
+  const malo6 = Number(esc.malo_6s ?? Math.round(row._casos * 7.8));
+
+  document.getElementById("proj-district-title").textContent = `${row._dist} (${row.ubigeo})`;
+  document.getElementById("proj-district-sub").textContent =
+    `${row._prov} — ${row._depCode.replace(/_/g, " ")} · Base: ${row._casos} casos`;
+
+  const obs = await loadDistrictObservedSeries(row);
+  document.getElementById("proj-chart-wrap").innerHTML = renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo);
+
+  document.getElementById("proj-kpis").innerHTML = `
+    <div class="proj-pill"><span>Superior (Malo)</span><strong>${malo6}</strong></div>
+    <div class="proj-pill"><span>Central (Regular)</span><strong>${regular6}</strong></div>
+    <div class="proj-pill"><span>Inferior (Bueno)</span><strong>${bueno6}</strong></div>
+  `;
+
+  if (openPanel) {
+    panel.classList.remove("collapsed");
+  }
+}
+
+async function initTimelineControl() {
+  const host = document.getElementById("analytics-panel")?.parentElement || document.getElementById("sidebar");
+  if (!host) return;
+
+  let box = document.getElementById("timeline-box");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "timeline-box";
+    box.className = "card";
+    box.innerHTML = `
+      <h3>Evolución SE (Dengue + SENAMHI)</h3>
+      <div class="timeline-header" style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:0.82rem;margin-bottom:6px;">
+        <span id="timeline-se-label">Cargando...</span>
+        <div class="timeline-actions" style="display:flex;gap:6px;">
+          <button type="button" id="timeline-play-btn" class="crumb-btn">Play</button>
+          <button type="button" id="timeline-reset-btn" class="crumb-btn">Vigente</button>
+        </div>
+      </div>
+      <input type="range" id="timeline-slider" min="0" max="0" value="0" style="width:100%;accent-color:#dc2626;cursor:pointer;" />
+      <div id="timeline-meta" class="metric"></div>
+    `;
+    const snapHost = document.getElementById("snapshots-panel") || document.getElementById("snapshots-list")?.parentElement;
+    if (snapHost) {
+      host.insertBefore(box, snapHost);
+    } else {
+      host.appendChild(box);
+    }
+  }
+
+  try {
+    const res = await fetch("/api/historico/se");
+    const data = res.ok ? await res.json() : { cortes: [] };
+    historyCortes = Array.isArray(data.cortes) ? data.cortes : [];
+  } catch (_) {
+    historyCortes = [];
+  }
+
+  const slider = document.getElementById("timeline-slider");
+  const playBtn = document.getElementById("timeline-play-btn");
+  const resetBtn = document.getElementById("timeline-reset-btn");
+  const metaEl = document.getElementById("timeline-meta");
+  if (!slider || !playBtn || !resetBtn) return;
+
+  if (!historyCortes.length) {
+    slider.disabled = true;
+    playBtn.disabled = true;
+    setActiveSeLabel("Sin historial SE");
+    if (metaEl) metaEl.textContent = "";
+    return;
+  }
+
+  slider.disabled = false;
+  playBtn.disabled = false;
+  slider.min = "0";
+  slider.max = String(historyCortes.length - 1);
+  slider.value = String(historyCortes.length - 1);
+
+  const applyIndex = async (idx) => {
+    const corte = historyCortes[idx];
+    if (!corte) return;
+    activeSe = corte.se;
+    const rango = corte.end_date ? ` (${corte.end_date})` : "";
+    setActiveSeLabel(`${corte.se}${rango}`);
+    if (metaEl) {
+      const pts = typeof corte.geo_pts_count === "number" ? `${corte.geo_pts_count} pts` : "";
+      metaEl.textContent = [
+        corte.start_date && corte.end_date ? `${corte.start_date} a ${corte.end_date}` : "",
+        pts
+      ].filter(Boolean).join(" · ");
+    }
+    await Promise.all([loadDengueHeatmap(), loadSenamhiSta()]);
+    await renderDistrictProjectionPanel(false);
+  };
+
+  slider.oninput = async (e) => {
+    stopTimelinePlay();
+    await applyIndex(Number(e.target.value));
+  };
+
+  playBtn.onclick = () => {
+    if (timelineTimer) {
+      stopTimelinePlay();
+      return;
+    }
+    playBtn.textContent = "Pausa";
+    timelineTimer = setInterval(async () => {
+      let next = Number(slider.value) + 1;
+      if (next >= historyCortes.length) next = 0;
+      slider.value = String(next);
+      await applyIndex(next);
+    }, 900);
+  };
+
+  resetBtn.onclick = async () => {
+    stopTimelinePlay();
+    activeSe = null;
+    setActiveSeLabel("Corte vigente (caché)");
+    if (metaEl) metaEl.textContent = "";
+    await Promise.all([loadDengueHeatmap(), loadSenamhiSta()]);
+    await renderDistrictProjectionPanel(false);
+  };
+
+  await applyIndex(historyCortes.length - 1);
 }
 
 function getGeoLookup() {
@@ -198,7 +772,9 @@ async function ensureControls() {
     selectedDepartamento = e.target.value || "ALL";
     drillProvincia = null;
     drillDistritoUbigeo = null;
-    await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap()]);
+    selectedDistrictUbigeo = null;
+    await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap(), loadSenamhiSta()]);
+    await renderDistrictProjectionPanel(false);
     const cam = DEPT_CENTERS[selectedDepartamento] || DEPT_CENTERS.ALL;
     map.flyTo({ center: cam.center, zoom: cam.zoom, duration: 700 });
   };
@@ -252,6 +828,31 @@ async function ensureControls() {
   }
   distCheckbox.checked = distritosVisible;
   distCheckbox.onchange = (e) => setDistritosVisibility(Boolean(e.target.checked));
+
+  let senamhiCheckbox = document.getElementById("toggle-senamhi-sta");
+  if (!senamhiCheckbox) {
+    const label = document.createElement("label");
+    label.style.display = "flex";
+    label.style.alignItems = "center";
+    label.style.gap = "6px";
+    label.style.marginTop = "6px";
+    label.style.fontSize = "0.9rem";
+    label.style.cursor = "pointer";
+
+    senamhiCheckbox = document.createElement("input");
+    senamhiCheckbox.type = "checkbox";
+    senamhiCheckbox.id = "toggle-senamhi-sta";
+    senamhiCheckbox.checked = senamhiVisible;
+
+    const span = document.createElement("span");
+    span.textContent = "Estaciones SENAMHI (sta-readings)";
+
+    label.appendChild(senamhiCheckbox);
+    label.appendChild(span);
+    distCheckbox.parentElement.insertAdjacentElement("afterend", label);
+  }
+  senamhiCheckbox.checked = senamhiVisible;
+  senamhiCheckbox.onchange = (e) => setSenamhiVisibility(Boolean(e.target.checked));
 }
 
 async function loadMeta() {
@@ -285,6 +886,10 @@ async function loadMeta() {
       selectedDepartamento === "ALL" && typeof meta.departamentos_cacheados === "number"
         ? ` · ${meta.departamentos_cacheados} deptos`
         : "";
+    const extRaw = meta.ultima_extraccion_utc || meta.ultima_extraccion_local || "";
+    const extTxt = extRaw
+      ? `<br/><small style="opacity:0.8;">Extracción: ${extRaw.replace("T", " ").slice(0, 19)} UTC</small>`
+      : "";
 
     const alertas = [];
     if (meta.cortes_disparos) alertas.push("cortes mixtos");
@@ -293,10 +898,40 @@ async function loadMeta() {
       ? ` · <span style="color:#b45309;font-weight:600;">⚠ ${alertas.join(" · ")}</span>`
       : "";
 
-    el.innerHTML = `Corte CDC: ${seTxt}${corteTxt}${rango}${deptosTxt}${alertaHtml}`;
+    el.innerHTML = `Corte CDC: ${seTxt}${corteTxt}${rango}${deptosTxt}${alertaHtml}${extTxt}`;
   } catch (err) {
     console.warn("Error cargando /api/meta:", err);
     el.textContent = "Corte CDC: no disponible";
+  }
+}
+
+async function loadSnapshots() {
+  const host = document.getElementById("snapshots-list");
+  if (!host) return;
+
+  try {
+    const res = await fetch("/api/snapshots");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const items = data.historicos || [];
+
+    if (!items.length) {
+      host.innerHTML = `<p class="metric">Aún no hay archivos SE guardados.</p>`;
+      return;
+    }
+
+    host.innerHTML = items.map((it, idx) => {
+      const badge = idx === 0 ? " · <strong>Vigente</strong>" : " · Histórico";
+      const corte = it.fecha_corte ? ` (${it.fecha_corte})` : "";
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:0.8rem;">
+          <span><strong>${it.se}</strong>${corte}${badge}</span>
+          <a href="/api/snapshots/${encodeURIComponent(it.file)}" download style="padding:3px 8px;border:1px solid #0f172a;border-radius:6px;text-decoration:none;color:#0f172a;white-space:nowrap;">Excel</a>
+        </div>
+      `;
+    }).join("");
+  } catch (_) {
+    host.innerHTML = `<p class="metric">Snapshots no disponibles.</p>`;
   }
 }
 
@@ -422,16 +1057,19 @@ function renderPanel() {
     selectedDepartamento = "ALL";
     drillProvincia = null;
     drillDistritoUbigeo = null;
+    selectedDistrictUbigeo = null;
     const depSelect = document.getElementById("departamento");
     if (depSelect) depSelect.value = "ALL";
-    await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap()]);
+    await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap(), loadSenamhiSta()]);
+    await renderDistrictProjectionPanel(false);
     map.flyTo({ ...DEPT_CENTERS.ALL, duration: 700 });
   });
 
-  document.getElementById("crumb-dep")?.addEventListener("click", () => {
+  document.getElementById("crumb-dep")?.addEventListener("click", async () => {
     drillProvincia = null;
     drillDistritoUbigeo = null;
     renderPanel();
+    await renderDistrictProjectionPanel(false);
   });
 
   if (nivel !== "distrito") {
@@ -441,14 +1079,17 @@ function renderPanel() {
         if (nivel === "departamento") {
           selectedDepartamento = key;
           drillProvincia = null;
+          selectedDistrictUbigeo = null;
           const depSelect = document.getElementById("departamento");
           if (depSelect) depSelect.value = key;
-          await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap()]);
+          await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap(), loadSenamhiSta()]);
+          await renderDistrictProjectionPanel(false);
           const cam = DEPT_CENTERS[key] || DEPT_CENTERS.ALL;
           map.flyTo({ center: cam.center, zoom: cam.zoom, duration: 700 });
         } else if (nivel === "provincia") {
           drillProvincia = key;
           renderPanel();
+          await renderDistrictProjectionPanel(false);
         }
       });
     });
@@ -467,7 +1108,7 @@ function bindMapEvents() {
     map.getCanvas().style.cursor = "";
   });
 
-  map.on("click", "distritos-fill", (e) => {
+  map.on("click", "distritos-fill", async (e) => {
     const p = e.features?.[0]?.properties || {};
     const esc = document.getElementById("escenario").value;
     const proy = p[campoEscenario(esc)] ?? "-";
@@ -490,6 +1131,13 @@ function bindMapEvents() {
         alertaGeo
       )
       .addTo(map);
+
+    const ub = String(p.ubigeo || p.UBIGEO || "").trim().padStart(6, "0");
+    if (ub) {
+      drillProvincia = p.provincia || p.nombprov || null;
+      selectedDistrictUbigeo = ub;
+      await renderDistrictProjectionPanel(true);
+    }
   });
 }
 
@@ -507,48 +1155,57 @@ async function loadMapa() {
 
   if (!mapaGeoJSON || !Array.isArray(mapaGeoJSON.features)) return;
 
-  if (map.getSource("distritos")) {
-    map.getSource("distritos").setData(mapaGeoJSON);
-    setDistritosVisibility(distritosVisible);
-    renderPanel();
-    return;
-  }
-
-  map.addSource("distritos", { type: "geojson", data: mapaGeoJSON });
-  map.addLayer({
-    id: "distritos-fill",
-    type: "fill",
-    source: "distritos",
-    layout: { visibility: distritosVisible ? "visible" : "none" },
-    paint: {
-      "fill-color": [
-        "interpolate", ["linear"], ["coalesce", ["get", "ipi"], 0],
-        0, "#e2e8f0", 0.4, "#f59e0b", 0.75, "#ea580c", 1, "#991b1b"
-      ],
-      "fill-opacity": 0.45
+  try {
+    if (map.getSource("distritos")) {
+      map.getSource("distritos").setData(mapaGeoJSON);
+      setDistritosVisibility(distritosVisible);
+      renderPanel();
+      return;
     }
-  });
-  map.addLayer({
-    id: "distritos-line",
-    type: "line",
-    source: "distritos",
-    layout: { visibility: distritosVisible ? "visible" : "none" },
-    paint: { "line-color": "#334155", "line-width": 1.1 }
-  });
-  bindMapEvents();
+
+    map.addSource("distritos", { type: "geojson", data: mapaGeoJSON });
+    map.addLayer({
+      id: "distritos-fill",
+      type: "fill",
+      source: "distritos",
+      layout: { visibility: distritosVisible ? "visible" : "none" },
+      paint: {
+        "fill-color": [
+          "interpolate", ["linear"], ["coalesce", ["get", "ipi"], 0],
+          0, "#e2e8f0", 0.4, "#f59e0b", 0.75, "#ea580c", 1, "#991b1b"
+        ],
+        "fill-opacity": 0.45
+      }
+    });
+    map.addLayer({
+      id: "distritos-line",
+      type: "line",
+      source: "distritos",
+      layout: { visibility: distritosVisible ? "visible" : "none" },
+      paint: { "line-color": "#334155", "line-width": 1.1 }
+    });
+    bindMapEvents();
+  } catch (err) {
+    console.error("Error agregando capa distritos:", err);
+  }
   renderPanel();
 }
 
 async function loadDengueHeatmap() {
+  const seq = ++heatmapFetchSeq;
   try {
     const qs = encodeURIComponent(selectedDepartamento || "ALL");
-    const res = await fetch(`/api/dengue-puntos?departamento=${qs}`);
+    const seParam = activeSe ? `&se=${encodeURIComponent(activeSe)}` : "";
+    const res = await fetch(`/api/dengue-puntos?departamento=${qs}${seParam}`);
     if (!res.ok) {
+      if (seq !== heatmapFetchSeq) return;
       denguePuntosGeoJSON = { type: "FeatureCollection", features: [] };
       if (map.getSource("dengue-geo-pts")) map.getSource("dengue-geo-pts").setData(denguePuntosGeoJSON);
       return;
     }
-    denguePuntosGeoJSON = await res.json();
+    const nextGeoJSON = await res.json();
+    if (seq !== heatmapFetchSeq) return;
+    denguePuntosGeoJSON = nextGeoJSON;
   } catch (err) {
     console.error("Error cargando /api/dengue-puntos:", err);
     return;
@@ -556,64 +1213,169 @@ async function loadDengueHeatmap() {
 
   if (!denguePuntosGeoJSON || !Array.isArray(denguePuntosGeoJSON.features)) return;
 
-  if (map.getSource("dengue-geo-pts")) {
-    map.getSource("dengue-geo-pts").setData(denguePuntosGeoJSON);
-    setHeatmapVisibility(heatmapVisible);
+  try {
+    if (map.getSource("dengue-geo-pts")) {
+      map.getSource("dengue-geo-pts").setData(denguePuntosGeoJSON);
+      setHeatmapVisibility(heatmapVisible);
+      return;
+    }
+
+    map.addSource("dengue-geo-pts", { type: "geojson", data: denguePuntosGeoJSON });
+    const beforeId = map.getLayer("distritos-line") ? "distritos-line" : undefined;
+
+    map.addLayer(
+      {
+        id: "dengue-heatmap",
+        type: "heatmap",
+        source: "dengue-geo-pts",
+        maxzoom: 14,
+        layout: { visibility: heatmapVisible ? "visible" : "none" },
+        paint: {
+          "heatmap-weight": ["interpolate", ["linear"], ["coalesce", ["get", "peso"], 1], 1, 0.25, 10, 1],
+          "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 5, 0.75, 12, 1.9],
+          "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 5, 8, 12, 26],
+          "heatmap-color": [
+            "interpolate", ["linear"], ["heatmap-density"],
+            0, "rgba(0, 0, 0, 0)",
+            0.2, "rgba(103, 169, 207, 0.55)",
+            0.45, "rgba(253, 187, 132, 0.75)",
+            0.7, "rgba(239, 101, 72, 0.88)",
+            1, "rgba(153, 0, 13, 0.96)"
+          ],
+          "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0.85, 14, 0.15]
+        }
+      },
+      beforeId
+    );
+
+    map.addLayer(
+      {
+        id: "dengue-pts-circle",
+        type: "circle",
+        source: "dengue-geo-pts",
+        minzoom: 12,
+        layout: { visibility: heatmapVisible ? "visible" : "none" },
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["coalesce", ["get", "peso"], 1], 1, 3.5, 10, 9],
+          "circle-color": "#b30000",
+          "circle-opacity": 0.75,
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": 1
+        }
+      },
+      beforeId
+    );
+  } catch (err) {
+    console.error("Error agregando capa heatmap:", err);
+  }
+}
+
+async function loadSenamhiSta() {
+  const seq = ++senamhiFetchSeq;
+  try {
+    const qs = encodeURIComponent(selectedDepartamento || "ALL");
+    const seParam = activeSe ? `&se=${encodeURIComponent(activeSe)}` : "";
+    const res = await fetch(`/api/senamhi/sta?departamento=${qs}${seParam}`);
+    if (!res.ok) {
+      if (seq !== senamhiFetchSeq) return;
+      senamhiStaGeoJSON = { type: "FeatureCollection", features: [] };
+      if (map.getSource("senamhi-sta")) map.getSource("senamhi-sta").setData(senamhiStaGeoJSON);
+      return;
+    }
+    const nextGeoJSON = await res.json();
+    if (seq !== senamhiFetchSeq) return;
+    senamhiStaGeoJSON = nextGeoJSON;
+  } catch (err) {
+    console.warn("Error cargando /api/senamhi/sta:", err);
     return;
   }
 
-  map.addSource("dengue-geo-pts", { type: "geojson", data: denguePuntosGeoJSON });
-  const beforeId = map.getLayer("distritos-line") ? "distritos-line" : undefined;
+  if (!senamhiStaGeoJSON || !Array.isArray(senamhiStaGeoJSON.features)) return;
 
-  map.addLayer(
-    {
-      id: "dengue-heatmap",
-      type: "heatmap",
-      source: "dengue-geo-pts",
-      maxzoom: 14,
-      layout: { visibility: heatmapVisible ? "visible" : "none" },
-      paint: {
-        "heatmap-weight": ["interpolate", ["linear"], ["coalesce", ["get", "peso"], 1], 1, 0.25, 10, 1],
-        "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 5, 0.75, 12, 1.9],
-        "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 5, 8, 12, 26],
-        "heatmap-color": [
-          "interpolate", ["linear"], ["heatmap-density"],
-          0, "rgba(0, 0, 0, 0)",
-          0.2, "rgba(103, 169, 207, 0.55)",
-          0.45, "rgba(253, 187, 132, 0.75)",
-          0.7, "rgba(239, 101, 72, 0.88)",
-          1, "rgba(153, 0, 13, 0.96)"
-        ],
-        "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0.85, 14, 0.15]
-      }
-    },
-    beforeId
-  );
+  try {
+    if (map.getSource("senamhi-sta")) {
+      map.getSource("senamhi-sta").setData(senamhiStaGeoJSON);
+      setSenamhiVisibility(senamhiVisible);
+      return;
+    }
 
-  map.addLayer(
-    {
-      id: "dengue-pts-circle",
+    map.addSource("senamhi-sta", { type: "geojson", data: senamhiStaGeoJSON });
+    map.addLayer({
+      id: "senamhi-sta-layer",
       type: "circle",
-      source: "dengue-geo-pts",
-      minzoom: 12,
-      layout: { visibility: heatmapVisible ? "visible" : "none" },
+      source: "senamhi-sta",
+      layout: { visibility: senamhiVisible ? "visible" : "none" },
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["coalesce", ["get", "peso"], 1], 1, 3.5, 10, 9],
-        "circle-color": "#b30000",
-        "circle-opacity": 0.75,
+        "circle-radius": 6,
+        "circle-color": "#0284c7",
+        "circle-opacity": 0.9,
         "circle-stroke-color": "#ffffff",
-        "circle-stroke-width": 1
+        "circle-stroke-width": 1.5
       }
-    },
-    beforeId
-  );
+    });
+
+    map.on("mouseenter", "senamhi-sta-layer", () => {
+      map.getCanvas().style.cursor = "pointer";
+    });
+    map.on("mouseleave", "senamhi-sta-layer", () => {
+      map.getCanvas().style.cursor = "";
+    });
+    map.on("click", "senamhi-sta-layer", (e) => {
+      const p = e.features?.[0]?.properties || {};
+      new maplibregl.Popup()
+        .setLngLat(e.lngLat)
+        .setHTML(
+          `<strong>${p.estacion || "Estación SENAMHI"}</strong>` +
+          `<br/>${p.variable || "Lectura"}: <strong>${p.valor ?? "-"}</strong> ${p.unidad || ""}` +
+          (p.fecha ? `<br/><small>${p.fecha}</small>` : "")
+        )
+        .addTo(map);
+    });
+  } catch (err) {
+    console.error("Error agregando capa SENAMHI STA:", err);
+  }
 }
+
+async function hydrateDashboard() {
+  await ensureControls();
+  await Promise.all([
+    loadMeta(),
+    loadDistritos(),
+    loadMapa(),
+    loadSnapshots()
+  ]);
+  await initTimelineControl();
+  await renderDistrictProjectionPanel(true);
+  map.resize();
+}
+
+map.on("error", (e) => {
+  const err = e?.error || e;
+  console.error("MapLibre error:", err);
+  const msg = String(err?.message || err || "");
+
+  if (styleFallbackStage === 0 && (msg.includes("openstreetmap.org") || msg.includes("tile") || msg.includes("Failed to fetch"))) {
+    styleFallbackStage = 1;
+    mapEventsBound = false;
+    showMapNotice("OSM no disponible en red local; cargando capas vectoriales sobre lienzo base.");
+    map.setStyle(EMPTY_STYLE);
+  } else if (msg.toLowerCase().includes("webgl")) {
+    showMapNotice("WebGL no disponible en el navegador; revisa aceleración por hardware.");
+  }
+});
 
 document.getElementById("escenario").addEventListener("change", () => {
   renderPanel();
+  renderDistrictProjectionPanel(false);
 });
 
 map.on("load", async () => {
-  await ensureControls();
-  await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap()]);
+  clearMapNotice();
+  if (!initialDataLoaded) {
+    initialDataLoaded = true;
+    await hydrateDashboard();
+  } else {
+    await Promise.all([loadMapa(), loadDengueHeatmap(), loadSenamhiSta()]);
+    map.resize();
+  }
 });

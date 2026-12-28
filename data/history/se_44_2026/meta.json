@@ -1,0 +1,11 @@
+{
+  "se": "SE 44-2026",
+  "slug": "se_44_2026",
+  "start_date": "2026-10-25",
+  "end_date": "2026-10-31",
+  "extracted_at_utc": "2026-12-28T17:26:47+00:00",
+  "departments_count": 25,
+  "geo_pts_count": 4755,
+  "ref_pts_count": 262,
+  "source": "extract_dge_2026.py"
+}

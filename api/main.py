@@ -1,14 +1,25 @@
 from datetime import date, datetime
 import json
+import re
+import os
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_FILE = BASE_DIR / "data" / "processed" / "distritos_dss.json"
 GEO_FILE = BASE_DIR / "data" / "geo" / "distritos_peru_simp.geojson"
+SNAP_DIR = BASE_DIR / "data" / "snapshots"
+MANIFEST_FILE = SNAP_DIR / "manifest.json"
 WEB_DIR = BASE_DIR / "web"
+HISTORY_DIR = BASE_DIR / "data" / "history"
+HISTORY_MANIFEST = HISTORY_DIR / "manifest_history.json"
+SENAMHI_STA_URL = os.getenv("SENAMHI_STA_URL", "").strip()
+SENAMHI_API_KEY = os.getenv("SENAMHI_API_KEY", "").strip()
 
 DGE_CACHE_DIRS = [
     BASE_DIR / "scripts" / "dge_cdp" / ".cache" / "dge_2026",
@@ -40,6 +51,13 @@ def _clean_str(val) -> str:
     return str(val).strip() if val is not None else ""
 
 
+def _norm_depa(val: str | None) -> str:
+    txt = _clean_str(val).upper()
+    for src, dst in [("Á", "A"), ("É", "E"), ("Í", "I"), ("Ó", "O"), ("Ú", "U"), ("Ü", "U"), ("Ñ", "N")]:
+        txt = txt.replace(src, dst)
+    return re.sub(r"\s+", "_", txt)
+
+
 def _is_nacional(departamento: str | None) -> bool:
     dep = _clean_str(departamento).upper().replace(" ", "_")
     return dep in ("", "ALL", "TODOS", "PERU", "PERÚ", "NACIONAL")
@@ -56,16 +74,6 @@ def _calcular_se(fecha_str: str) -> tuple[str | None, int | None]:
     except ValueError:
         return None, None
 
-def factor_climatico_ecmwf(lluvia_7d_mm: float, temp_7d_c: float) -> float:
-    if temp_7d_c < 20.0:
-        return 1.0  # frío relativo limita el impacto vectorial
-    if lluvia_7d_mm >= 80.0:
-        return 1.25
-    if lluvia_7d_mm >= 40.0:
-        return 1.15
-    if lluvia_7d_mm >= 20.0:
-        return 1.07
-    return 1.0
 
 def _load_geo_base() -> dict:
     global _GEO_CACHE
@@ -106,6 +114,136 @@ def _iter_dge_cache_files(departamento: str | None = None) -> list[Path]:
     return []
 
 
+def _se_to_slug(se_val: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", se_val.strip().lower()).strip("_")
+
+
+def _load_history_manifest_map() -> dict[str, dict]:
+    if not HISTORY_MANIFEST.exists():
+        return {}
+    items = json.loads(HISTORY_MANIFEST.read_text(encoding="utf-8"))
+    if not isinstance(items, list):
+        return {}
+    out: dict[str, dict] = {}
+    for it in items:
+        if isinstance(it, dict) and it.get("se"):
+            out[_se_to_slug(str(it["se"]))] = it
+    return out
+
+
+def _fetch_senamhi_sta_window(start_date: str | None, end_date: str | None, departamento: str) -> dict:
+    if not SENAMHI_STA_URL:
+        return {"type": "FeatureCollection", "features": []}
+
+    params: dict[str, str] = {}
+    if start_date:
+        params["start_date"] = start_date
+    if end_date:
+        params["end_date"] = end_date
+    if departamento and not _is_nacional(departamento):
+        params["departamento"] = departamento.upper().replace("_", " ")
+
+    sep = "&" if "?" in SENAMHI_STA_URL else "?"
+    url = f"{SENAMHI_STA_URL}{sep}{urllib.parse.urlencode(params)}" if params else SENAMHI_STA_URL
+
+    headers = {"Accept": "application/json"}
+    if SENAMHI_API_KEY:
+        headers["apikey"] = SENAMHI_API_KEY
+
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        raw = json.loads(resp.read().decode("utf-8"))
+
+    if isinstance(raw, dict) and raw.get("type") == "FeatureCollection":
+        return raw
+
+    rows = raw.get("value") if isinstance(raw, dict) else raw
+    if not isinstance(rows, list):
+        rows = []
+
+    features = []
+    for idx, item in enumerate(rows, start=1):
+        if not isinstance(item, dict):
+            continue
+        geom = item.get("geometry") or {}
+        coords = geom.get("coordinates")
+        lat = item.get("lat", item.get("latitud"))
+        lon = item.get("lon", item.get("longitud"))
+
+        if isinstance(coords, (list, tuple)) and len(coords) >= 2:
+            lon, lat = coords[0], coords[1]
+        if lat is None or lon is None:
+            continue
+
+        dep = _clean_str(item.get("departamento") or "").upper().replace(" ", "_")
+        if departamento and not _is_nacional(departamento):
+            target = departamento.upper().replace("_", " ")
+            if dep and dep.replace("_", " ") != target:
+                continue
+
+        features.append({
+            "type": "Feature",
+            "id": idx,
+            "geometry": {"type": "Point", "coordinates": [float(lon), float(lat)]},
+            "properties": {
+                "estacion": item.get("estacion") or item.get("name") or f"STA-{idx}",
+                "variable": item.get("variable") or item.get("observedProperty") or "sta",
+                "valor": item.get("valor", item.get("result")),
+                "unidad": item.get("unidad") or item.get("unit") or "",
+                "fecha": item.get("phenomenonTime") or item.get("fecha") or end_date or "",
+                "departamento": dep,
+            },
+        })
+
+    return {"type": "FeatureCollection", "features": features}
+
+
+@app.get("/api/senamhi/sta")
+def get_senamhi_sta(
+    departamento: str = Query(default="ALL"),
+    se: str | None = Query(default=None),
+    refresh: bool = Query(default=False),
+):
+    manifest_map = _load_history_manifest_map()
+    corte = manifest_map.get(_se_to_slug(se)) if se else None
+    start_d = (corte or {}).get("start_date")
+    end_d = (corte or {}).get("end_date")
+
+    cache_fp = (HISTORY_DIR / _se_to_slug(se) / "senamhi_sta.json") if se else None
+    if cache_fp and cache_fp.exists() and not refresh:
+        cached = _load_json_cached(cache_fp)
+        feats = cached.get("features") or []
+        if not _is_nacional(departamento):
+            target = departamento.upper().replace("_", " ")
+            feats = [
+                f for f in feats
+                if _clean_str((f.get("properties") or {}).get("departamento")).upper().replace("_", " ") == target
+            ]
+        return {"type": "FeatureCollection", "features": feats}
+
+    try:
+        fc = _fetch_senamhi_sta_window(start_d, end_d, departamento)
+    except Exception:
+        return {"type": "FeatureCollection", "features": []}
+
+    if cache_fp and _is_nacional(departamento) and (fc.get("features") or []):
+        cache_fp.parent.mkdir(parents=True, exist_ok=True)
+        cache_fp.write_text(json.dumps(fc, ensure_ascii=False), encoding="utf-8")
+
+    return fc
+
+
+@app.get("/api/historico/se")
+def get_historico_se():
+    if not HISTORY_MANIFEST.exists():
+        return {"cortes": []}
+    items = json.loads(HISTORY_MANIFEST.read_text(encoding="utf-8"))
+    if not isinstance(items, list):
+        items = []
+    ordered = sorted(items, key=lambda x: (x.get("end_date") or "", x.get("se") or ""))
+    return {"cortes": ordered}
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
@@ -127,6 +265,7 @@ def get_meta(departamento: str = Query(default="ALL")):
     starts: list[str] = []
     ends: list[str] = []
     ses_validas: list[str] = []
+    extracted_times: list[str] = []
     max_mtime = 0.0
 
     for fp in files:
@@ -145,6 +284,8 @@ def get_meta(departamento: str = Query(default="ALL")):
             or payload.get("semana_situacional")
             or ""
         )
+        ext_utc = _clean_str(payload.get("extracted_at_utc") or "")
+
         se_label, se_num = _calcular_se(end_d)
         if se_raw:
             se_label = se_raw if se_raw.upper().startswith("SE") else f"SE {se_raw}"
@@ -159,12 +300,15 @@ def get_meta(departamento: str = Query(default="ALL")):
             ends.append(end_d)
         if se_label:
             ses_validas.append(se_label)
+        if ext_utc:
+            extracted_times.append(ext_utc)
 
         por_depa[dep] = {
             "start_date": start_d or None,
             "end_date": end_d or None,
             "semana_situacional": se_label,
             "se": se_num,
+            "extracted_at_utc": ext_utc or None,
             "archivo": fp.name,
         }
 
@@ -186,12 +330,47 @@ def get_meta(departamento: str = Query(default="ALL")):
         "se_disparos": len(set(ses_validas)) > 1,
         "departamentos_cacheados": len(por_depa),
         "por_departamento": por_depa,
+        "ultima_extraccion_utc": max(extracted_times) if extracted_times else None,
         "ultima_extraccion_local": (
             datetime.fromtimestamp(max_mtime).isoformat(timespec="seconds")
             if max_mtime
             else None
         ),
     }
+
+
+@app.get("/api/snapshots")
+def get_snapshots():
+    if not MANIFEST_FILE.exists():
+        return {"vigente": None, "historicos": []}
+    items = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
+    if not isinstance(items, list) or not items:
+        return {"vigente": None, "historicos": []}
+    return {
+        "vigente": items[0],
+        "historicos": items,
+    }
+
+
+@app.get("/api/snapshots/{filename}")
+def download_snapshot(filename: str):
+    if not MANIFEST_FILE.exists():
+        raise HTTPException(status_code=404, detail="No hay manifiesto de snapshots.")
+    items = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
+    allowed = {i.get("file") for i in items if isinstance(i, dict) and i.get("file")}
+    if filename not in allowed:
+        raise HTTPException(status_code=404, detail="Archivo no registrado en el manifiesto.")
+
+    snap_root = SNAP_DIR.resolve()
+    fp = (SNAP_DIR / filename).resolve()
+    if fp.parent != snap_root or not fp.exists():
+        raise HTTPException(status_code=404, detail="Archivo no encontrado.")
+
+    return FileResponse(
+        path=str(fp),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        filename=filename,
+    )
 
 
 @app.get("/api/distritos")
@@ -209,7 +388,60 @@ def get_distritos(departamento: str | None = Query(default=None)):
 
 
 @app.get("/api/dengue-puntos")
-def get_dengue_puntos(departamento: str = Query(default="ALL")):
+def get_dengue_puntos(
+    departamento: str = Query(default="ALL"),
+    se: str | None = Query(default=None),
+):
+    if se and se.strip():
+        slug = _se_to_slug(se)
+        pts_fp = HISTORY_DIR / slug / "geo_pts.json"
+        if not pts_fp.exists():
+            return {"type": "FeatureCollection", "features": []}
+
+        raw_pts = _load_json_cached(pts_fp)
+        if isinstance(raw_pts, dict):
+            raw_pts = raw_pts.get("geo_pts") or []
+
+        dep_filter = _clean_str(departamento).upper().replace(" ", "_")
+        es_nacional = _is_nacional(departamento)
+        features = []
+
+        for item in raw_pts if isinstance(raw_pts, list) else []:
+            depa_label = ""
+            if isinstance(item, dict):
+                lat = item.get("lat")
+                lon = item.get("lon", item.get("lng"))
+                peso = item.get("peso", item.get("w", 1))
+                depa_label = _clean_str(item.get("departamento") or "").upper().replace(" ", "_")
+            elif isinstance(item, (list, tuple)) and len(item) >= 2:
+                lat, lon = item[0], item[1]
+                peso = item[2] if len(item) >= 3 and item[2] is not None else 1
+                if len(item) >= 4 and item[3]:
+                    depa_label = _clean_str(item[3]).upper().replace(" ", "_")
+            else:
+                continue
+
+            if lat is None or lon is None:
+                continue
+            if not es_nacional and depa_label and depa_label != dep_filter:
+                continue
+
+            features.append({
+                "type": "Feature",
+                "geometry": {
+                    "type": "Point",
+                    "coordinates": [float(lon), float(lat)],
+                },
+                "properties": {
+                    "tipo": "geo",
+                    "peso": float(peso),
+                    "departamento": depa_label,
+                    "se": se.strip(),
+                },
+            })
+
+        return {"type": "FeatureCollection", "features": features}
+
     files = _iter_dge_cache_files(departamento)
     if not files:
         if _is_nacional(departamento):
@@ -329,5 +561,139 @@ def get_mapa(departamento: str | None = Query(default=None)):
     return {"type": "FeatureCollection", "features": features}
 
 
+def _contar_ubigeo_en_raw_cache(carpeta: Path, ub: str, dep_norm: str | None) -> float | None:
+    raw_dir = carpeta / "_raw_cache"
+    if not raw_dir.exists():
+        return None
+    archivos = (
+        [raw_dir / f"{dep_norm}.json"]
+        if dep_norm and (raw_dir / f"{dep_norm}.json").exists()
+        else list(raw_dir.glob("*.json"))
+    )
+    total = 0.0
+    hits = 0
+    for fp in archivos:
+        try:
+            data = json.loads(fp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        rows = (
+            data.get("data")
+            if isinstance(data, dict) and isinstance(data.get("data"), list)
+            else (data if isinstance(data, list) else [])
+        )
+        for r in rows:
+            if not isinstance(r, dict):
+                continue
+            code = str(
+                r.get("ubigeo")
+                or r.get("UBIGEO")
+                or r.get("cod_ubigeo")
+                or r.get("ubigeo_domicilio")
+                or ""
+            ).strip().zfill(6)
+            if code == ub:
+                peso = r.get("casos") or r.get("total") or 1
+                try:
+                    total += float(peso)
+                except Exception:
+                    total += 1.0
+                hits += 1
+    return total if hits > 0 else None
+
+
+@app.get("/api/historico/distrito")
+def get_historico_distrito(ubigeo: str = Query(..., min_length=1)):
+    ub = str(ubigeo).strip().zfill(6)
+    manifest_fp = HISTORY_DIR / "manifest_history.json"
+    if not manifest_fp.exists():
+        return {"ubigeo": ub, "serie": []}
+
+    cortes = json.loads(manifest_fp.read_text(encoding="utf-8"))
+    if not isinstance(cortes, list):
+        return {"ubigeo": ub, "serie": []}
+
+    dss_rows = json.loads(DATA_FILE.read_text(encoding="utf-8")) if DATA_FILE.exists() else []
+    dss_by_ub = {
+        str(r.get("ubigeo") or "").strip().zfill(6): r
+        for r in dss_rows
+        if isinstance(r, dict)
+    }
+    dep_dss_totals: dict[str, float] = {}
+    for r in dss_rows:
+        if not isinstance(r, dict):
+            continue
+        dep = _norm_depa(r.get("departamento"))
+        dep_dss_totals[dep] = dep_dss_totals.get(dep, 0.0) + max(
+            0.0, float(r.get("casos_domicilio") or 0.0)
+        )
+
+    dep_dist = _norm_depa(dss_by_ub.get(ub, {}).get("departamento"))
+    base_dist = max(0.0, float(dss_by_ub.get(ub, {}).get("casos_domicilio") or 0.0))
+    dep_dss_total = dep_dss_totals.get(dep_dist, 0.0)
+
+    cortes_sorted = sorted(
+        [c for c in cortes if isinstance(c, dict)],
+        key=lambda c: (str(c.get("end_date") or ""), str(c.get("se") or "")),
+    )
+
+    serie = []
+    for c in cortes_sorted:
+        se_label = str(c.get("se") or "")
+        slug = str(c.get("slug") or _se_to_slug(se_label))
+        carpeta = HISTORY_DIR / slug
+        if not carpeta.exists():
+            continue
+
+        casos = None
+        aproximado = False
+
+        # 1) Intento directo en _raw_cache/<DEP>.json (es un dict resumen por departamento)
+        raw_fp = carpeta / "_raw_cache" / f"{dep_dist}.json" if dep_dist else None
+        if raw_fp and raw_fp.exists():
+            try:
+                raw_data = json.loads(raw_fp.read_text(encoding="utf-8"))
+                if isinstance(raw_data, dict):
+                    dep_total = raw_data.get("casos_notificados")
+                    if dep_total is None:
+                        dep_total = raw_data.get("geo_cases_sum")
+                    if isinstance(dep_total, (int, float)) and dep_dss_total > 0:
+                        casos = round((base_dist / dep_dss_total) * float(dep_total), 1)
+                        aproximado = True
+            except Exception:
+                pass
+
+        # 2) Fallback en resumen_deptos.json (lista de dicts por departamento)
+        if casos is None and dep_dist and base_dist > 0 and dep_dss_total > 0:
+            resumen_fp = carpeta / "resumen_deptos.json"
+            if resumen_fp.exists():
+                try:
+                    res_data = json.loads(resumen_fp.read_text(encoding="utf-8"))
+                    if isinstance(res_data, list):
+                        for item in res_data:
+                            if not isinstance(item, dict):
+                                continue
+                            if _norm_depa(item.get("departamento")) == dep_dist:
+                                dep_total = item.get("casos_notificados")
+                                if dep_total is None:
+                                    dep_total = item.get("geo_cases_sum")
+                                if isinstance(dep_total, (int, float)):
+                                    casos = round((base_dist / dep_dss_total) * float(dep_total), 1)
+                                    aproximado = True
+                                break
+                except Exception:
+                    pass
+
+        serie.append({
+            "se": se_label,
+            "slug": slug,
+            "end_date": c.get("end_date"),
+            "casos": casos,
+            "aproximado": aproximado,
+        })
+
+    return {"ubigeo": ub, "serie": serie}
+
+# SIEMPRE al final, después de todas las rutas /api/...
 if WEB_DIR.exists():
     app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")

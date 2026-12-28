@@ -1,1 +1,73 @@
-{"departamento":"AYACUCHO","start_date":"2026-12-06","end_date":"2026-12-12","fetched_at":"2026-12-26T22:21:24Z","casos_notificados":12,"casos_georreferenciados":10,"sin_casos":false,"dias":6,"raw_total_points_count":10,"geo_cases_sum":10,"ref_cases_sum":0,"extra_cases_sum":0,"geo_unique_points":10,"ref_unique_points":0,"extra_unique_points":0,"geo_pts":[[-13.74972,-73.93111,1],[-12.76983,-73.65739,1],[-12.62482,-73.7892,1],[-12.62467,-73.7912,1],[-12.62462,-73.79114,1],[-12.62394,-73.79141,1],[-12.62248,-73.794,1],[-12.62221,-73.79417,1],[-12.41428,-74.0003,1],[-12.41256,-74.00129,1]],"ref_pts":[],"extra_total_pts":[],"elapsed_s":8.1}
+{
+  "departamento": "AYACUCHO",
+  "start_date": "2026-12-06",
+  "end_date": "2026-12-12",
+  "fetched_at": "2026-12-26T22:21:24Z",
+  "casos_notificados": 12,
+  "casos_georreferenciados": 10,
+  "sin_casos": false,
+  "dias": 6,
+  "raw_total_points_count": 10,
+  "geo_cases_sum": 10,
+  "ref_cases_sum": 0,
+  "extra_cases_sum": 0,
+  "geo_unique_points": 10,
+  "ref_unique_points": 0,
+  "extra_unique_points": 0,
+  "geo_pts": [
+    [
+      -13.74972,
+      -73.93111,
+      1
+    ],
+    [
+      -12.76983,
+      -73.65739,
+      1
+    ],
+    [
+      -12.62482,
+      -73.7892,
+      1
+    ],
+    [
+      -12.62467,
+      -73.7912,
+      1
+    ],
+    [
+      -12.62462,
+      -73.79114,
+      1
+    ],
+    [
+      -12.62394,
+      -73.79141,
+      1
+    ],
+    [
+      -12.62248,
+      -73.794,
+      1
+    ],
+    [
+      -12.62221,
+      -73.79417,
+      1
+    ],
+    [
+      -12.41428,
+      -74.0003,
+      1
+    ],
+    [
+      -12.41256,
+      -74.00129,
+      1
+    ]
+  ],
+  "ref_pts": [],
+  "extra_total_pts": [],
+  "elapsed_s": 8.1,
+  "extracted_at_utc": "2026-12-28T15:39:40+00:00"
+}

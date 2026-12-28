@@ -14,10 +14,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 264,
-      "regular_6s": 345,
-      "malo_6s": 483
-    }
+      "bueno_6s": 2375,
+      "regular_6s": 4965,
+      "malo_6s": 11581
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200115",
@@ -34,10 +35,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 183,
-      "regular_6s": 238,
-      "malo_6s": 334
-    }
+      "bueno_6s": 1642,
+      "regular_6s": 3432,
+      "malo_6s": 8006
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200104",
@@ -54,10 +56,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 174,
-      "regular_6s": 226,
-      "malo_6s": 317
-    }
+      "bueno_6s": 1559,
+      "regular_6s": 3260,
+      "malo_6s": 7603
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200101",
@@ -74,10 +77,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 137,
-      "regular_6s": 178,
-      "malo_6s": 250
-    }
+      "bueno_6s": 1229,
+      "regular_6s": 2569,
+      "malo_6s": 5992
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160201",
@@ -94,10 +98,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 135,
-      "regular_6s": 176,
-      "malo_6s": 246
-    }
+      "bueno_6s": 1072,
+      "regular_6s": 2264,
+      "malo_6s": 5326
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200401",
@@ -114,10 +119,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 91,
-      "regular_6s": 118,
-      "malo_6s": 166
-    }
+      "bueno_6s": 816,
+      "regular_6s": 1705,
+      "malo_6s": 3978
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240101",
@@ -134,10 +140,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 87,
-      "regular_6s": 114,
-      "malo_6s": 160
-    }
+      "bueno_6s": 1244,
+      "regular_6s": 2666,
+      "malo_6s": 6355
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200114",
@@ -154,10 +161,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 86,
-      "regular_6s": 112,
-      "malo_6s": 158
-    }
+      "bueno_6s": 774,
+      "regular_6s": 1619,
+      "malo_6s": 3776
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200701",
@@ -174,10 +182,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 83,
-      "regular_6s": 108,
-      "malo_6s": 151
-    }
+      "bueno_6s": 743,
+      "regular_6s": 1554,
+      "malo_6s": 3625
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140112",
@@ -194,10 +203,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 80,
-      "regular_6s": 105,
-      "malo_6s": 147
-    }
+      "bueno_6s": 779,
+      "regular_6s": 1504,
+      "malo_6s": 3256
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200501",
@@ -214,10 +224,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 76,
-      "regular_6s": 99,
-      "malo_6s": 139
-    }
+      "bueno_6s": 681,
+      "regular_6s": 1425,
+      "malo_6s": 3323
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200602",
@@ -234,10 +245,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 71,
-      "regular_6s": 93,
-      "malo_6s": 130
-    }
+      "bueno_6s": 640,
+      "regular_6s": 1338,
+      "malo_6s": 3122
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140201",
@@ -254,10 +266,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 71,
-      "regular_6s": 93,
-      "malo_6s": 130
-    }
+      "bueno_6s": 690,
+      "regular_6s": 1332,
+      "malo_6s": 2884
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160113",
@@ -274,10 +287,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 67,
-      "regular_6s": 87,
-      "malo_6s": 122
-    }
+      "bueno_6s": 532,
+      "regular_6s": 1122,
+      "malo_6s": 2640
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200105",
@@ -294,10 +308,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 64,
-      "regular_6s": 84,
-      "malo_6s": 118
-    }
+      "bueno_6s": 578,
+      "regular_6s": 1209,
+      "malo_6s": 2820
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140106",
@@ -314,10 +329,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 56,
-      "regular_6s": 74,
-      "malo_6s": 103
-    }
+      "bueno_6s": 545,
+      "regular_6s": 1053,
+      "malo_6s": 2279
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140101",
@@ -334,10 +350,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 53,
-      "regular_6s": 69,
-      "malo_6s": 97
-    }
+      "bueno_6s": 512,
+      "regular_6s": 988,
+      "malo_6s": 2140
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200109",
@@ -354,10 +371,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 51,
-      "regular_6s": 66,
-      "malo_6s": 92
-    }
+      "bueno_6s": 454,
+      "regular_6s": 950,
+      "malo_6s": 2215
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240301",
@@ -374,10 +392,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 51,
-      "regular_6s": 66,
-      "malo_6s": 92
-    }
+      "bueno_6s": 720,
+      "regular_6s": 1544,
+      "malo_6s": 3679
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160206",
@@ -394,10 +413,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 51,
-      "regular_6s": 66,
-      "malo_6s": 92
-    }
+      "bueno_6s": 403,
+      "regular_6s": 851,
+      "malo_6s": 2003
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200407",
@@ -414,10 +434,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 44,
-      "regular_6s": 57,
-      "malo_6s": 80
-    }
+      "bueno_6s": 392,
+      "regular_6s": 820,
+      "malo_6s": 1913
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140117",
@@ -434,10 +455,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 41,
-      "regular_6s": 54,
-      "malo_6s": 76
-    }
+      "bueno_6s": 401,
+      "regular_6s": 773,
+      "malo_6s": 1675
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160501",
@@ -454,10 +476,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 37,
-      "regular_6s": 48,
-      "malo_6s": 67
-    }
+      "bueno_6s": 293,
+      "regular_6s": 619,
+      "malo_6s": 1457
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140118",
@@ -474,10 +497,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 33,
-      "regular_6s": 44,
-      "malo_6s": 61
-    }
+      "bueno_6s": 323,
+      "regular_6s": 623,
+      "malo_6s": 1349
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200107",
@@ -494,10 +518,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 29,
-      "regular_6s": 38,
-      "malo_6s": 52
-    }
+      "bueno_6s": 258,
+      "regular_6s": 540,
+      "malo_6s": 1259
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160701",
@@ -514,10 +539,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 28,
-      "regular_6s": 36,
-      "malo_6s": 50
-    }
+      "bueno_6s": 220,
+      "regular_6s": 464,
+      "malo_6s": 1093
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240102",
@@ -534,10 +560,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 28,
-      "regular_6s": 36,
-      "malo_6s": 50
-    }
+      "bueno_6s": 393,
+      "regular_6s": 842,
+      "malo_6s": 2007
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200404",
@@ -554,10 +581,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 25,
-      "regular_6s": 33,
-      "malo_6s": 46
-    }
+      "bueno_6s": 227,
+      "regular_6s": 475,
+      "malo_6s": 1108
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160101",
@@ -574,10 +602,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 24,
-      "regular_6s": 32,
-      "malo_6s": 44
-    }
+      "bueno_6s": 192,
+      "regular_6s": 406,
+      "malo_6s": 956
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200606",
@@ -594,10 +623,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 23,
-      "regular_6s": 30,
-      "malo_6s": 42
-    }
+      "bueno_6s": 207,
+      "regular_6s": 432,
+      "malo_6s": 1007
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140120",
@@ -614,10 +644,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 22,
-      "regular_6s": 28,
-      "malo_6s": 40
-    }
+      "bueno_6s": 211,
+      "regular_6s": 408,
+      "malo_6s": 884
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200111",
@@ -634,10 +665,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 21,
-      "regular_6s": 27,
-      "malo_6s": 38
-    }
+      "bueno_6s": 186,
+      "regular_6s": 389,
+      "malo_6s": 906
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200402",
@@ -654,10 +686,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 20,
-      "regular_6s": 26,
-      "malo_6s": 36
-    }
+      "bueno_6s": 176,
+      "regular_6s": 367,
+      "malo_6s": 856
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240104",
@@ -674,10 +707,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 18,
-      "regular_6s": 24,
-      "malo_6s": 34
-    }
+      "bueno_6s": 262,
+      "regular_6s": 561,
+      "malo_6s": 1338
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200801",
@@ -694,10 +728,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 18,
-      "regular_6s": 24,
-      "malo_6s": 34
-    }
+      "bueno_6s": 165,
+      "regular_6s": 345,
+      "malo_6s": 806
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "010701",
@@ -714,10 +749,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 17,
-      "regular_6s": 22,
-      "malo_6s": 32
-    }
+      "bueno_6s": 101,
+      "regular_6s": 199,
+      "malo_6s": 439
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200406",
@@ -734,10 +770,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 17,
-      "regular_6s": 22,
-      "malo_6s": 32
-    }
+      "bueno_6s": 155,
+      "regular_6s": 324,
+      "malo_6s": 755
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140303",
@@ -754,10 +791,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 16,
-      "regular_6s": 21,
-      "malo_6s": 29
-    }
+      "bueno_6s": 156,
+      "regular_6s": 301,
+      "malo_6s": 651
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "010201",
@@ -774,10 +812,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 16,
-      "regular_6s": 21,
-      "malo_6s": 29
-    }
+      "bueno_6s": 94,
+      "regular_6s": 186,
+      "malo_6s": 410
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240203",
@@ -794,10 +833,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 16,
-      "regular_6s": 21,
-      "malo_6s": 29
-    }
+      "bueno_6s": 229,
+      "regular_6s": 491,
+      "malo_6s": 1171
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200705",
@@ -814,10 +854,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 15,
-      "regular_6s": 20,
-      "malo_6s": 27
-    }
+      "bueno_6s": 134,
+      "regular_6s": 281,
+      "malo_6s": 655
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140110",
@@ -834,10 +875,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 15,
-      "regular_6s": 20,
-      "malo_6s": 27
-    }
+      "bueno_6s": 145,
+      "regular_6s": 279,
+      "malo_6s": 605
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160606",
@@ -854,10 +896,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 15,
-      "regular_6s": 20,
-      "malo_6s": 27
-    }
+      "bueno_6s": 119,
+      "regular_6s": 252,
+      "malo_6s": 592
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140108",
@@ -874,10 +917,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 13,
-      "regular_6s": 16,
-      "malo_6s": 23
-    }
+      "bueno_6s": 122,
+      "regular_6s": 236,
+      "malo_6s": 512
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240201",
@@ -894,10 +938,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 13,
-      "regular_6s": 16,
-      "malo_6s": 23
-    }
+      "bueno_6s": 180,
+      "regular_6s": 386,
+      "malo_6s": 920
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140116",
@@ -914,10 +959,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 13,
-      "regular_6s": 16,
-      "malo_6s": 23
-    }
+      "bueno_6s": 122,
+      "regular_6s": 236,
+      "malo_6s": 512
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200608",
@@ -934,10 +980,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 12,
-      "regular_6s": 15,
-      "malo_6s": 21
-    }
+      "bueno_6s": 103,
+      "regular_6s": 216,
+      "malo_6s": 504
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140312",
@@ -954,10 +1001,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 12,
-      "regular_6s": 15,
-      "malo_6s": 21
-    }
+      "bueno_6s": 111,
+      "regular_6s": 215,
+      "malo_6s": 465
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140111",
@@ -974,10 +1022,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 12,
-      "regular_6s": 15,
-      "malo_6s": 21
-    }
+      "bueno_6s": 111,
+      "regular_6s": 215,
+      "malo_6s": 465
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200210",
@@ -994,10 +1043,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 12,
-      "regular_6s": 15,
-      "malo_6s": 21
-    }
+      "bueno_6s": 103,
+      "regular_6s": 216,
+      "malo_6s": 504
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240302",
@@ -1014,10 +1064,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 12,
-      "regular_6s": 15,
-      "malo_6s": 21
-    }
+      "bueno_6s": 164,
+      "regular_6s": 351,
+      "malo_6s": 836
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200504",
@@ -1034,10 +1085,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 10,
-      "regular_6s": 14,
-      "malo_6s": 19
-    }
+      "bueno_6s": 93,
+      "regular_6s": 194,
+      "malo_6s": 453
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200110",
@@ -1054,10 +1106,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 10,
-      "regular_6s": 14,
-      "malo_6s": 19
-    }
+      "bueno_6s": 93,
+      "regular_6s": 194,
+      "malo_6s": 453
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "010702",
@@ -1074,10 +1127,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 10,
-      "regular_6s": 14,
-      "malo_6s": 19
-    }
+      "bueno_6s": 61,
+      "regular_6s": 119,
+      "malo_6s": 264
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "010205",
@@ -1094,10 +1148,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 10,
-      "regular_6s": 14,
-      "malo_6s": 19
-    }
+      "bueno_6s": 61,
+      "regular_6s": 119,
+      "malo_6s": 264
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140119",
@@ -1114,10 +1169,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 10,
-      "regular_6s": 14,
-      "malo_6s": 19
-    }
+      "bueno_6s": 100,
+      "regular_6s": 193,
+      "malo_6s": 419
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140206",
@@ -1134,10 +1190,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 10,
-      "regular_6s": 14,
-      "malo_6s": 19
-    }
+      "bueno_6s": 100,
+      "regular_6s": 193,
+      "malo_6s": 419
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200706",
@@ -1154,10 +1211,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 9,
-      "regular_6s": 12,
-      "malo_6s": 17
-    }
+      "bueno_6s": 83,
+      "regular_6s": 173,
+      "malo_6s": 403
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200207",
@@ -1174,10 +1232,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 9,
-      "regular_6s": 12,
-      "malo_6s": 17
-    }
+      "bueno_6s": 83,
+      "regular_6s": 173,
+      "malo_6s": 403
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "010202",
@@ -1194,10 +1253,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 8,
-      "regular_6s": 10,
-      "malo_6s": 15
-    }
+      "bueno_6s": 47,
+      "regular_6s": 93,
+      "malo_6s": 205
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240105",
@@ -1214,10 +1274,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 8,
-      "regular_6s": 10,
-      "malo_6s": 15
-    }
+      "bueno_6s": 115,
+      "regular_6s": 246,
+      "malo_6s": 585
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140105",
@@ -1234,10 +1295,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 7,
-      "regular_6s": 9,
-      "malo_6s": 13
-    }
+      "bueno_6s": 67,
+      "regular_6s": 129,
+      "malo_6s": 279
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140114",
@@ -1254,10 +1316,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 7,
-      "regular_6s": 9,
-      "malo_6s": 13
-    }
+      "bueno_6s": 67,
+      "regular_6s": 129,
+      "malo_6s": 279
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "010401",
@@ -1274,10 +1337,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 7,
-      "regular_6s": 9,
-      "malo_6s": 13
-    }
+      "bueno_6s": 40,
+      "regular_6s": 80,
+      "malo_6s": 176
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160112",
@@ -1294,10 +1358,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 7,
-      "regular_6s": 9,
-      "malo_6s": 13
-    }
+      "bueno_6s": 55,
+      "regular_6s": 116,
+      "malo_6s": 273
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200505",
@@ -1314,10 +1379,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 7,
-      "regular_6s": 9,
-      "malo_6s": 13
-    }
+      "bueno_6s": 62,
+      "regular_6s": 130,
+      "malo_6s": 302
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200301",
@@ -1334,10 +1400,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 6,
-      "regular_6s": 8,
-      "malo_6s": 10
-    }
+      "bueno_6s": 52,
+      "regular_6s": 108,
+      "malo_6s": 252
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200607",
@@ -1354,10 +1421,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 6,
-      "regular_6s": 8,
-      "malo_6s": 10
-    }
+      "bueno_6s": 52,
+      "regular_6s": 108,
+      "malo_6s": 252
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200605",
@@ -1374,10 +1442,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 6,
-      "regular_6s": 8,
-      "malo_6s": 10
-    }
+      "bueno_6s": 52,
+      "regular_6s": 108,
+      "malo_6s": 252
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160108",
@@ -1394,10 +1463,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 6,
-      "regular_6s": 8,
-      "malo_6s": 10
-    }
+      "bueno_6s": 46,
+      "regular_6s": 97,
+      "malo_6s": 228
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200803",
@@ -1414,10 +1484,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 6,
-      "regular_6s": 8,
-      "malo_6s": 10
-    }
+      "bueno_6s": 52,
+      "regular_6s": 108,
+      "malo_6s": 252
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140301",
@@ -1434,10 +1505,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 6,
-      "regular_6s": 8,
-      "malo_6s": 10
-    }
+      "bueno_6s": 56,
+      "regular_6s": 107,
+      "malo_6s": 233
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140309",
@@ -1454,10 +1526,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 5,
-      "regular_6s": 6,
-      "malo_6s": 8
-    }
+      "bueno_6s": 45,
+      "regular_6s": 86,
+      "malo_6s": 186
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "010203",
@@ -1474,10 +1547,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 5,
-      "regular_6s": 6,
-      "malo_6s": 8
-    }
+      "bueno_6s": 27,
+      "regular_6s": 53,
+      "malo_6s": 117
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140115",
@@ -1494,10 +1568,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 5,
-      "regular_6s": 6,
-      "malo_6s": 8
-    }
+      "bueno_6s": 45,
+      "regular_6s": 86,
+      "malo_6s": 186
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200405",
@@ -1514,10 +1589,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 3,
-      "regular_6s": 4,
-      "malo_6s": 6
-    }
+      "bueno_6s": 31,
+      "regular_6s": 65,
+      "malo_6s": 151
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200502",
@@ -1534,10 +1610,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 3,
-      "regular_6s": 4,
-      "malo_6s": 6
-    }
+      "bueno_6s": 31,
+      "regular_6s": 65,
+      "malo_6s": 151
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140113",
@@ -1554,10 +1631,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 3,
-      "regular_6s": 4,
-      "malo_6s": 6
-    }
+      "bueno_6s": 33,
+      "regular_6s": 64,
+      "malo_6s": 140
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200804",
@@ -1574,10 +1652,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 3,
-      "regular_6s": 4,
-      "malo_6s": 6
-    }
+      "bueno_6s": 31,
+      "regular_6s": 65,
+      "malo_6s": 151
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "010704",
@@ -1594,10 +1673,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 3,
-      "regular_6s": 4,
-      "malo_6s": 6
-    }
+      "bueno_6s": 20,
+      "regular_6s": 40,
+      "malo_6s": 88
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140103",
@@ -1614,10 +1694,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 3,
-      "regular_6s": 4,
-      "malo_6s": 6
-    }
+      "bueno_6s": 33,
+      "regular_6s": 64,
+      "malo_6s": 140
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140307",
@@ -1634,10 +1715,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 3,
-      "regular_6s": 4,
-      "malo_6s": 6
-    }
+      "bueno_6s": 33,
+      "regular_6s": 64,
+      "malo_6s": 140
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200202",
@@ -1654,10 +1736,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 2,
-      "regular_6s": 3,
-      "malo_6s": 4
-    }
+      "bueno_6s": 21,
+      "regular_6s": 43,
+      "malo_6s": 101
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240304",
@@ -1674,10 +1757,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 2,
-      "regular_6s": 3,
-      "malo_6s": 4
-    }
+      "bueno_6s": 33,
+      "regular_6s": 70,
+      "malo_6s": 167
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240103",
@@ -1694,10 +1778,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 2,
-      "regular_6s": 3,
-      "malo_6s": 4
-    }
+      "bueno_6s": 33,
+      "regular_6s": 70,
+      "malo_6s": 167
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160210",
@@ -1714,10 +1799,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 2,
-      "regular_6s": 3,
-      "malo_6s": 4
-    }
+      "bueno_6s": 18,
+      "regular_6s": 39,
+      "malo_6s": 91
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140107",
@@ -1734,10 +1820,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 2,
-      "regular_6s": 3,
-      "malo_6s": 4
-    }
+      "bueno_6s": 22,
+      "regular_6s": 43,
+      "malo_6s": 93
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160211",
@@ -1754,10 +1841,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 9,
+      "regular_6s": 19,
+      "malo_6s": 46
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140302",
@@ -1774,10 +1862,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 11,
+      "regular_6s": 21,
+      "malo_6s": 47
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "010206",
@@ -1794,10 +1883,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 7,
+      "regular_6s": 13,
+      "malo_6s": 29
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "010204",
@@ -1814,10 +1904,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 7,
+      "regular_6s": 13,
+      "malo_6s": 29
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140204",
@@ -1834,10 +1925,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 11,
+      "regular_6s": 21,
+      "malo_6s": 47
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140102",
@@ -1854,10 +1946,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 11,
+      "regular_6s": 21,
+      "malo_6s": 47
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200108",
@@ -1874,10 +1967,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 10,
+      "regular_6s": 22,
+      "malo_6s": 50
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160104",
@@ -1894,10 +1988,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 9,
+      "regular_6s": 19,
+      "malo_6s": 46
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160706",
@@ -1914,10 +2009,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 9,
+      "regular_6s": 19,
+      "malo_6s": 46
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160205",
@@ -1934,10 +2030,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 9,
+      "regular_6s": 19,
+      "malo_6s": 46
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160705",
@@ -1954,10 +2051,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 9,
+      "regular_6s": 19,
+      "malo_6s": 46
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160604",
@@ -1974,10 +2072,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 9,
+      "regular_6s": 19,
+      "malo_6s": 46
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160202",
@@ -1994,10 +2093,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 9,
+      "regular_6s": 19,
+      "malo_6s": 46
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160503",
@@ -2014,10 +2114,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 9,
+      "regular_6s": 19,
+      "malo_6s": 46
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200703",
@@ -2034,10 +2135,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 10,
+      "regular_6s": 22,
+      "malo_6s": 50
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200206",
@@ -2054,10 +2156,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 10,
+      "regular_6s": 22,
+      "malo_6s": 50
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200307",
@@ -2074,10 +2177,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 10,
+      "regular_6s": 22,
+      "malo_6s": 50
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200308",
@@ -2094,10 +2198,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 10,
+      "regular_6s": 22,
+      "malo_6s": 50
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200704",
@@ -2114,10 +2219,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 10,
+      "regular_6s": 22,
+      "malo_6s": 50
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240106",
@@ -2134,10 +2240,11 @@
     "lluvia_anomalia_mm": 0.0,
     "ipi": 0.0,
     "escenarios": {
-      "bueno_6s": 1,
-      "regular_6s": 2,
-      "malo_6s": 2
-    }
+      "bueno_6s": 16,
+      "regular_6s": 35,
+      "malo_6s": 84
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140311",
@@ -2157,7 +2264,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140205",
@@ -2177,7 +2285,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140305",
@@ -2197,7 +2306,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140306",
@@ -2217,7 +2327,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140304",
@@ -2237,7 +2348,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140203",
@@ -2257,7 +2369,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "140308",
@@ -2277,7 +2390,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160601",
@@ -2297,7 +2411,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "160401",
@@ -2317,7 +2432,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200806",
@@ -2337,7 +2453,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200306",
@@ -2357,7 +2474,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200302",
@@ -2377,7 +2495,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200408",
@@ -2397,7 +2516,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200603",
@@ -2417,7 +2537,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200507",
@@ -2437,7 +2558,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200604",
@@ -2457,7 +2579,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "200702",
@@ -2477,7 +2600,8 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   },
   {
     "ubigeo": "240202",
@@ -2497,6 +2621,7 @@
       "bueno_6s": 0,
       "regular_6s": 0,
       "malo_6s": 0
-    }
+    },
+    "proyeccion_fuente": "historial_se_50-2026_ponderado"
   }
 ]
