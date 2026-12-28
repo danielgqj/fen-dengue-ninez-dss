@@ -5,6 +5,7 @@ import os
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import Any
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -44,7 +45,7 @@ app.add_middleware(
 )
 
 _GEO_CACHE: dict | None = None
-_DGE_FILE_CACHE: dict[str, tuple[float, dict]] = {}
+_FILE_CACHE: dict[str, tuple[float, Any]] = {}
 
 
 def _clean_str(val) -> str:
@@ -75,22 +76,42 @@ def _calcular_se(fecha_str: str) -> tuple[str | None, int | None]:
         return None, None
 
 
+def _round_coords(coords: Any, precision: int = 5) -> Any:
+    if isinstance(coords, (int, float)):
+        return round(coords, precision)
+    if isinstance(coords, list):
+        return [_round_coords(c, precision) for c in coords]
+    return coords
+
+
 def _load_geo_base() -> dict:
     global _GEO_CACHE
     if _GEO_CACHE is None and GEO_FILE.exists():
-        _GEO_CACHE = json.loads(GEO_FILE.read_text(encoding="utf-8"))
+        raw = json.loads(GEO_FILE.read_text(encoding="utf-8"))
+        for feat in raw.get("features", []):
+            geom = feat.get("geometry")
+            if isinstance(geom, dict) and "coordinates" in geom:
+                geom["coordinates"] = _round_coords(geom["coordinates"], 5)
+        _GEO_CACHE = raw
     return _GEO_CACHE or {"type": "FeatureCollection", "features": []}
 
 
-def _load_json_cached(fp: Path) -> dict:
+def _load_json_cached(fp: Path) -> Any:
     key = str(fp.resolve())
     mtime = fp.stat().st_mtime
-    cached = _DGE_FILE_CACHE.get(key)
+    cached = _FILE_CACHE.get(key)
     if cached and cached[0] == mtime:
         return cached[1]
     data = json.loads(fp.read_text(encoding="utf-8"))
-    _DGE_FILE_CACHE[key] = (mtime, data)
+    _FILE_CACHE[key] = (mtime, data)
     return data
+
+
+def _load_dss_rows() -> list[dict]:
+    if not DATA_FILE.exists():
+        return []
+    data = _load_json_cached(DATA_FILE)
+    return data if isinstance(data, list) else []
 
 
 def _iter_dge_cache_files(departamento: str | None = None) -> list[Path]:
@@ -121,7 +142,7 @@ def _se_to_slug(se_val: str) -> str:
 def _load_history_manifest_map() -> dict[str, dict]:
     if not HISTORY_MANIFEST.exists():
         return {}
-    items = json.loads(HISTORY_MANIFEST.read_text(encoding="utf-8"))
+    items = _load_json_cached(HISTORY_MANIFEST)
     if not isinstance(items, list):
         return {}
     out: dict[str, dict] = {}
@@ -184,7 +205,7 @@ def _fetch_senamhi_sta_window(start_date: str | None, end_date: str | None, depa
         features.append({
             "type": "Feature",
             "id": idx,
-            "geometry": {"type": "Point", "coordinates": [float(lon), float(lat)]},
+            "geometry": {"type": "Point", "coordinates": [round(float(lon), 5), round(float(lat), 5)]},
             "properties": {
                 "estacion": item.get("estacion") or item.get("name") or f"STA-{idx}",
                 "variable": item.get("variable") or item.get("observedProperty") or "sta",
@@ -237,7 +258,7 @@ def get_senamhi_sta(
 def get_historico_se():
     if not HISTORY_MANIFEST.exists():
         return {"cortes": []}
-    items = json.loads(HISTORY_MANIFEST.read_text(encoding="utf-8"))
+    items = _load_json_cached(HISTORY_MANIFEST)
     if not isinstance(items, list):
         items = []
     ordered = sorted(items, key=lambda x: (x.get("end_date") or "", x.get("se") or ""))
@@ -343,7 +364,7 @@ def get_meta(departamento: str = Query(default="ALL")):
 def get_snapshots():
     if not MANIFEST_FILE.exists():
         return {"vigente": None, "historicos": []}
-    items = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
+    items = _load_json_cached(MANIFEST_FILE)
     if not isinstance(items, list) or not items:
         return {"vigente": None, "historicos": []}
     return {
@@ -356,7 +377,7 @@ def get_snapshots():
 def download_snapshot(filename: str):
     if not MANIFEST_FILE.exists():
         raise HTTPException(status_code=404, detail="No hay manifiesto de snapshots.")
-    items = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
+    items = _load_json_cached(MANIFEST_FILE)
     allowed = {i.get("file") for i in items if isinstance(i, dict) and i.get("file")}
     if filename not in allowed:
         raise HTTPException(status_code=404, detail="Archivo no registrado en el manifiesto.")
@@ -375,9 +396,7 @@ def download_snapshot(filename: str):
 
 @app.get("/api/distritos")
 def get_distritos(departamento: str | None = Query(default=None)):
-    if not DATA_FILE.exists():
-        return []
-    rows = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    rows = _load_dss_rows()
     if departamento and not _is_nacional(departamento):
         target = _clean_str(departamento).upper().replace("_", " ")
         rows = [
@@ -430,7 +449,7 @@ def get_dengue_puntos(
                 "type": "Feature",
                 "geometry": {
                     "type": "Point",
-                    "coordinates": [float(lon), float(lat)],
+                    "coordinates": [round(float(lon), 5), round(float(lat), 5)],
                 },
                 "properties": {
                     "tipo": "geo",
@@ -478,7 +497,7 @@ def get_dengue_puntos(
                 "type": "Feature",
                 "geometry": {
                     "type": "Point",
-                    "coordinates": [float(lon), float(lat)],
+                    "coordinates": [round(float(lon), 5), round(float(lat), 5)],
                 },
                 "properties": {
                     "tipo": "geo",
@@ -500,10 +519,8 @@ def get_mapa(departamento: str | None = Query(default=None)):
     if not geo_base.get("features"):
         return {"type": "FeatureCollection", "features": []}
 
-    metrics: dict[str, dict] = {}
-    if DATA_FILE.exists():
-        rows = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-        metrics = {str(r["ubigeo"]).strip().zfill(6): r for r in rows}
+    rows = _load_dss_rows()
+    metrics = {str(r["ubigeo"]).strip().zfill(6): r for r in rows if isinstance(r, dict) and r.get("ubigeo")}
 
     filter_dep = None
     if departamento and not _is_nacional(departamento):
@@ -561,59 +578,17 @@ def get_mapa(departamento: str | None = Query(default=None)):
     return {"type": "FeatureCollection", "features": features}
 
 
-def _contar_ubigeo_en_raw_cache(carpeta: Path, ub: str, dep_norm: str | None) -> float | None:
-    raw_dir = carpeta / "_raw_cache"
-    if not raw_dir.exists():
-        return None
-    archivos = (
-        [raw_dir / f"{dep_norm}.json"]
-        if dep_norm and (raw_dir / f"{dep_norm}.json").exists()
-        else list(raw_dir.glob("*.json"))
-    )
-    total = 0.0
-    hits = 0
-    for fp in archivos:
-        try:
-            data = json.loads(fp.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        rows = (
-            data.get("data")
-            if isinstance(data, dict) and isinstance(data.get("data"), list)
-            else (data if isinstance(data, list) else [])
-        )
-        for r in rows:
-            if not isinstance(r, dict):
-                continue
-            code = str(
-                r.get("ubigeo")
-                or r.get("UBIGEO")
-                or r.get("cod_ubigeo")
-                or r.get("ubigeo_domicilio")
-                or ""
-            ).strip().zfill(6)
-            if code == ub:
-                peso = r.get("casos") or r.get("total") or 1
-                try:
-                    total += float(peso)
-                except Exception:
-                    total += 1.0
-                hits += 1
-    return total if hits > 0 else None
-
-
 @app.get("/api/historico/distrito")
 def get_historico_distrito(ubigeo: str = Query(..., min_length=1)):
     ub = str(ubigeo).strip().zfill(6)
-    manifest_fp = HISTORY_DIR / "manifest_history.json"
-    if not manifest_fp.exists():
+    if not HISTORY_MANIFEST.exists():
         return {"ubigeo": ub, "serie": []}
 
-    cortes = json.loads(manifest_fp.read_text(encoding="utf-8"))
+    cortes = _load_json_cached(HISTORY_MANIFEST)
     if not isinstance(cortes, list):
         return {"ubigeo": ub, "serie": []}
 
-    dss_rows = json.loads(DATA_FILE.read_text(encoding="utf-8")) if DATA_FILE.exists() else []
+    dss_rows = _load_dss_rows()
     dss_by_ub = {
         str(r.get("ubigeo") or "").strip().zfill(6): r
         for r in dss_rows
@@ -648,11 +623,11 @@ def get_historico_distrito(ubigeo: str = Query(..., min_length=1)):
         casos = None
         aproximado = False
 
-        # 1) Intento directo en _raw_cache/<DEP>.json (es un dict resumen por departamento)
+        # 1) Intento directo en _raw_cache/<DEP>.json (dict resumen por departamento)
         raw_fp = carpeta / "_raw_cache" / f"{dep_dist}.json" if dep_dist else None
         if raw_fp and raw_fp.exists():
             try:
-                raw_data = json.loads(raw_fp.read_text(encoding="utf-8"))
+                raw_data = _load_json_cached(raw_fp)
                 if isinstance(raw_data, dict):
                     dep_total = raw_data.get("casos_notificados")
                     if dep_total is None:
@@ -668,7 +643,7 @@ def get_historico_distrito(ubigeo: str = Query(..., min_length=1)):
             resumen_fp = carpeta / "resumen_deptos.json"
             if resumen_fp.exists():
                 try:
-                    res_data = json.loads(resumen_fp.read_text(encoding="utf-8"))
+                    res_data = _load_json_cached(resumen_fp)
                     if isinstance(res_data, list):
                         for item in res_data:
                             if not isinstance(item, dict):
@@ -693,6 +668,7 @@ def get_historico_distrito(ubigeo: str = Query(..., min_length=1)):
         })
 
     return {"ubigeo": ub, "serie": serie}
+
 
 # SIEMPRE al final, después de todas las rutas /api/...
 if WEB_DIR.exists():
