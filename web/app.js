@@ -80,6 +80,7 @@ let selectedDistrictUbigeo = "__ALL__";
 let heatmapVisible = true;
 let distritosVisible = true;
 let senamhiVisible = true;
+let senamhiAviso24hVisible = true;
 let mapEventsBound = false;
 let styleFallbackStage = 0; // 0 = OSM, 1 = EMPTY_STYLE
 let initialDataLoaded = false;
@@ -180,6 +181,66 @@ function setSenamhiVisibility(visible) {
   const checkbox = document.getElementById("toggle-senamhi-sta");
   if (checkbox && checkbox.checked !== visible) {
     checkbox.checked = visible;
+  }
+}
+
+function setSenamhiAviso24hVisibility(visible) {
+  senamhiAviso24hVisible = visible;
+  const vis = visible ? "visible" : "none";
+  if (map.getLayer("senamhi-aviso24h-wms")) {
+    map.setLayoutProperty("senamhi-aviso24h-wms", "visibility", vis);
+  }
+  const btn = document.getElementById("toggle-senamhi-aviso24h");
+  if (btn) {
+    btn.setAttribute("aria-pressed", String(visible));
+    btn.classList.toggle("active", visible);
+    btn.textContent = visible ? "Senamhi aviso 24h: ON" : "Senamhi aviso 24h: OFF";
+  }
+}
+
+function loadSenamhiAviso24hWms() {
+  const sourceId = "senamhi-aviso24h-wms-src";
+  const layerId = "senamhi-aviso24h-wms";
+
+  const wmsTiles = [
+    "https://idesep.senamhi.gob.pe/geoserver/g_prono_pp_24h/wms" +
+      "?service=WMS&version=1.1.1&request=GetMap" +
+      "&layers=g_prono_pp_24h:view_aviso24h" +
+      "&styles=" +
+      "&format=image/png" +
+      "&transparent=true" +
+      "&srs=EPSG:3857" +
+      "&width=256&height=256" +
+      "&bbox={bbox-epsg-3857}"
+  ];
+
+  try {
+    if (!map.getSource(sourceId)) {
+      map.addSource(sourceId, {
+        type: "raster",
+        tiles: wmsTiles,
+        tileSize: 256,
+        attribution: "SENAMHI - Aviso de lluvias 24h"
+      });
+    }
+
+    if (!map.getLayer(layerId)) {
+      const beforeId = map.getLayer("distritos-fill") ? "distritos-fill" : undefined;
+      map.addLayer(
+        {
+          id: layerId,
+          type: "raster",
+          source: sourceId,
+          layout: { visibility: senamhiAviso24hVisible ? "visible" : "none" },
+          paint: { "raster-opacity": 0.7 }
+        },
+        beforeId
+      );
+    } else {
+      setSenamhiAviso24hVisibility(senamhiAviso24hVisible);
+    }
+  } catch (err) {
+    console.warn("No se pudo cargar WMS Aviso 24h SENAMHI:", err);
   }
 }
 
@@ -1067,6 +1128,21 @@ async function ensureControls() {
   }
   senamhiCheckbox.checked = senamhiVisible;
   senamhiCheckbox.onchange = (e) => setSenamhiVisibility(Boolean(e.target.checked));
+
+  let avisoBtn = document.getElementById("toggle-senamhi-aviso24h");
+  if (!avisoBtn) {
+    avisoBtn = document.createElement("button");
+    avisoBtn.type = "button";
+    avisoBtn.id = "toggle-senamhi-aviso24h";
+    avisoBtn.className = "crumb-btn";
+    avisoBtn.style.marginTop = "8px";
+    avisoBtn.style.width = "100%";
+
+    const anchor = senamhiCheckbox.parentElement || distCheckbox.parentElement || depSelect.parentElement;
+    anchor.insertAdjacentElement("afterend", avisoBtn);
+  }
+  setSenamhiAviso24hVisibility(senamhiAviso24hVisible);
+  avisoBtn.onclick = () => setSenamhiAviso24hVisibility(!senamhiAviso24hVisible);
 }
 
 async function loadMeta() {
@@ -1389,6 +1465,7 @@ async function loadMapa() {
     if (map.getSource("distritos")) {
       map.getSource("distritos").setData(mapaGeoJSON);
       setDistritosVisibility(distritosVisible);
+      loadSenamhiAviso24hWms();
       renderPanel();
       return;
     }
@@ -1415,6 +1492,7 @@ async function loadMapa() {
       paint: { "line-color": "#334155", "line-width": 1.1 }
     });
     bindMapEvents();
+    loadSenamhiAviso24hWms();
   } catch (err) {
     console.error("Error agregando capa distritos:", err);
   }
@@ -1607,6 +1685,7 @@ map.on("load", async () => {
     await hydrateDashboard();
   } else {
     await Promise.all([loadMapa(), loadDengueHeatmap(), loadSenamhiSta()]);
+    loadSenamhiAviso24hWms();
     map.resize();
   }
 });
