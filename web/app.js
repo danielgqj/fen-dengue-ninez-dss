@@ -959,7 +959,7 @@ async function ensureControls() {
       const code = normDepa(d);
       const opt = document.createElement("option");
       opt.value = code;
-      opt.textContent = cachedSet.has(code) ? `${d} (caché)` : d;
+      opt.textContent = d;
       depSelect.appendChild(opt);
     }
 
