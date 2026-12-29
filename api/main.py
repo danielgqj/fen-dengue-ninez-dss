@@ -21,6 +21,7 @@ HISTORY_DIR = BASE_DIR / "data" / "history"
 HISTORY_MANIFEST = HISTORY_DIR / "manifest_history.json"
 SENAMHI_STA_URL = os.getenv("SENAMHI_STA_URL", "").strip()
 SENAMHI_API_KEY = os.getenv("SENAMHI_API_KEY", "").strip()
+ENABLE_MAP_GEO = os.getenv("ENABLE_MAP_GEO", "false").strip().lower() in ("1", "true", "yes", "on")
 
 DGE_CACHE_DIRS = [
     BASE_DIR / "scripts" / "dge_cdp" / ".cache" / "dge_2026",
@@ -86,6 +87,8 @@ def _round_coords(coords: Any, precision: int = 5) -> Any:
 
 def _load_geo_base() -> dict:
     global _GEO_CACHE
+    if not ENABLE_MAP_GEO:
+        return {"type": "FeatureCollection", "features": []}
     if _GEO_CACHE is None and GEO_FILE.exists():
         raw = json.loads(GEO_FILE.read_text(encoding="utf-8"))
         for feat in raw.get("features", []):
@@ -170,6 +173,7 @@ def _fetch_senamhi_sta_window(start_date: str | None, end_date: str | None, depa
     headers = {"Accept": "application/json"}
     if SENAMHI_API_KEY:
         headers["apikey"] = SENAMHI_API_KEY
+
 
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=12) as resp:
@@ -515,11 +519,10 @@ def get_dengue_puntos(
 
 @app.get("/api/mapa")
 def get_mapa(departamento: str | None = Query(default=None)):
-    geo_base = _load_geo_base()
-    if not geo_base.get("features"):
+    if not ENABLE_MAP_GEO:
         return {"type": "FeatureCollection", "features": []}
-
-    rows = _load_dss_rows()
+    geo_base = _load_geo_base()
+    # ... resto igual
     metrics = {str(r["ubigeo"]).strip().zfill(6): r for r in rows if isinstance(r, dict) and r.get("ubigeo")}
 
     filter_dep = None
