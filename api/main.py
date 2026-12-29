@@ -1,15 +1,19 @@
 from datetime import date, datetime
+from functools import lru_cache
 import json
-import re
+import math
 import os
+from pathlib import Path
+import re
+from typing import Any
 import urllib.parse
 import urllib.request
-from pathlib import Path
-from typing import Any
+
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_FILE = BASE_DIR / "data" / "processed" / "distritos_dss.json"
@@ -22,6 +26,7 @@ HISTORY_MANIFEST = HISTORY_DIR / "manifest_history.json"
 SENAMHI_STA_URL = os.getenv("SENAMHI_STA_URL", "").strip()
 SENAMHI_API_KEY = os.getenv("SENAMHI_API_KEY", "").strip()
 ENABLE_MAP_GEO = os.getenv("ENABLE_MAP_GEO", "false").strip().lower() in ("1", "true", "yes", "on")
+PROYECCION_ECMWF_PATH = BASE_DIR / "outputs" / "proyeccion_ecmwf_dengue.json"
 
 DGE_CACHE_DIRS = [
     BASE_DIR / "scripts" / "dge_cdp" / ".cache" / "dge_2026",
@@ -51,6 +56,16 @@ _FILE_CACHE: dict[str, tuple[float, Any]] = {}
 
 def _clean_str(val) -> str:
     return str(val).strip() if val is not None else ""
+
+
+def _sanitize_json_value(val: Any) -> Any:
+    if isinstance(val, float):
+        return val if math.isfinite(val) else None
+    if isinstance(val, dict):
+        return {k: _sanitize_json_value(v) for k, v in val.items()}
+    if isinstance(val, list):
+        return [_sanitize_json_value(x) for x in val]
+    return val
 
 
 def _norm_depa(val: str | None) -> str:
@@ -173,7 +188,6 @@ def _fetch_senamhi_sta_window(start_date: str | None, end_date: str | None, depa
     headers = {"Accept": "application/json"}
     if SENAMHI_API_KEY:
         headers["apikey"] = SENAMHI_API_KEY
-
 
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=12) as resp:
@@ -671,6 +685,48 @@ def get_historico_distrito(ubigeo: str = Query(..., min_length=1)):
         })
 
     return {"ubigeo": ub, "serie": serie}
+
+
+@lru_cache(maxsize=2)
+def _load_proyeccion_ecmwf_cached(path_str: str, mtime_ns: int) -> list[dict]:
+    data = json.loads(Path(path_str).read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise ValueError("proyeccion_ecmwf_dengue.json debe contener una lista")
+    return _sanitize_json_value(data)
+
+
+@app.get("/api/proyeccion/ecmwf-dengue")
+def get_proyeccion_ecmwf_dengue(
+    departamento: str | None = Query(default=None, description="Filtro opcional por departamento"),
+    solo_baja_cobertura: bool = Query(default=False, description="Filtra registros atenuados por cobertura"),
+):
+    if not PROYECCION_ECMWF_PATH.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="No se encontró outputs/proyeccion_ecmwf_dengue.json; ejecuta scripts/recalc_proyeccion.py",
+        )
+
+    stat = PROYECCION_ECMWF_PATH.stat()
+    rows = _load_proyeccion_ecmwf_cached(str(PROYECCION_ECMWF_PATH), stat.st_mtime_ns)
+
+    if departamento:
+        target = departamento.strip().upper()
+        rows = [r for r in rows if str(r.get("departamento", "")).strip().upper() == target]
+
+    if solo_baja_cobertura:
+        rows = [r for r in rows if bool(r.get("baja_cobertura_geo"))]
+
+    safe_rows = _sanitize_json_value(rows)
+    return {
+        "status": "ok",
+        "tipo_analisis": "screening_exploratorio",
+        "advertencia_metodologica": (
+            "Pronóstico ECMWF IFS 0.25° (tp_7d) contrastado con histórico DGE SE 40-50 2026; "
+            "no representa lluvia observada ni causalidad."
+        ),
+        "count": len(safe_rows),
+        "data": safe_rows,
+    }
 
 
 # SIEMPRE al final, después de todas las rutas /api/...

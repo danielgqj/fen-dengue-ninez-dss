@@ -56,6 +56,7 @@ select {
   border-radius: 8px;
   padding: 12px;
   margin-bottom: 10px;
+  flex: 0 0 auto;
 }
 
 .card h3 {
@@ -89,6 +90,7 @@ select {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  flex: 0 0 auto;
 }
 
 .crumb-bar {
@@ -278,15 +280,6 @@ select {
   cursor: pointer;
 }
 
-.proj-select {
-  width: 100%;
-  padding: 6px 8px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 0.84rem;
-  margin-bottom: 10px;
-}
-
 .proj-legend-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -339,3 +332,54 @@ select {
   color: #0f172a;
   margin-bottom: 0;
 }
+
+#ecmwf-screening-panel {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+#ecmwf-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  font-size: 0.72rem;
+  margin-bottom: 8px;
+}
+
+#ecmwf-metrics > div {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 5px 6px;
+  line-height: 1.25;
+}
+
+.ecmwf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#ecmwf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+  table-layout: fixed;
+}
+
+#ecmwf-table th,
+#ecmwf-table td {
+  padding: 4px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#ecmwf-table th:nth-child(1),
+#ecmwf-table td:nth-child(1) { width: 52%; text-align: left; }
+#ecmwf-table th:nth-child(2),
+#ecmwf-table td:nth-child(2) { width: 24%; text-align: right; }
+#ecmwf-table th:nth-child(3),
+#ecmwf-table td:nth-child(3) { width: 24%; text-align: right; }

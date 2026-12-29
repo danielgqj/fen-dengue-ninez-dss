@@ -10,7 +10,7 @@
 <body>
   <div id="app">
     <aside id="sidebar">
-      <h1>Prioridad FEN &amp; Dengue</h1>
+      <h1>Alerta Temprana de Dengue &amp;  Riesgo Climático</h1>
       <p class="subtitle">Soporte a la decisión — Niñez y educación</p>
       <p id="fecha-corte" class="metric">Corte CDC: cargando...</p>
 
@@ -23,10 +23,48 @@
 
       <div id="analytics-panel"></div>
 
-      <section id="snapshots-panel" class="chart-card" style="margin-top:10px;">
-        <p class="chart-title">Descargas históricas por SE (Excel)</p>
-        <div id="snapshots-list"><p class="metric">Cargando snapshots...</p></div>
-      </section>
+   
+      <section id="ecmwf-screening-panel" class="card">
+  <div class="card-header">
+    <h3>Alerta climática por lluvias (próximos 7 días)</h3>
+  
+  </div>
+  <p id="ecmwf-warning" class="muted"></p>
+  <div id="ecmwf-metrics" class="metrics-grid"></div>
+  <div class="table-wrap">
+    <table id="ecmwf-table">
+      <thead>
+        <tr>
+          <th>Departamento</th>
+          <th>Lluvia 7d (mm)</th>
+          <th>Base</th>
+          <th>Factor</th>
+          <th>Proy. ajustada</th>
+          <th>Cob. geo</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+<section id="metodologia-fuentes-panel" class="card">
+  <details>
+    <summary style="cursor:pointer;font-weight:600;">Metodología, fuentes y fechas</summary>
+    <div id="metodologia-content" style="margin-top:8px;font-size:0.78rem;line-height:1.45;">
+      <p><strong>1. Proyección distrital (6 semanas)</strong><br />
+      Escenarios (<em>Bueno</em>, <em>Regular</em>, <em>Malo</em>) calculados por distrito (<code>ubigeo</code>) sobre la base de casos notificados y cobertura de geocodificación. Cuando una semana histórica no tiene desglose distrital, el historial se estima de forma proporcional desde el total departamental (marcado como aproximado).<br />
+      <em>Fuente:</em> DGE / CDC Perú (caché local y cortes históricos) + cartografía distrital.<br />
+      <em>Fecha / corte:</em> <span id="meta-fecha-proy-6s">Cargando desde /api/meta…</span></p>
+
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0;" />
+
+      <p><strong>2. Alerta climática por lluvias (7 días — screening)</strong><br />
+      Multiplicador referencial (1.00x–1.35x) sobre el corte departamental a partir de un umbral de 100 mm en 7 días, atenuado si la cobertura geográfica es baja (&lt; 50%). Es un <em>screening</em> exploratorio de contexto: no representa lluvia observada ni causalidad.<br />
+      <em>Fuente:</em> Pronóstico ECMWF IFS 0.25° (<code>tp_7d</code>) contrastado con histórico DGE SE 40–50.<br />
+      <em>Horizonte / fecha:</em> 29 de diciembre de 2026 al 5 de enero de 2027 (contraste histórico SE 40–50 de 2026).</p>
+    </div>
+  </details>
+</section>
     </aside>
     <main id="map"></main>
   </div>

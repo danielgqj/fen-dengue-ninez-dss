@@ -76,7 +76,7 @@ let senamhiStaGeoJSON = null;
 let selectedDepartamento = "ALL";
 let drillProvincia = null;
 let drillDistritoUbigeo = null;
-let selectedDistrictUbigeo = null;
+let selectedDistrictUbigeo = "__ALL__";
 let heatmapVisible = true;
 let distritosVisible = true;
 let senamhiVisible = true;
@@ -246,8 +246,8 @@ function ensureRightProjectionPanel() {
   panel.innerHTML = `
     <div class="proj-header">
       <div>
-        <h3 class="proj-title" id="proj-district-title">Proyección distrital</h3>
-        <div class="proj-sub" id="proj-district-sub">Selecciona un distrito en el mapa</div>
+        <h3 class="proj-title" id="proj-district-title">Proyección</h3>
+        <div class="proj-sub" id="proj-district-sub">Acumulado según filtro</div>
       </div>
       <button type="button" class="proj-close" id="proj-close-btn" title="Cerrar">✕</button>
     </div>
@@ -282,12 +282,19 @@ function ensureRightProjectionPanel() {
     const depCode = e.target.value || "ALL";
     selectedDepartamento = depCode;
     drillProvincia = null;
-    selectedDistrictUbigeo = null;
+    selectedDistrictUbigeo = "__ALL__";
 
     const depSelect = document.getElementById("departamento");
     if (depSelect) depSelect.value = depCode;
 
-    await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap(), loadSenamhiSta()]);
+    await Promise.all([
+      loadMeta(),
+      loadDistritos(),
+      loadMapa(),
+      loadDengueHeatmap(),
+      loadSenamhiSta(),
+      cargarScreeningEcmwf(depCode)
+    ]);
     await renderDistrictProjectionPanel(true);
 
     const cam = DEPT_CENTERS[depCode] || DEPT_CENTERS.ALL;
@@ -297,22 +304,21 @@ function ensureRightProjectionPanel() {
   document.getElementById("proj-prov-select").onchange = async (e) => {
     const prov = e.target.value || "";
     drillProvincia = prov || null;
-    selectedDistrictUbigeo = null;
+    selectedDistrictUbigeo = "__ALL__";
     await renderDistrictProjectionPanel(true);
     renderPanel();
-    const currentUb = document.getElementById("proj-district-select")?.value;
-    if (currentUb) {
-      flyToDistrictFeature(currentUb, selectedDepartamento);
-    }
   };
 
   document.getElementById("proj-district-select").onchange = async (e) => {
-    selectedDistrictUbigeo = e.target.value || null;
+    const val = e.target.value || "__ALL__";
+    selectedDistrictUbigeo = val;
     await renderDistrictProjectionPanel(true);
-    const rows = getEnrichedDistritos();
-    const chosen = rows.find(r => r.ubigeo === selectedDistrictUbigeo);
-    if (chosen) {
-      flyToDistrictFeature(chosen.ubigeo, chosen._depCode);
+    if (val !== "__ALL__") {
+      const rows = getEnrichedDistritos();
+      const chosen = rows.find(r => r.ubigeo === val);
+      if (chosen) {
+        flyToDistrictFeature(chosen.ubigeo, chosen._depCode);
+      }
     }
   };
 
@@ -325,7 +331,6 @@ function populateCascadeSelectors(allRows) {
   const distSel = document.getElementById("proj-district-select");
   if (!depSel || !provSel || !distSel) return allRows;
 
-  // Base fija con todos los departamentos (24 + Callao si está en ALL_DEPARTMENTS)
   const deps = Array.from(
     new Set([
       ...ALL_DEPARTMENTS.map(normDepa),
@@ -366,15 +371,26 @@ function populateCascadeSelectors(allRows) {
     return [];
   }
 
-  distSel.innerHTML = distRows
-    .map(r => `<option value="${r.ubigeo}">${r._dist} (${r._depCode.replace(/_/g, " ")})</option>`)
-    .join("");
+  const labelTodos = activeProv
+    ? `Toda la provincia (${distRows.length})`
+    : activeDep === "ALL"
+      ? `Todo el ámbito (${distRows.length})`
+      : `Todo ${activeDep.replace(/_/g, " ")} (${distRows.length})`;
 
-  if (selectedDistrictUbigeo && distRows.some(r => r.ubigeo === selectedDistrictUbigeo)) {
+  distSel.innerHTML =
+    `<option value="__ALL__">${labelTodos}</option>` +
+    distRows
+      .map(r => `<option value="${r.ubigeo}">${r._dist} (${r._depCode.replace(/_/g, " ")})</option>`)
+      .join("");
+
+  if (selectedDistrictUbigeo === "__ALL__" || !selectedDistrictUbigeo) {
+    selectedDistrictUbigeo = "__ALL__";
+    distSel.value = "__ALL__";
+  } else if (distRows.some(r => r.ubigeo === selectedDistrictUbigeo)) {
     distSel.value = selectedDistrictUbigeo;
   } else {
-    selectedDistrictUbigeo = distRows[0].ubigeo;
-    distSel.value = selectedDistrictUbigeo;
+    selectedDistrictUbigeo = "__ALL__";
+    distSel.value = "__ALL__";
   }
 
   return distRows;
@@ -403,7 +419,6 @@ async function loadDistrictObservedSeries(row) {
     }));
   }
 
-  // Si ninguna carpeta tiene desglose por ubigeo, muestra solo el corte vigente sin inventar SE 40-49
   const cortes = (historyCortes || []).filter(c => {
     const m = String(c.se || "").match(/SE\s*(\d+)/i);
     return !m || (Number(m[1]) >= 40 && Number(m[1]) <= 50);
@@ -414,6 +429,42 @@ async function loadDistrictObservedSeries(row) {
     active: activeSe === c.se,
     aproximado: false
   }));
+}
+
+async function loadAggregatedObservedSeries(rows) {
+  if (!rows.length) return [];
+  if (rows.length === 1) return loadDistrictObservedSeries(rows[0]);
+
+  // Evita disparar cientos de llamadas simultáneas en vista nacional
+  if (rows.length > 120) {
+    const totalCasos = rows.reduce((acc, r) => acc + Number(r._casos || 0), 0);
+    const labelSe = activeSe ? String(activeSe).replace("-2026", "") : "SE 50";
+    return [{ label: labelSe, value: totalCasos, active: true, aproximado: false }];
+  }
+
+  const seriesList = await Promise.all(rows.map(r => loadDistrictObservedSeries(r)));
+  const accByLabel = new Map();
+  const order = [];
+
+  for (const serie of seriesList) {
+    for (const pt of serie) {
+      if (!accByLabel.has(pt.label)) {
+        accByLabel.set(pt.label, { label: pt.label, value: 0, hasValue: false, active: false });
+        order.push(pt.label);
+      }
+      const cur = accByLabel.get(pt.label);
+      if (typeof pt.value === "number" && Number.isFinite(pt.value)) {
+        cur.value += pt.value;
+        cur.hasValue = true;
+      }
+      if (pt.active) cur.active = true;
+    }
+  }
+
+  return order.map(label => {
+    const cur = accByLabel.get(label);
+    return { label, value: cur.hasValue ? cur.value : null, active: cur.active };
+  });
 }
 
 function renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo) {
@@ -437,12 +488,10 @@ function renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo) {
   const minV = 0;
   const maxV = Math.max(...validVals, bueno6, regular6, malo6, 1) * 1.15;
 
-  // Mantiene SE 40..SE 50 en sus índices y deja el último slot para +6s
   const totalSlots = safeObs.length + 1;
   const xAt = (idx) => padL + (idx / Math.max(1, totalSlots - 1)) * plotW;
   const yAt = (val) => padT + plotH - ((val - minV) / Math.max(1, maxV - minV)) * plotH;
 
-  // 1) Segmentos continuos omitiendo value === null / no numérico
   const segments = [];
   let current = [];
   safeObs.forEach((d, i) => {
@@ -469,7 +518,6 @@ function renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo) {
     .map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="#0f172a" />`)
     .join("");
 
-  // 2) Aro sobre la SE activa en el slider (si tiene valor numérico)
   const activePoint = segments.flat().find(p => p.active);
   const activeRingSvg = activePoint
     ? `
@@ -478,7 +526,6 @@ function renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo) {
     `
     : "";
 
-  // 3) Conexión al abanico +6s desde el último punto observado válido
   const lastValid = segments.length ? segments[segments.length - 1].at(-1) : null;
   const projX = xAt(safeObs.length);
   const yBueno = yAt(bueno6);
@@ -500,7 +547,7 @@ function renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo) {
     ? `
       <path d="M ${lastValid.x.toFixed(1)} ${lastValid.y.toFixed(1)} L ${projX.toFixed(1)} ${yMalo.toFixed(1)} L ${projX.toFixed(1)} ${yBueno.toFixed(1)} Z" fill="rgba(37, 99, 235, 0.16)" stroke="#3b82f6" stroke-dasharray="3 2" stroke-width="1" />
       <line x1="${lastValid.x.toFixed(1)}" y1="${lastValid.y.toFixed(1)}" x2="${projX.toFixed(1)}" y2="${activeY.toFixed(1)}" stroke="${activeColor}" stroke-width="2.5" />
-      <text x="${lastValid.x.toFixed(1)}" y="${Math.max(13, lastValid.y - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">${lastValid.value}</text>
+      <text x="${lastValid.x.toFixed(1)}" y="${Math.max(13, lastValid.y - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">${Math.round(lastValid.value)}</text>
     `
     : "";
 
@@ -537,28 +584,188 @@ function renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo) {
   `;
 }
 
+function ensureEcmwfScreeningPanel() {
+  let panel = document.getElementById("ecmwf-screening-panel");
+  if (panel) return panel;
+
+  const host = document.getElementById("analytics-panel")?.parentElement || document.getElementById("sidebar") || document.body;
+  panel = document.createElement("section");
+  panel.id = "ecmwf-screening-panel";
+  panel.className = "card";
+  panel.style.boxSizing = "border-box";
+  panel.style.overflow = "visible";
+  panel.style.flexShrink = "0";
+  panel.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+      <h3 style="margin:0;font-size:0.95rem;line-height:1.25;">Alerta climática por lluvias (próximos 7 días)</h3>
+      <span id="ecmwf-badge-cov" hidden style="font-size:0.68rem;background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:6px;font-weight:600;white-space:nowrap;">⚠ Ubicación incompleta</span>
+    </div>
+    <p id="ecmwf-warning" class="metric" style="margin:0 0 8px 0;font-size:0.72rem;line-height:1.35;"></p>
+    <div id="ecmwf-metrics" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:0.7rem;line-height:1.25;margin-bottom:8px;"></div>
+    <div class="ecmwf-table-wrap" style="width:100%;overflow-x:auto;">
+      <table id="ecmwf-table" style="width:100%;border-collapse:collapse;font-size:0.72rem;table-layout:fixed;">
+        <thead>
+          <tr style="border-bottom:1px solid #cbd5e1;">
+            <th style="padding:4px 4px;width:54%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Depto</th>
+            <th style="padding:4px 4px;width:22%;text-align:right;white-space:nowrap;">7d (mm)</th>
+            <th style="padding:4px 4px;width:24%;text-align:right;white-space:nowrap;">Ajust.</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  `;
+
+  const timelineBox = document.getElementById("timeline-box");
+  if (timelineBox) {
+    host.insertBefore(panel, timelineBox);
+  } else {
+    host.appendChild(panel);
+  }
+  return panel;
+}
+
+async function cargarScreeningEcmwf(departamentoActual = "ALL") {
+  const panel = ensureEcmwfScreeningPanel();
+  const warningEl = document.getElementById("ecmwf-warning");
+  const metricsEl = document.getElementById("ecmwf-metrics");
+  const thead = document.querySelector("#ecmwf-table thead");
+  const tbody = document.querySelector("#ecmwf-table tbody");
+  const badgeCov = document.getElementById("ecmwf-badge-cov");
+  if (!panel || !tbody) return;
+
+  if (thead) {
+    thead.innerHTML = `
+      <tr style="border-bottom:1px solid #cbd5e1;">
+        <th style="padding:4px 4px;width:54%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Depto</th>
+        <th style="padding:4px 4px;width:22%;text-align:right;white-space:nowrap;">7d (mm)</th>
+        <th style="padding:4px 4px;width:24%;text-align:right;white-space:nowrap;">Ajust.</th>
+      </tr>
+    `;
+  }
+
+  const esNacional = !departamentoActual || departamentoActual === "ALL";
+  const depQuery = esNacional ? "" : departamentoActual.replace(/_/g, " ");
+  const url = esNacional
+    ? "/api/proyeccion/ecmwf-dengue"
+    : `/api/proyeccion/ecmwf-dengue?departamento=${encodeURIComponent(depQuery)}`;
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const payload = await res.json();
+    const rows = Array.isArray(payload.data) ? payload.data : [];
+
+    if (warningEl) {
+      warningEl.textContent =
+        "Estimación referencial basada en el pronóstico de lluvias para los próximos 7 días, comparada con los casos recientes de dengue. No reemplaza la lluvia real registrada ni confirma un aumento seguro de casos.";
+    }
+
+    const ordenadas = [...rows].sort(
+      (a, b) => (b.proyeccion_ajustada_ecmwf ?? 0) - (a.proyeccion_ajustada_ecmwf ?? 0)
+    );
+
+    const hayBajaCov = ordenadas.some((r) => Boolean(r.baja_cobertura_geo));
+    if (badgeCov) badgeCov.hidden = !hayBajaCov;
+
+    if (metricsEl && ordenadas.length) {
+      const mayorFactor = [...ordenadas].sort(
+        (a, b) => Number(b.clima_factor || 1) - Number(a.clima_factor || 1)
+      )[0];
+      const pctExtra = Math.round((Number(mayorFactor.clima_factor || 1) - 1) * 100);
+      const textoAjuste = pctExtra > 0
+        ? `${mayorFactor.departamento} (+${pctExtra}%)`
+        : "Sin ajuste";
+      const maxLluvia = Math.max(...ordenadas.map((r) => Number(r.tp_7d_media_mm) || 0));
+
+      metricsEl.innerHTML = `
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:5px 6px;">
+          <div style="color:#64748b;">Mayor impacto</div>
+          <strong>${textoAjuste}</strong>
+        </div>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:5px 6px;">
+          <div style="color:#64748b;">Lluvia máx. 7d</div>
+          <strong>${maxLluvia.toFixed(1)} mm</strong>
+        </div>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:5px 6px;">
+          <div style="color:#64748b;">Regiones</div>
+          <strong>${ordenadas.length}</strong>
+        </div>
+      `;
+    }
+
+    tbody.innerHTML = ordenadas
+      .slice(0, esNacional ? 10 : ordenadas.length)
+      .map((r) => {
+        const cov = r.cobertura_geo == null ? "—" : `${(Number(r.cobertura_geo) * 100).toFixed(0)}%`;
+        const flag = r.baja_cobertura_geo ? " ⚠" : "";
+        const base = Math.round(Number(r.proyeccion_base_1s ?? 0));
+        const ajustada = Math.round(Number(r.proyeccion_ajustada_ecmwf ?? 0));
+        const pct = Math.round((Number(r.clima_factor ?? 1) - 1) * 100);
+        const aumentoTxt = pct > 0 ? `+${pct}%` : "0%";
+        const titleTxt = `${r.departamento} · Base: ${base} · Cambio: ${aumentoTxt} · Ubicación: ${cov}`;
+        return `
+          <tr style="border-bottom:1px solid #f1f5f9;">
+            <td title="${titleTxt}" style="padding:4px 4px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.departamento}${flag}</td>
+            <td style="padding:4px 4px;text-align:right;white-space:nowrap;">${Number(r.tp_7d_media_mm ?? 0).toFixed(1)}</td>
+            <td style="padding:4px 4px;text-align:right;white-space:nowrap;"><strong>${ajustada}</strong></td>
+          </tr>
+        `;
+      })
+      .join("");
+  } catch (err) {
+    if (warningEl) warningEl.textContent = `No se pudo cargar la alerta climática (${err.message}).`;
+  }
+}
+
 async function renderDistrictProjectionPanel(openPanel = false) {
   const panel = ensureRightProjectionPanel();
   const allRows = getEnrichedDistritos();
   if (!allRows.length) return;
 
   const distRows = populateCascadeSelectors(allRows);
-  const row = distRows.find(r => r.ubigeo === selectedDistrictUbigeo) || distRows[0] || allRows[0];
-  if (!row) return;
+  if (!distRows.length) return;
 
-  selectedDistrictUbigeo = row.ubigeo;
+  const isAccumulated = selectedDistrictUbigeo === "__ALL__" || !selectedDistrictUbigeo;
+  const scopedRows = isAccumulated
+    ? distRows
+    : [distRows.find(r => r.ubigeo === selectedDistrictUbigeo) || distRows[0]];
 
   const escenarioActivo = document.getElementById("escenario")?.value || "regular_6s";
-  const esc = row.escenarios || {};
-  const bueno6 = Number(esc.bueno_6s ?? Math.round(row._casos * 4.5));
-  const regular6 = Number(esc.regular_6s ?? row._casos * 6);
-  const malo6 = Number(esc.malo_6s ?? Math.round(row._casos * 7.8));
 
-  document.getElementById("proj-district-title").textContent = `${row._dist} (${row.ubigeo})`;
-  document.getElementById("proj-district-sub").textContent =
-    `${row._prov} — ${row._depCode.replace(/_/g, " ")} · Base: ${row._casos} casos`;
+  const baseSum = scopedRows.reduce((acc, r) => acc + Number(r._casos || 0), 0);
+  const bueno6 = scopedRows.reduce((acc, r) => {
+    const esc = r.escenarios || {};
+    return acc + Number(esc.bueno_6s ?? Math.round(r._casos * 4.5));
+  }, 0);
+  const regular6 = scopedRows.reduce((acc, r) => {
+    const esc = r.escenarios || {};
+    return acc + Number(esc.regular_6s ?? r._casos * 6);
+  }, 0);
+  const malo6 = scopedRows.reduce((acc, r) => {
+    const esc = r.escenarios || {};
+    return acc + Number(esc.malo_6s ?? Math.round(r._casos * 7.8));
+  }, 0);
 
-  const obs = await loadDistrictObservedSeries(row);
+  if (isAccumulated) {
+    const tituloScope = drillProvincia
+      ? `${drillProvincia} (acumulado)`
+      : selectedDepartamento !== "ALL"
+        ? `${selectedDepartamento.replace(/_/g, " ")} (acumulado)`
+        : "Perú (acumulado)";
+    const subScope = drillProvincia
+      ? `${selectedDepartamento.replace(/_/g, " ")} · ${scopedRows.length} distritos · Base: ${baseSum} casos`
+      : `${scopedRows.length} distritos · Base: ${baseSum} casos`;
+    document.getElementById("proj-district-title").textContent = tituloScope;
+    document.getElementById("proj-district-sub").textContent = subScope;
+  } else {
+    const row = scopedRows[0];
+    document.getElementById("proj-district-title").textContent = `${row._dist} (${row.ubigeo})`;
+    document.getElementById("proj-district-sub").textContent =
+      `${row._prov} — ${row._depCode.replace(/_/g, " ")} · Base: ${row._casos} casos`;
+  }
+
+  const obs = await loadAggregatedObservedSeries(scopedRows);
   document.getElementById("proj-chart-wrap").innerHTML = renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo);
 
   document.getElementById("proj-kpis").innerHTML = `
@@ -772,8 +979,15 @@ async function ensureControls() {
     selectedDepartamento = e.target.value || "ALL";
     drillProvincia = null;
     drillDistritoUbigeo = null;
-    selectedDistrictUbigeo = null;
-    await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap(), loadSenamhiSta()]);
+    selectedDistrictUbigeo = "__ALL__";
+    await Promise.all([
+      loadMeta(),
+      loadDistritos(),
+      loadMapa(),
+      loadDengueHeatmap(),
+      loadSenamhiSta(),
+      cargarScreeningEcmwf(selectedDepartamento)
+    ]);
     await renderDistrictProjectionPanel(false);
     const cam = DEPT_CENTERS[selectedDepartamento] || DEPT_CENTERS.ALL;
     map.flyTo({ center: cam.center, zoom: cam.zoom, duration: 700 });
@@ -795,7 +1009,7 @@ async function ensureControls() {
     checkbox.checked = heatmapVisible;
 
     const span = document.createElement("span");
-    span.textContent = "Mapa de calor dengue (geo_pts)";
+    span.textContent = "Mapa de calor dengue CDC";
 
     label.appendChild(checkbox);
     label.appendChild(span);
@@ -820,7 +1034,7 @@ async function ensureControls() {
     distCheckbox.checked = distritosVisible;
 
     const span = document.createElement("span");
-    span.textContent = "Límites y relleno distrital (IPI)";
+    //span.textContent = "Límites y relleno distrital (IPI)";
 
     label.appendChild(distCheckbox);
     label.appendChild(span);
@@ -845,9 +1059,9 @@ async function ensureControls() {
     senamhiCheckbox.checked = senamhiVisible;
 
     const span = document.createElement("span");
-    span.textContent = "Estaciones SENAMHI (sta-readings)";
+    //span.textContent = "Estaciones SENAMHI (sta-readings)";
 
-    label.appendChild(senamhiCheckbox);
+    //label.appendChild(senamhiCheckbox);
     label.appendChild(span);
     distCheckbox.parentElement.insertAdjacentElement("afterend", label);
   }
@@ -1057,10 +1271,17 @@ function renderPanel() {
     selectedDepartamento = "ALL";
     drillProvincia = null;
     drillDistritoUbigeo = null;
-    selectedDistrictUbigeo = null;
+    selectedDistrictUbigeo = "__ALL__";
     const depSelect = document.getElementById("departamento");
     if (depSelect) depSelect.value = "ALL";
-    await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap(), loadSenamhiSta()]);
+    await Promise.all([
+      loadMeta(),
+      loadDistritos(),
+      loadMapa(),
+      loadDengueHeatmap(),
+      loadSenamhiSta(),
+      cargarScreeningEcmwf("ALL")
+    ]);
     await renderDistrictProjectionPanel(false);
     map.flyTo({ ...DEPT_CENTERS.ALL, duration: 700 });
   });
@@ -1068,6 +1289,7 @@ function renderPanel() {
   document.getElementById("crumb-dep")?.addEventListener("click", async () => {
     drillProvincia = null;
     drillDistritoUbigeo = null;
+    selectedDistrictUbigeo = "__ALL__";
     renderPanel();
     await renderDistrictProjectionPanel(false);
   });
@@ -1079,15 +1301,23 @@ function renderPanel() {
         if (nivel === "departamento") {
           selectedDepartamento = key;
           drillProvincia = null;
-          selectedDistrictUbigeo = null;
+          selectedDistrictUbigeo = "__ALL__";
           const depSelect = document.getElementById("departamento");
           if (depSelect) depSelect.value = key;
-          await Promise.all([loadMeta(), loadDistritos(), loadMapa(), loadDengueHeatmap(), loadSenamhiSta()]);
+          await Promise.all([
+            loadMeta(),
+            loadDistritos(),
+            loadMapa(),
+            loadDengueHeatmap(),
+            loadSenamhiSta(),
+            cargarScreeningEcmwf(key)
+          ]);
           await renderDistrictProjectionPanel(false);
           const cam = DEPT_CENTERS[key] || DEPT_CENTERS.ALL;
           map.flyTo({ center: cam.center, zoom: cam.zoom, duration: 700 });
         } else if (nivel === "provincia") {
           drillProvincia = key;
+          selectedDistrictUbigeo = "__ALL__";
           renderPanel();
           await renderDistrictProjectionPanel(false);
         }
@@ -1342,7 +1572,8 @@ async function hydrateDashboard() {
     loadMeta(),
     loadDistritos(),
     loadMapa(),
-    loadSnapshots()
+    loadSnapshots(),
+    cargarScreeningEcmwf(selectedDepartamento)
   ]);
   await initTimelineControl();
   await renderDistrictProjectionPanel(true);
