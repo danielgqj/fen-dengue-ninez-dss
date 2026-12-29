@@ -830,7 +830,7 @@ async function renderDistrictProjectionPanel(openPanel = false) {
   const activeObsPt = validObs.slice().reverse().find(p => p.active) || validObs.at(-1);
 
   const canUseHistBase = !(isAccumulated && scopedRows.length > 300) && activeObsPt != null;
-  const baseSum = canUseHistBase ? Number(activeObsPt.value) : dssBaseSum;
+  const baseSum = Math.round(canUseHistBase ? Number(activeObsPt.value) : dssBaseSum);
   const seBaseLabel = canUseHistBase
     ? String(activeObsPt.se || activeSe || "SE 50-2026")
     : "sin período";
