@@ -87,7 +87,7 @@ let initialDataLoaded = false;
 
 // Estado de la línea temporal SE
 let historyCortes = [];
-let activeSe = null; // null = corte vigente / caché actual
+let activeSe = null; // null = corte vigente / SE 50-2026
 let timelineTimer = null;
 let heatmapFetchSeq = 0;
 let senamhiFetchSeq = 0;
@@ -471,11 +471,13 @@ async function loadDistrictObservedSeries(row) {
 
   const serie = districtHistoryCache.get(ub) || [];
   const validas = serie.filter(s => typeof s.casos === "number");
+  const targetSe = activeSe || "SE 50-2026";
   if (validas.length) {
     return validas.map(s => ({
       label: String(s.se || "").replace("-2026", ""),
+      se: s.se,
       value: s.casos,
-      active: activeSe === s.se,
+      active: s.se === targetSe,
       aproximado: Boolean(s.aproximado)
     }));
   }
@@ -486,8 +488,9 @@ async function loadDistrictObservedSeries(row) {
   });
   return cortes.map((c, idx) => ({
     label: String(c.se || "").replace("-2026", ""),
+    se: c.se,
     value: idx === cortes.length - 1 ? Number(row._casos || 0) : null,
-    active: activeSe === c.se,
+    active: c.se === targetSe,
     aproximado: false
   }));
 }
@@ -496,21 +499,35 @@ async function loadAggregatedObservedSeries(rows) {
   if (!rows.length) return [];
   if (rows.length === 1) return loadDistrictObservedSeries(rows[0]);
 
-  // Evita disparar cientos de llamadas simultáneas en vista nacional
-  if (rows.length > 120) {
+  // Evita saturar Render en vistas nacionales muy grandes
+  if (rows.length > 300) {
     const totalCasos = rows.reduce((acc, r) => acc + Number(r._casos || 0), 0);
-    const labelSe = activeSe ? String(activeSe).replace("-2026", "") : "SE 50";
-    return [{ label: labelSe, value: totalCasos, active: true, aproximado: false }];
+    const seFull = activeSe || "SE 50-2026";
+    const labelSe = seFull.replace("-2026", "");
+    return [{ label: labelSe, se: seFull, value: totalCasos, active: true, aproximado: false }];
   }
 
-  const seriesList = await Promise.all(rows.map(r => loadDistrictObservedSeries(r)));
+  const seriesList = [];
+  const batchSize = 25;
+  for (let i = 0; i < rows.length; i += batchSize) {
+    const batch = rows.slice(i, i + batchSize);
+    const part = await Promise.all(batch.map(r => loadDistrictObservedSeries(r)));
+    seriesList.push(...part);
+  }
+
   const accByLabel = new Map();
   const order = [];
 
   for (const serie of seriesList) {
     for (const pt of serie) {
       if (!accByLabel.has(pt.label)) {
-        accByLabel.set(pt.label, { label: pt.label, value: 0, hasValue: false, active: false });
+        accByLabel.set(pt.label, {
+          label: pt.label,
+          se: pt.se || `${pt.label}-2026`,
+          value: 0,
+          hasValue: false,
+          active: false
+        });
         order.push(pt.label);
       }
       const cur = accByLabel.get(pt.label);
@@ -524,7 +541,7 @@ async function loadAggregatedObservedSeries(rows) {
 
   return order.map(label => {
     const cur = accByLabel.get(label);
-    return { label, value: cur.hasValue ? cur.value : null, active: cur.active };
+    return { label, se: cur.se, value: cur.hasValue ? cur.value : null, active: cur.active };
   });
 }
 
@@ -794,19 +811,35 @@ async function renderDistrictProjectionPanel(openPanel = false) {
 
   const escenarioActivo = document.getElementById("escenario")?.value || "regular_6s";
 
-  const baseSum = scopedRows.reduce((acc, r) => acc + Number(r._casos || 0), 0);
-  const bueno6 = scopedRows.reduce((acc, r) => {
+  const dssBaseSum = scopedRows.reduce((acc, r) => acc + Number(r._casos || 0), 0);
+  const rawBueno6 = scopedRows.reduce((acc, r) => {
     const esc = r.escenarios || {};
     return acc + Number(esc.bueno_6s ?? Math.round(r._casos * 4.5));
   }, 0);
-  const regular6 = scopedRows.reduce((acc, r) => {
+  const rawRegular6 = scopedRows.reduce((acc, r) => {
     const esc = r.escenarios || {};
     return acc + Number(esc.regular_6s ?? r._casos * 6);
   }, 0);
-  const malo6 = scopedRows.reduce((acc, r) => {
+  const rawMalo6 = scopedRows.reduce((acc, r) => {
     const esc = r.escenarios || {};
     return acc + Number(esc.malo_6s ?? Math.round(r._casos * 7.8));
   }, 0);
+
+  const obs = await loadAggregatedObservedSeries(scopedRows);
+  const validObs = obs.filter(p => typeof p.value === "number" && Number.isFinite(p.value));
+  const activeObsPt = validObs.slice().reverse().find(p => p.active) || validObs.at(-1);
+
+  const canUseHistBase = !(isAccumulated && scopedRows.length > 300) && activeObsPt != null;
+  const baseSum = canUseHistBase ? Number(activeObsPt.value) : dssBaseSum;
+  const seBaseLabel = canUseHistBase
+    ? String(activeObsPt.se || activeSe || "SE 50-2026")
+    : "sin período";
+
+  const ratio = dssBaseSum > 0 && canUseHistBase ? baseSum / dssBaseSum : 1;
+  const useRatio = ratio > 1.15 || ratio < 0.85;
+  const bueno6 = useRatio ? Math.round(rawBueno6 * ratio) : rawBueno6;
+  const regular6 = useRatio ? Math.round(rawRegular6 * ratio) : rawRegular6;
+  const malo6 = useRatio ? Math.round(rawMalo6 * ratio) : rawMalo6;
 
   if (isAccumulated) {
     const tituloScope = drillProvincia
@@ -815,18 +848,17 @@ async function renderDistrictProjectionPanel(openPanel = false) {
         ? `${selectedDepartamento.replace(/_/g, " ")} (acumulado)`
         : "Perú (acumulado)";
     const subScope = drillProvincia
-      ? `${selectedDepartamento.replace(/_/g, " ")} · ${scopedRows.length} distritos · Base: ${baseSum} casos`
-      : `${scopedRows.length} distritos · Base: ${baseSum} casos`;
+      ? `${selectedDepartamento.replace(/_/g, " ")} · ${scopedRows.length} distritos · Base ${seBaseLabel}: ${baseSum} casos`
+      : `${scopedRows.length} distritos · Base ${seBaseLabel}: ${baseSum} casos`;
     document.getElementById("proj-district-title").textContent = tituloScope;
     document.getElementById("proj-district-sub").textContent = subScope;
   } else {
     const row = scopedRows[0];
     document.getElementById("proj-district-title").textContent = `${row._dist} (${row.ubigeo})`;
     document.getElementById("proj-district-sub").textContent =
-      `${row._prov} — ${row._depCode.replace(/_/g, " ")} · Base: ${row._casos} casos`;
+      `${row._prov} — ${row._depCode.replace(/_/g, " ")} · Base ${seBaseLabel}: ${baseSum} casos`;
   }
 
-  const obs = await loadAggregatedObservedSeries(scopedRows);
   document.getElementById("proj-chart-wrap").innerHTML = renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo);
 
   document.getElementById("proj-kpis").innerHTML = `
@@ -936,7 +968,7 @@ async function initTimelineControl() {
   resetBtn.onclick = async () => {
     stopTimelinePlay();
     activeSe = null;
-    setActiveSeLabel("Corte vigente (caché)");
+    setActiveSeLabel("Corte vigente");
     if (metaEl) metaEl.textContent = "";
     await Promise.all([loadDengueHeatmap(), loadSenamhiSta()]);
     await renderDistrictProjectionPanel(false);
@@ -1090,12 +1122,11 @@ async function ensureControls() {
     label.style.cursor = "pointer";
 
     distCheckbox = document.createElement("input");
-    distCheckbox.type = "checkbox";
+    checkbox.type = "checkbox";
     distCheckbox.id = "toggle-distritos";
     distCheckbox.checked = distritosVisible;
 
     const span = document.createElement("span");
-    //span.textContent = "Límites y relleno distrital (IPI)";
 
     label.appendChild(distCheckbox);
     label.appendChild(span);
@@ -1120,9 +1151,7 @@ async function ensureControls() {
     senamhiCheckbox.checked = senamhiVisible;
 
     const span = document.createElement("span");
-    //span.textContent = "Estaciones SENAMHI (sta-readings)";
 
-    //label.appendChild(senamhiCheckbox);
     label.appendChild(span);
     distCheckbox.parentElement.insertAdjacentElement("afterend", label);
   }
@@ -1162,7 +1191,7 @@ async function loadMeta() {
     const meta = await res.json();
 
     if (!meta.fecha_corte && !meta.semana_situacional) {
-      el.textContent = "Corte CDC: sin dato en caché";
+      el.textContent = "Corte CDC: sin dato disponible";
       return;
     }
 
@@ -1681,7 +1710,8 @@ map.on("load", async () => {
     initialDataLoaded = true;
     await hydrateDashboard();
   } else {
-    await Promise.all([loadMapa(), loadDengueHeatmap(), loadSenamhiSta()]);
+    await loadMapa();
+    await Promise.all([loadDengueHeatmap(), loadSenamhiSta()]);
     loadSenamhiAviso24hWms();
     map.resize();
   }
