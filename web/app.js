@@ -1659,17 +1659,14 @@ async function hydrateDashboard() {
 }
 
 map.on("error", (e) => {
-  const err = e?.error || e;
-  console.error("MapLibre error:", err);
-  const msg = String(err?.message || err || "");
+  const msg = String(e?.error?.message || e?.message || e || "");
+  console.warn("MapLibre error:", msg);
 
-  if (styleFallbackStage === 0 && (msg.includes("openstreetmap.org") || msg.includes("tile") || msg.includes("Failed to fetch"))) {
-    styleFallbackStage = 1;
-    mapEventsBound = false;
-    showMapNotice("OSM no disponible en red local; cargando capas vectoriales sobre lienzo base.");
-    map.setStyle(EMPTY_STYLE);
-  } else if (msg.toLowerCase().includes("webgl")) {
-    showMapNotice("WebGL no disponible en el navegador; revisa aceleración por hardware.");
+  if (msg.toLowerCase().includes("webgl")) {
+    showMapNotice("WebGL no disponible; revisa aceleración por hardware.");
+  } else if (msg.includes("idesep.senamhi.gob.pe") || msg.includes("view_aviso24h")) {
+    setSenamhiAviso24hVisibility(false);
+    showMapNotice("WMS SENAMHI 24h no disponible; se mantuvo el resto del mapa.");
   }
 });
 
