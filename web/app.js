@@ -95,6 +95,11 @@ let senamhiFetchSeq = 0;
 // Caché global del historial observado por ubigeo
 const districtHistoryCache = new Map();
 
+// Caché liviana del histórico infantil FEN/Yaku (35.1 KB)
+let fenNinezCache = null;
+let fenNinezLoadPromise = null;
+let fenNinezSexo = "total"; // "total" | "F" | "M"
+
 function showMapNotice(message) {
   const host = document.getElementById("map");
   if (!host) return;
@@ -298,6 +303,159 @@ function flyToDistrictFeature(ubigeo, fallbackDepCode) {
   map.flyTo({ center: cam.center, zoom: Math.max(cam.zoom, 9.5), duration: 700 });
 }
 
+async function loadFenNinezData() {
+  if (fenNinezCache) return fenNinezCache;
+  if (!fenNinezLoadPromise) {
+    const candidateUrls = ["/data/fen_ninez_historico.json", "data/fen_ninez_historico.json"];
+    fenNinezLoadPromise = (async () => {
+      for (const url of candidateUrls) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            fenNinezCache = data || {};
+            return fenNinezCache;
+          }
+        } catch (_) {}
+      }
+      fenNinezCache = {};
+      return fenNinezCache;
+    })();
+  }
+  return fenNinezLoadPromise;
+}
+
+function getFenNinezSeries(depCode, prov, distUbigeo) {
+  const data = fenNinezCache || {};
+  const depKey = depCode && depCode !== "ALL" ? depCode.replace(/_/g, " ") : null;
+  const provKey = prov ? String(prov).trim().toUpperCase() : null;
+  const targetUb = distUbigeo && distUbigeo !== "__ALL__"
+    ? String(distUbigeo).trim().padStart(6, "0")
+    : null;
+
+  const acc = new Map();
+  let distCount = 0;
+
+  for (const [dep, provs] of Object.entries(data)) {
+    if (depKey && dep.toUpperCase() !== depKey.toUpperCase()) continue;
+    for (const [pName, dists] of Object.entries(provs || {})) {
+      if (provKey && pName.toUpperCase() !== provKey) continue;
+      for (const [, obj] of Object.entries(dists || {})) {
+        const ub = String(obj.ubigeo || "").trim().padStart(6, "0");
+        if (targetUb && ub !== targetUb) continue;
+        distCount += 1;
+
+        for (const [ano, s] of Object.entries(obj.series || {})) {
+          if (!acc.has(ano)) acc.set(ano, new Map());
+          const bySem = acc.get(ano);
+          const sems = s.semanas || [];
+          for (let i = 0; i < sems.length; i++) {
+            const sem = Number(sems[i]);
+            if (!bySem.has(sem)) bySem.set(sem, { total: 0, F: 0, M: 0 });
+            const cur = bySem.get(sem);
+            cur.total += Number(s.total?.[i] || 0);
+            cur.F += Number(s.F?.[i] || 0);
+            cur.M += Number(s.M?.[i] || 0);
+          }
+        }
+      }
+    }
+  }
+
+  return { distCount, acc };
+}
+
+function renderFenNinezSvg(acc, sexoKey = "total") {
+  const anos = Array.from(acc.keys()).sort();
+  if (!anos.length) {
+    return `<div style="font-size:0.78rem;color:#64748b;padding:12px;text-align:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">Sin registros infantiles (0–11a) para este ámbito.</div>`;
+  }
+
+  const W = 330, H = 170, padL = 38, padR = 12, padT = 16, padB = 26;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const colores = { "2017": "#1f77b4", "2023": "#ff7f0e", "2024": "#2ca02c", "2025": "#dc2626" };
+
+  let maxV = 1;
+  for (const ano of anos) {
+    for (const v of acc.get(ano).values()) {
+      maxV = Math.max(maxV, v[sexoKey] || 0);
+    }
+  }
+  maxV = maxV * 1.12;
+
+  const xAt = (sem) => padL + ((sem - 1) / 52) * plotW;
+  const yAt = (val) => padT + plotH - (val / maxV) * plotH;
+
+  const yTicks = [0, 0.5, 1].map(t => {
+    const v = Math.round(t * maxV);
+    const y = yAt(v);
+    return `
+      <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />
+      <text x="${padL - 5}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="#64748b">${v}</text>
+    `;
+  }).join("");
+
+  const xTicks = [1, 13, 26, 39, 52].map(sem => `
+    <text x="${xAt(sem).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="8.5" fill="#64748b">SE ${sem}</text>
+  `).join("");
+
+  const lines = anos.map(ano => {
+    const pts = Array.from(acc.get(ano).entries())
+      .sort((a, b) => a[0] - b[0])
+      .map(([sem, v]) => `${xAt(sem).toFixed(1)},${yAt(v[sexoKey] || 0).toFixed(1)}`)
+      .join(" ");
+    const c = colores[ano] || "#475569";
+    return `<polyline fill="none" stroke="${c}" stroke-width="2" points="${pts}" />`;
+  }).join("");
+
+  const legend = anos.map(ano => {
+    const c = colores[ano] || "#475569";
+    return `<span style="display:inline-flex;align-items:center;gap:4px;font-size:0.7rem;color:#334155;"><span style="width:10px;height:3px;background:${c};display:inline-block;"></span>${ano}</span>`;
+  }).join("");
+
+  return `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;">
+      ${yTicks}
+      ${lines}
+      ${xTicks}
+    </svg>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">${legend}</div>
+  `;
+}
+
+async function renderFenNinezPanel() {
+  const wrap = document.getElementById("fen-ninez-wrap");
+  const kpis = document.getElementById("fen-ninez-kpis");
+  if (!wrap) return;
+
+  await loadFenNinezData();
+  const { acc } = getFenNinezSeries(
+    selectedDepartamento,
+    drillProvincia,
+    selectedDistrictUbigeo
+  );
+
+  wrap.innerHTML = renderFenNinezSvg(acc, fenNinezSexo);
+
+  if (kpis) {
+    let totF = 0, totM = 0, pico2023 = 0;
+    for (const [ano, bySem] of acc.entries()) {
+      for (const v of bySem.values()) {
+        totF += v.F;
+        totM += v.M;
+        if (ano === "2023") pico2023 = Math.max(pico2023, v[fenNinezSexo] || 0);
+      }
+    }
+    const tot = totF + totM;
+    kpis.innerHTML = `
+      <div class="proj-pill"><span>Total 0–11a</span><strong>${tot}</strong></div>
+      <div class="proj-pill"><span>Pico 2023</span><strong>${pico2023 || "—"}</strong></div>
+      <div class="proj-pill"><span>F / M</span><strong>${totF} / ${totM}</strong></div>
+    `;
+  }
+}
+
 function ensureRightProjectionPanel() {
   let panel = document.getElementById("right-projection-panel");
   if (panel) return panel;
@@ -332,6 +490,21 @@ function ensureRightProjectionPanel() {
 
     <div id="proj-chart-wrap"></div>
     <div class="proj-legend-grid" id="proj-kpis"></div>
+
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:12px 0;" />
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+      <div>
+        <h4 style="margin:0;font-size:0.86rem;color:#0f172a;">Comportamiento histórico dengue FEN anteriores</h4>
+        <div style="font-size:0.7rem;color:#64748b;">Niñez (0–11 años) · CDC Datos Abiertos</div>
+      </div>
+      <select id="fen-ninez-sexo" class="proj-select" style="width:auto;padding:2px 6px;font-size:0.72rem;">
+        <option value="total">Total</option>
+        <option value="F">Femenino</option>
+        <option value="M">Masculino</option>
+      </select>
+    </div>
+    <div id="fen-ninez-wrap"></div>
+    <div class="proj-legend-grid" id="fen-ninez-kpis" style="margin-top:6px;"></div>
   `;
   document.body.appendChild(panel);
 
@@ -381,6 +554,11 @@ function ensureRightProjectionPanel() {
         flyToDistrictFeature(chosen.ubigeo, chosen._depCode);
       }
     }
+  };
+
+  document.getElementById("fen-ninez-sexo").onchange = (e) => {
+    fenNinezSexo = e.target.value || "total";
+    renderFenNinezPanel();
   };
 
   return panel;
@@ -499,7 +677,6 @@ async function loadAggregatedObservedSeries(rows) {
   if (!rows.length) return [];
   if (rows.length === 1) return loadDistrictObservedSeries(rows[0]);
 
-  // Evita saturar Render en vistas nacionales muy grandes
   if (rows.length > 300) {
     const totalCasos = rows.reduce((acc, r) => acc + Number(r._casos || 0), 0);
     const seFull = activeSe || "SE 50-2026";
@@ -867,6 +1044,8 @@ async function renderDistrictProjectionPanel(openPanel = false) {
     <div class="proj-pill"><span>Inferior (Bueno)</span><strong>${bueno6}</strong></div>
   `;
 
+  await renderFenNinezPanel();
+
   if (openPanel) {
     panel.classList.remove("collapsed");
   }
@@ -1018,15 +1197,6 @@ async function ensureControls() {
   const escenarioSelect = document.getElementById("escenario");
   const host = escenarioSelect?.parentElement || document.body;
 
-  let cachedSet = new Set();
-  try {
-    const r = await fetch("/api/departamentos");
-    if (r.ok) {
-      const info = await r.json();
-      cachedSet = new Set((info.cacheados || []).map(normDepa));
-    }
-  } catch (_) {}
-
   let depSelect = document.getElementById("departamento");
   if (!depSelect) {
     const wrap = document.createElement("div");
@@ -1122,11 +1292,12 @@ async function ensureControls() {
     label.style.cursor = "pointer";
 
     distCheckbox = document.createElement("input");
-    checkbox.type = "checkbox";
+    distCheckbox.type = "checkbox";
     distCheckbox.id = "toggle-distritos";
     distCheckbox.checked = distritosVisible;
 
     const span = document.createElement("span");
+    span.textContent = "Límites distritales";
 
     label.appendChild(distCheckbox);
     label.appendChild(span);
@@ -1151,7 +1322,9 @@ async function ensureControls() {
     senamhiCheckbox.checked = senamhiVisible;
 
     const span = document.createElement("span");
+    span.textContent = "Estaciones SENAMHI";
 
+    label.appendChild(senamhiCheckbox);
     label.appendChild(span);
     distCheckbox.parentElement.insertAdjacentElement("afterend", label);
   }
@@ -1696,6 +1869,9 @@ map.on("error", (e) => {
   } else if (msg.includes("idesep.senamhi.gob.pe") || msg.includes("view_aviso24h")) {
     setSenamhiAviso24hVisibility(false);
     showMapNotice("WMS SENAMHI 24h no disponible; se mantuvo el resto del mapa.");
+  } else if (styleFallbackStage === 0 && msg.includes("tile.openstreetmap.org")) {
+    styleFallbackStage = 1;
+    map.setStyle(EMPTY_STYLE);
   }
 });
 
