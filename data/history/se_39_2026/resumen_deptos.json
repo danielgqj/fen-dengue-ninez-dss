@@ -1,0 +1,202 @@
+[
+  {
+    "departamento": "AMAZONAS",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 85,
+    "casos_georreferenciados": 77,
+    "geo_cases_sum": 77
+  },
+  {
+    "departamento": "ANCASH",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 99,
+    "casos_georreferenciados": 94,
+    "geo_cases_sum": 94
+  },
+  {
+    "departamento": "APURIMAC",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 0,
+    "casos_georreferenciados": 0,
+    "geo_cases_sum": 0
+  },
+  {
+    "departamento": "AREQUIPA",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 0,
+    "casos_georreferenciados": 0,
+    "geo_cases_sum": 0
+  },
+  {
+    "departamento": "AYACUCHO",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 0,
+    "casos_georreferenciados": 0,
+    "geo_cases_sum": 0
+  },
+  {
+    "departamento": "CAJAMARCA",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 27,
+    "casos_georreferenciados": 25,
+    "geo_cases_sum": 25
+  },
+  {
+    "departamento": "CALLAO",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 6,
+    "casos_georreferenciados": 2,
+    "geo_cases_sum": 2
+  },
+  {
+    "departamento": "CUSCO",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 7,
+    "casos_georreferenciados": 4,
+    "geo_cases_sum": 4
+  },
+  {
+    "departamento": "HUANCAVELICA",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 0,
+    "casos_georreferenciados": 0,
+    "geo_cases_sum": 0
+  },
+  {
+    "departamento": "HUANUCO",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 69,
+    "casos_georreferenciados": 35,
+    "geo_cases_sum": 35
+  },
+  {
+    "departamento": "ICA",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 2,
+    "casos_georreferenciados": 2,
+    "geo_cases_sum": 2
+  },
+  {
+    "departamento": "JUNIN",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 32,
+    "casos_georreferenciados": 31,
+    "geo_cases_sum": 31
+  },
+  {
+    "departamento": "LA LIBERTAD",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 931,
+    "casos_georreferenciados": 729,
+    "geo_cases_sum": 729
+  },
+  {
+    "departamento": "LAMBAYEQUE",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 792,
+    "casos_georreferenciados": 478,
+    "geo_cases_sum": 478
+  },
+  {
+    "departamento": "LIMA",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 164,
+    "casos_georreferenciados": 127,
+    "geo_cases_sum": 127
+  },
+  {
+    "departamento": "LORETO",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 95,
+    "casos_georreferenciados": 67,
+    "geo_cases_sum": 67
+  },
+  {
+    "departamento": "MADRE DE DIOS",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 87,
+    "casos_georreferenciados": 65,
+    "geo_cases_sum": 65
+  },
+  {
+    "departamento": "MOQUEGUA",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 0,
+    "casos_georreferenciados": 0,
+    "geo_cases_sum": 0
+  },
+  {
+    "departamento": "PASCO",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 135,
+    "casos_georreferenciados": 88,
+    "geo_cases_sum": 88
+  },
+  {
+    "departamento": "PIURA",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 494,
+    "casos_georreferenciados": 406,
+    "geo_cases_sum": 406
+  },
+  {
+    "departamento": "PUNO",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 0,
+    "casos_georreferenciados": 0,
+    "geo_cases_sum": 0
+  },
+  {
+    "departamento": "SAN MARTIN",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 248,
+    "casos_georreferenciados": 241,
+    "geo_cases_sum": 241
+  },
+  {
+    "departamento": "TACNA",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 0,
+    "casos_georreferenciados": 0,
+    "geo_cases_sum": 0
+  },
+  {
+    "departamento": "TUMBES",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 101,
+    "casos_georreferenciados": 82,
+    "geo_cases_sum": 82
+  },
+  {
+    "departamento": "UCAYALI",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "casos_notificados": 86,
+    "casos_georreferenciados": 58,
+    "geo_cases_sum": 58
+  }
+]

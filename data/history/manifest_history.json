@@ -1,5 +1,170 @@
 [
   {
+    "se": "SE 25-2026",
+    "slug": "se_25_2026",
+    "start_date": "2026-06-14",
+    "end_date": "2026-06-20",
+    "extracted_at_utc": "2026-12-31T14:49:31+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1213,
+    "ref_pts_count": 83,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 26-2026",
+    "slug": "se_26_2026",
+    "start_date": "2026-06-21",
+    "end_date": "2026-06-27",
+    "extracted_at_utc": "2026-12-31T14:53:30+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1070,
+    "ref_pts_count": 83,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 27-2026",
+    "slug": "se_27_2026",
+    "start_date": "2026-06-28",
+    "end_date": "2026-07-04",
+    "extracted_at_utc": "2026-12-31T14:57:33+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1059,
+    "ref_pts_count": 87,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 28-2026",
+    "slug": "se_28_2026",
+    "start_date": "2026-07-05",
+    "end_date": "2026-07-11",
+    "extracted_at_utc": "2026-12-31T15:01:36+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1146,
+    "ref_pts_count": 95,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 29-2026",
+    "slug": "se_29_2026",
+    "start_date": "2026-07-12",
+    "end_date": "2026-07-18",
+    "extracted_at_utc": "2026-12-31T15:05:44+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1085,
+    "ref_pts_count": 92,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 30-2026",
+    "slug": "se_30_2026",
+    "start_date": "2026-07-19",
+    "end_date": "2026-07-25",
+    "extracted_at_utc": "2026-12-31T15:09:49+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1022,
+    "ref_pts_count": 86,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 31-2026",
+    "slug": "se_31_2026",
+    "start_date": "2026-07-26",
+    "end_date": "2026-08-01",
+    "extracted_at_utc": "2026-12-31T15:13:47+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1121,
+    "ref_pts_count": 98,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 32-2026",
+    "slug": "se_32_2026",
+    "start_date": "2026-08-02",
+    "end_date": "2026-08-08",
+    "extracted_at_utc": "2026-12-31T15:17:46+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1328,
+    "ref_pts_count": 106,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 33-2026",
+    "slug": "se_33_2026",
+    "start_date": "2026-08-09",
+    "end_date": "2026-08-15",
+    "extracted_at_utc": "2026-12-31T15:21:43+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1387,
+    "ref_pts_count": 119,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 34-2026",
+    "slug": "se_34_2026",
+    "start_date": "2026-08-16",
+    "end_date": "2026-08-22",
+    "extracted_at_utc": "2026-12-31T15:25:42+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1453,
+    "ref_pts_count": 121,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 35-2026",
+    "slug": "se_35_2026",
+    "start_date": "2026-08-23",
+    "end_date": "2026-08-29",
+    "extracted_at_utc": "2026-12-31T15:29:40+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1469,
+    "ref_pts_count": 138,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 36-2026",
+    "slug": "se_36_2026",
+    "start_date": "2026-08-30",
+    "end_date": "2026-09-05",
+    "extracted_at_utc": "2026-12-31T15:33:49+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1706,
+    "ref_pts_count": 118,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 37-2026",
+    "slug": "se_37_2026",
+    "start_date": "2026-09-06",
+    "end_date": "2026-09-12",
+    "extracted_at_utc": "2026-12-31T15:37:47+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 1886,
+    "ref_pts_count": 139,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 38-2026",
+    "slug": "se_38_2026",
+    "start_date": "2026-09-13",
+    "end_date": "2026-09-19",
+    "extracted_at_utc": "2026-12-31T15:41:45+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 2034,
+    "ref_pts_count": 172,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 39-2026",
+    "slug": "se_39_2026",
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-26",
+    "extracted_at_utc": "2026-12-31T15:45:46+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 2103,
+    "ref_pts_count": 154,
+    "source": "extract_dge_2026.py"
+  },
+  {
     "se": "SE 40-2026",
     "slug": "se_40_2026",
     "start_date": "2026-09-27",
@@ -118,6 +283,17 @@
     "departments_count": 25,
     "geo_pts_count": 11326,
     "ref_pts_count": 469,
+    "source": "extract_dge_2026.py"
+  },
+  {
+    "se": "SE 51-2026",
+    "slug": "se_51_2026",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-19",
+    "extracted_at_utc": "2026-12-31T15:55:42+00:00",
+    "departments_count": 25,
+    "geo_pts_count": 8536,
+    "ref_pts_count": 432,
     "source": "extract_dge_2026.py"
   }
 ]
