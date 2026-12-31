@@ -1,0 +1,869 @@
+{
+  "200207": {
+    "departamento": "PIURA",
+    "provincia": "AYABACA",
+    "distrito": "PAIMAS",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 29,
+      "regular": 39,
+      "malo": 52
+    },
+    "proy_F_6s": 20,
+    "proy_M_6s": 19,
+    "peso_dist_dep": 0.002064,
+    "p_F_suavizado": 0.5134,
+    "p_M_suavizado": 0.4866,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200210": {
+    "departamento": "PIURA",
+    "provincia": "AYABACA",
+    "distrito": "SUYO",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 44,
+      "regular": 58,
+      "malo": 79
+    },
+    "proy_F_6s": 28,
+    "proy_M_6s": 30,
+    "peso_dist_dep": 0.003096,
+    "p_F_suavizado": 0.4821,
+    "p_M_suavizado": 0.5179,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200302": {
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "CANCHAQUE",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 1,
+      "regular": 1,
+      "malo": 2
+    },
+    "proy_F_6s": 0,
+    "proy_M_6s": 1,
+    "peso_dist_dep": 7.9e-05,
+    "p_F_suavizado": 0.4704,
+    "p_M_suavizado": 0.5296,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200301": {
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "HUANCABAMBA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 4,
+      "regular": 6,
+      "malo": 8
+    },
+    "proy_F_6s": 3,
+    "proy_M_6s": 3,
+    "peso_dist_dep": 0.000317,
+    "p_F_suavizado": 0.5293,
+    "p_M_suavizado": 0.4707,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200304": {
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "HUARMACA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 7,
+      "regular": 9,
+      "malo": 12
+    },
+    "proy_F_6s": 4,
+    "proy_M_6s": 5,
+    "peso_dist_dep": 0.000476,
+    "p_F_suavizado": 0.4776,
+    "p_M_suavizado": 0.5224,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200306": {
+    "departamento": "PIURA",
+    "provincia": "HUANCABAMBA",
+    "distrito": "SAN MIGUEL DE EL FAIQUE",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 8,
+      "regular": 11,
+      "malo": 15
+    },
+    "proy_F_6s": 6,
+    "proy_M_6s": 5,
+    "peso_dist_dep": 0.000595,
+    "p_F_suavizado": 0.5133,
+    "p_M_suavizado": 0.4867,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200402": {
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "BUENOS AIRES",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 20,
+      "regular": 27,
+      "malo": 36
+    },
+    "proy_F_6s": 14,
+    "proy_M_6s": 13,
+    "peso_dist_dep": 0.001429,
+    "p_F_suavizado": 0.5321,
+    "p_M_suavizado": 0.4679,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200401": {
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "CHULUCANAS",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 814,
+      "regular": 1085,
+      "malo": 1465
+    },
+    "proy_F_6s": 526,
+    "proy_M_6s": 559,
+    "peso_dist_dep": 0.057705,
+    "p_F_suavizado": 0.4845,
+    "p_M_suavizado": 0.5155,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200404": {
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "LA MATANZA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 102,
+      "regular": 136,
+      "malo": 183
+    },
+    "proy_F_6s": 71,
+    "proy_M_6s": 65,
+    "peso_dist_dep": 0.007223,
+    "p_F_suavizado": 0.5194,
+    "p_M_suavizado": 0.4806,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200405": {
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "MORROPON",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 71,
+      "regular": 94,
+      "malo": 127
+    },
+    "proy_F_6s": 42,
+    "proy_M_6s": 52,
+    "peso_dist_dep": 0.005001,
+    "p_F_suavizado": 0.4425,
+    "p_M_suavizado": 0.5575,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200406": {
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "SALITRAL",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 149,
+      "regular": 198,
+      "malo": 268
+    },
+    "proy_F_6s": 101,
+    "proy_M_6s": 97,
+    "peso_dist_dep": 0.010557,
+    "p_F_suavizado": 0.5105,
+    "p_M_suavizado": 0.4895,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200407": {
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "SAN JUAN DE BIGOTE",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 71,
+      "regular": 95,
+      "malo": 128
+    },
+    "proy_F_6s": 44,
+    "proy_M_6s": 51,
+    "peso_dist_dep": 0.00504,
+    "p_F_suavizado": 0.4589,
+    "p_M_suavizado": 0.5411,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200408": {
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "SANTA CATALINA DE MOSSA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 8,
+      "regular": 11,
+      "malo": 15
+    },
+    "proy_F_6s": 5,
+    "proy_M_6s": 6,
+    "peso_dist_dep": 0.000595,
+    "p_F_suavizado": 0.4905,
+    "p_M_suavizado": 0.5095,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200410": {
+    "departamento": "PIURA",
+    "provincia": "MORROPON",
+    "distrito": "YAMANGO",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 1,
+      "regular": 1,
+      "malo": 2
+    },
+    "proy_F_6s": 1,
+    "proy_M_6s": 0,
+    "peso_dist_dep": 7.9e-05,
+    "p_F_suavizado": 0.5027,
+    "p_M_suavizado": 0.4973,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200502": {
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "AMOTAPE",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 14,
+      "regular": 19,
+      "malo": 25
+    },
+    "proy_F_6s": 9,
+    "proy_M_6s": 10,
+    "peso_dist_dep": 0.000992,
+    "p_F_suavizado": 0.4738,
+    "p_M_suavizado": 0.5262,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200503": {
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "ARENAL",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 10,
+      "regular": 13,
+      "malo": 18
+    },
+    "proy_F_6s": 6,
+    "proy_M_6s": 7,
+    "peso_dist_dep": 0.000714,
+    "p_F_suavizado": 0.4592,
+    "p_M_suavizado": 0.5408,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200504": {
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "COLAN",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 106,
+      "regular": 141,
+      "malo": 190
+    },
+    "proy_F_6s": 73,
+    "proy_M_6s": 68,
+    "peso_dist_dep": 0.007501,
+    "p_F_suavizado": 0.521,
+    "p_M_suavizado": 0.479,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200505": {
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "LA HUACA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 219,
+      "regular": 292,
+      "malo": 395
+    },
+    "proy_F_6s": 137,
+    "proy_M_6s": 155,
+    "peso_dist_dep": 0.015557,
+    "p_F_suavizado": 0.4693,
+    "p_M_suavizado": 0.5307,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200501": {
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "PAITA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 710,
+      "regular": 947,
+      "malo": 1278
+    },
+    "proy_F_6s": 457,
+    "proy_M_6s": 490,
+    "peso_dist_dep": 0.050363,
+    "p_F_suavizado": 0.4827,
+    "p_M_suavizado": 0.5173,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200506": {
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "TAMARINDO",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 62,
+      "regular": 82,
+      "malo": 111
+    },
+    "proy_F_6s": 35,
+    "proy_M_6s": 47,
+    "peso_dist_dep": 0.004366,
+    "p_F_suavizado": 0.4215,
+    "p_M_suavizado": 0.5785,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200507": {
+    "departamento": "PIURA",
+    "provincia": "PAITA",
+    "distrito": "VICHAYAL",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 31,
+      "regular": 41,
+      "malo": 55
+    },
+    "proy_F_6s": 20,
+    "proy_M_6s": 21,
+    "peso_dist_dep": 0.002183,
+    "p_F_suavizado": 0.495,
+    "p_M_suavizado": 0.505,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200104": {
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "CASTILLA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 1737,
+      "regular": 2316,
+      "malo": 3127
+    },
+    "proy_F_6s": 1127,
+    "proy_M_6s": 1189,
+    "peso_dist_dep": 0.123189,
+    "p_F_suavizado": 0.4866,
+    "p_M_suavizado": 0.5134,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200105": {
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "CATACAOS",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 665,
+      "regular": 886,
+      "malo": 1197
+    },
+    "proy_F_6s": 425,
+    "proy_M_6s": 461,
+    "peso_dist_dep": 0.047148,
+    "p_F_suavizado": 0.4795,
+    "p_M_suavizado": 0.5205,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200107": {
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "CURA MORI",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 106,
+      "regular": 141,
+      "malo": 190
+    },
+    "proy_F_6s": 66,
+    "proy_M_6s": 75,
+    "peso_dist_dep": 0.007501,
+    "p_F_suavizado": 0.4706,
+    "p_M_suavizado": 0.5294,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200108": {
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "EL TALLAN",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 33,
+      "regular": 44,
+      "malo": 59
+    },
+    "proy_F_6s": 20,
+    "proy_M_6s": 24,
+    "peso_dist_dep": 0.002342,
+    "p_F_suavizado": 0.4612,
+    "p_M_suavizado": 0.5388,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200109": {
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "LA ARENA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 189,
+      "regular": 251,
+      "malo": 339
+    },
+    "proy_F_6s": 127,
+    "proy_M_6s": 124,
+    "peso_dist_dep": 0.013375,
+    "p_F_suavizado": 0.5043,
+    "p_M_suavizado": 0.4957,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200110": {
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "LA UNION",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 369,
+      "regular": 492,
+      "malo": 665
+    },
+    "proy_F_6s": 226,
+    "proy_M_6s": 266,
+    "peso_dist_dep": 0.026194,
+    "p_F_suavizado": 0.4595,
+    "p_M_suavizado": 0.5405,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200111": {
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "LAS LOMAS",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 36,
+      "regular": 48,
+      "malo": 64
+    },
+    "proy_F_6s": 22,
+    "proy_M_6s": 26,
+    "peso_dist_dep": 0.00254,
+    "p_F_suavizado": 0.4579,
+    "p_M_suavizado": 0.5421,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200101": {
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "PIURA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 1772,
+      "regular": 2362,
+      "malo": 3189
+    },
+    "proy_F_6s": 1181,
+    "proy_M_6s": 1181,
+    "peso_dist_dep": 0.12565,
+    "p_F_suavizado": 0.5,
+    "p_M_suavizado": 0.5,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200114": {
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "TAMBO GRANDE",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 612,
+      "regular": 816,
+      "malo": 1101
+    },
+    "proy_F_6s": 385,
+    "proy_M_6s": 431,
+    "peso_dist_dep": 0.043378,
+    "p_F_suavizado": 0.472,
+    "p_M_suavizado": 0.528,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200115": {
+    "departamento": "PIURA",
+    "provincia": "PIURA",
+    "distrito": "VEINTISEIS DE OCTUBRE",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 920,
+      "regular": 1227,
+      "malo": 1656
+    },
+    "proy_F_6s": 593,
+    "proy_M_6s": 634,
+    "peso_dist_dep": 0.065246,
+    "p_F_suavizado": 0.4833,
+    "p_M_suavizado": 0.5167,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200802": {
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "BELLAVISTA DE LA UNION",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 89,
+      "regular": 119,
+      "malo": 160
+    },
+    "proy_F_6s": 57,
+    "proy_M_6s": 62,
+    "peso_dist_dep": 0.00631,
+    "p_F_suavizado": 0.4818,
+    "p_M_suavizado": 0.5182,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200803": {
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "BERNAL",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 59,
+      "regular": 79,
+      "malo": 107
+    },
+    "proy_F_6s": 37,
+    "proy_M_6s": 42,
+    "peso_dist_dep": 0.004207,
+    "p_F_suavizado": 0.4636,
+    "p_M_suavizado": 0.5364,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200804": {
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "CRISTO NOS VALGA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 48,
+      "regular": 63,
+      "malo": 86
+    },
+    "proy_F_6s": 32,
+    "proy_M_6s": 31,
+    "peso_dist_dep": 0.003373,
+    "p_F_suavizado": 0.5139,
+    "p_M_suavizado": 0.4861,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200806": {
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "RINCONADA-LLICUAR",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 12,
+      "regular": 16,
+      "malo": 21
+    },
+    "proy_F_6s": 7,
+    "proy_M_6s": 9,
+    "peso_dist_dep": 0.000833,
+    "p_F_suavizado": 0.4117,
+    "p_M_suavizado": 0.5883,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200801": {
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "SECHURA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 313,
+      "regular": 417,
+      "malo": 563
+    },
+    "proy_F_6s": 199,
+    "proy_M_6s": 218,
+    "peso_dist_dep": 0.022185,
+    "p_F_suavizado": 0.4772,
+    "p_M_suavizado": 0.5228,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200805": {
+    "departamento": "PIURA",
+    "provincia": "SECHURA",
+    "distrito": "VICE",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 101,
+      "regular": 134,
+      "malo": 181
+    },
+    "proy_F_6s": 58,
+    "proy_M_6s": 76,
+    "peso_dist_dep": 0.007144,
+    "p_F_suavizado": 0.4334,
+    "p_M_suavizado": 0.5666,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200602": {
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "BELLAVISTA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 409,
+      "regular": 545,
+      "malo": 735
+    },
+    "proy_F_6s": 270,
+    "proy_M_6s": 275,
+    "peso_dist_dep": 0.028972,
+    "p_F_suavizado": 0.4962,
+    "p_M_suavizado": 0.5038,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200603": {
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "IGNACIO ESCUDERO",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 265,
+      "regular": 354,
+      "malo": 477
+    },
+    "proy_F_6s": 171,
+    "proy_M_6s": 183,
+    "peso_dist_dep": 0.018812,
+    "p_F_suavizado": 0.4823,
+    "p_M_suavizado": 0.5177,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200604": {
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "LANCONES",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 34,
+      "regular": 45,
+      "malo": 60
+    },
+    "proy_F_6s": 23,
+    "proy_M_6s": 22,
+    "peso_dist_dep": 0.002381,
+    "p_F_suavizado": 0.5009,
+    "p_M_suavizado": 0.4991,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200605": {
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "MARCAVELICA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 346,
+      "regular": 462,
+      "malo": 624
+    },
+    "proy_F_6s": 238,
+    "proy_M_6s": 224,
+    "peso_dist_dep": 0.024566,
+    "p_F_suavizado": 0.5148,
+    "p_M_suavizado": 0.4852,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200606": {
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "MIGUEL CHECA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 115,
+      "regular": 153,
+      "malo": 206
+    },
+    "proy_F_6s": 77,
+    "proy_M_6s": 76,
+    "peso_dist_dep": 0.008136,
+    "p_F_suavizado": 0.5025,
+    "p_M_suavizado": 0.4975,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200607": {
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "QUERECOTILLO",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 159,
+      "regular": 212,
+      "malo": 286
+    },
+    "proy_F_6s": 106,
+    "proy_M_6s": 106,
+    "peso_dist_dep": 0.011271,
+    "p_F_suavizado": 0.5003,
+    "p_M_suavizado": 0.4997,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200608": {
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "SALITRAL",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 100,
+      "regular": 134,
+      "malo": 180
+    },
+    "proy_F_6s": 66,
+    "proy_M_6s": 68,
+    "peso_dist_dep": 0.007104,
+    "p_F_suavizado": 0.4932,
+    "p_M_suavizado": 0.5068,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200601": {
+    "departamento": "PIURA",
+    "provincia": "SULLANA",
+    "distrito": "SULLANA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 1655,
+      "regular": 2207,
+      "malo": 2980
+    },
+    "proy_F_6s": 1101,
+    "proy_M_6s": 1106,
+    "peso_dist_dep": 0.117395,
+    "p_F_suavizado": 0.4987,
+    "p_M_suavizado": 0.5013,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200702": {
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "EL ALTO",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 43,
+      "regular": 57,
+      "malo": 77
+    },
+    "proy_F_6s": 29,
+    "proy_M_6s": 28,
+    "peso_dist_dep": 0.003016,
+    "p_F_suavizado": 0.5103,
+    "p_M_suavizado": 0.4897,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200703": {
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "LA BREA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 81,
+      "regular": 107,
+      "malo": 145
+    },
+    "proy_F_6s": 56,
+    "proy_M_6s": 51,
+    "peso_dist_dep": 0.005715,
+    "p_F_suavizado": 0.5236,
+    "p_M_suavizado": 0.4764,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200704": {
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "LOBITOS",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 2,
+      "regular": 2,
+      "malo": 3
+    },
+    "proy_F_6s": 1,
+    "proy_M_6s": 1,
+    "peso_dist_dep": 0.000119,
+    "p_F_suavizado": 0.487,
+    "p_M_suavizado": 0.513,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200705": {
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "LOS ORGANOS",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 123,
+      "regular": 163,
+      "malo": 221
+    },
+    "proy_F_6s": 81,
+    "proy_M_6s": 82,
+    "peso_dist_dep": 0.008692,
+    "p_F_suavizado": 0.4983,
+    "p_M_suavizado": 0.5017,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200706": {
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "MANCORA",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 43,
+      "regular": 57,
+      "malo": 78
+    },
+    "proy_F_6s": 27,
+    "proy_M_6s": 30,
+    "peso_dist_dep": 0.003056,
+    "p_F_suavizado": 0.4678,
+    "p_M_suavizado": 0.5322,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  },
+  "200701": {
+    "departamento": "PIURA",
+    "provincia": "TALARA",
+    "distrito": "PARI�AS",
+    "base_se": 51,
+    "proy_ninez_6s": {
+      "bueno": 1187,
+      "regular": 1583,
+      "malo": 2137
+    },
+    "proy_F_6s": 730,
+    "proy_M_6s": 853,
+    "peso_dist_dep": 0.084216,
+    "p_F_suavizado": 0.461,
+    "p_M_suavizado": 0.539,
+    "metodo": "hibrido_dep_se25_51_x_fen_ninez_suavizado"
+  }
+}
