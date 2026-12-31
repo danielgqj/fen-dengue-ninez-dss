@@ -87,13 +87,19 @@ let initialDataLoaded = false;
 
 // Estado de la línea temporal SE
 let historyCortes = [];
-let activeSe = null; // null = corte vigente / SE 50-2026
+let activeSe = null; // null = corte vigente / SE 51-2026
 let timelineTimer = null;
 let heatmapFetchSeq = 0;
 let senamhiFetchSeq = 0;
 
 // Caché global del historial observado por ubigeo
 const districtHistoryCache = new Map();
+
+// Rango de acumulado georreferenciado (SE 26 - SE 51) para todo el Perú
+const SE_RANGE_MIN = 26;
+const SE_RANGE_MAX = 51;
+const districtRangeSumCache = new Map();
+let rangeSumRefreshSeq = 0;
 
 // Caché liviana del histórico infantil FEN/Yaku (35.1 KB)
 let fenNinezCache = null;
@@ -145,6 +151,11 @@ function labelEscenario(escenario) {
   if (escenario === "bueno_6s") return "Bueno (6 sem)";
   if (escenario === "malo_6s") return "Malo (6 sem)";
   return "Regular (6 sem)";
+}
+
+function parseSeNumber(seStr) {
+  const m = String(seStr || "").match(/SE\s*(\d+)/i);
+  return m ? Number(m[1]) : null;
 }
 
 function setHeatmapVisibility(visible) {
@@ -649,7 +660,7 @@ async function loadDistrictObservedSeries(row) {
 
   const serie = districtHistoryCache.get(ub) || [];
   const validas = serie.filter(s => typeof s.casos === "number");
-  const targetSe = activeSe || "SE 50-2026";
+  const targetSe = activeSe || "SE 51-2026";
   if (validas.length) {
     return validas.map(s => ({
       label: String(s.se || "").replace("-2026", ""),
@@ -662,7 +673,7 @@ async function loadDistrictObservedSeries(row) {
 
   const cortes = (historyCortes || []).filter(c => {
     const m = String(c.se || "").match(/SE\s*(\d+)/i);
-    return !m || (Number(m[1]) >= 40 && Number(m[1]) <= 50);
+    return !m || (Number(m[1]) >= SE_RANGE_MIN && Number(m[1]) <= SE_RANGE_MAX);
   });
   return cortes.map((c, idx) => ({
     label: String(c.se || "").replace("-2026", ""),
@@ -673,13 +684,69 @@ async function loadDistrictObservedSeries(row) {
   }));
 }
 
+async function getDistrictSeRangeSum(row, seMin = SE_RANGE_MIN, seMax = SE_RANGE_MAX) {
+  const ub = row.ubigeo;
+  const cacheKey = `${ub}:${seMin}-${seMax}`;
+  if (districtRangeSumCache.has(cacheKey)) {
+    return districtRangeSumCache.get(cacheKey);
+  }
+
+  const serie = await loadDistrictObservedSeries(row);
+  let sum = 0;
+  let count = 0;
+  let minFound = null;
+  let maxFound = null;
+
+  for (const pt of serie) {
+    const seNum = parseSeNumber(pt.se || pt.label);
+    if (seNum == null || seNum < seMin || seNum > seMax) continue;
+    if (typeof pt.value === "number" && Number.isFinite(pt.value)) {
+      sum += pt.value;
+      count += 1;
+      minFound = minFound == null ? seNum : Math.min(minFound, seNum);
+      maxFound = maxFound == null ? seNum : Math.max(maxFound, seNum);
+    }
+  }
+
+  const result = {
+    sum: count > 0 ? sum : Number(row._casos || 0),
+    count,
+    seMin: minFound,
+    seMax: maxFound,
+    usedFallback: count === 0
+  };
+  districtRangeSumCache.set(cacheKey, result);
+  return result;
+}
+
+async function hydrateRangeSumsForRows(rows) {
+  const seq = ++rangeSumRefreshSeq;
+  // Evita saturar Render con cientos de requests simultáneos en vista nacional
+  if (!rows.length || rows.length > 350) return;
+
+  const missing = rows.filter(
+    r => !districtRangeSumCache.has(`${r.ubigeo}:${SE_RANGE_MIN}-${SE_RANGE_MAX}`)
+  );
+  if (!missing.length) return;
+
+  const batchSize = 20;
+  for (let i = 0; i < missing.length; i += batchSize) {
+    if (seq !== rangeSumRefreshSeq) return;
+    await Promise.all(missing.slice(i, i + batchSize).map(r => getDistrictSeRangeSum(r)));
+  }
+
+  if (seq === rangeSumRefreshSeq) {
+    renderPanel();
+  }
+}
+
 async function loadAggregatedObservedSeries(rows) {
   if (!rows.length) return [];
   if (rows.length === 1) return loadDistrictObservedSeries(rows[0]);
 
   if (rows.length > 300) {
     const totalCasos = rows.reduce((acc, r) => acc + Number(r._casos || 0), 0);
-    const seFull = activeSe || "SE 50-2026";
+    const seFull = activeSe || "SE 51-2026";
     const labelSe = seFull.replace("-2026", "");
     return [{ label: labelSe, se: seFull, value: totalCasos, active: true, aproximado: false }];
   }
@@ -734,7 +801,7 @@ function renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo) {
 
   const safeObs = Array.isArray(obs) && obs.length
     ? obs
-    : [{ label: "SE 50", value: 0, active: true }];
+    : [{ label: "SE 51", value: 0, active: true }];
 
   const validVals = safeObs
     .map(d => d.value)
@@ -1009,7 +1076,7 @@ async function renderDistrictProjectionPanel(openPanel = false) {
   const canUseHistBase = !(isAccumulated && scopedRows.length > 300) && activeObsPt != null;
   const baseSum = Math.round(canUseHistBase ? Number(activeObsPt.value) : dssBaseSum);
   const seBaseLabel = canUseHistBase
-    ? String(activeObsPt.se || activeSe || "SE 50-2026")
+    ? String(activeObsPt.se || activeSe || "SE 51-2026")
     : "sin período";
 
   const ratio = dssBaseSum > 0 && canUseHistBase ? baseSum / dssBaseSum : 1;
@@ -1441,13 +1508,13 @@ async function loadDistritos() {
   renderPanel();
 }
 
-function aggregateBy(rows, keyFn) {
+function aggregateBy(rows, keyFn, valueFn = (r) => r._casos) {
   const mapAcc = new Map();
   for (const r of rows) {
     const k = keyFn(r);
     if (!k) continue;
     const prev = mapAcc.get(k) || { key: k, casos: 0, colegios: 0, distritos: 0, geoOk: 0 };
-    prev.casos += r._casos;
+    prev.casos += Number(valueFn(r) || 0);
     prev.colegios += r._colegios;
     prev.distritos += 1;
     if (r._pctGeo >= 0.5) prev.geoOk += 1;
@@ -1473,30 +1540,38 @@ function renderPanel() {
   if (activeDep) scoped = scoped.filter(r => r._depCode === activeDep);
   if (drillProvincia) scoped = scoped.filter(r => r._prov === drillProvincia);
 
-  const totalCasos = scoped.reduce((acc, r) => acc + r._casos, 0);
+  // Hidrata en segundo plano el acumulado SE 26–51 para el ámbito activo (todo el Perú si no hay filtro)
+  hydrateRangeSumsForRows(scoped);
+
+  const getAcum26_51 = (r) => {
+    const cached = districtRangeSumCache.get(`${r.ubigeo}:${SE_RANGE_MIN}-${SE_RANGE_MAX}`);
+    return cached ? cached.sum : r._casos;
+  };
+
+  const totalCasos = scoped.reduce((acc, r) => acc + getAcum26_51(r), 0);
   const totalColegios = scoped.reduce((acc, r) => acc + r._colegios, 0);
   const totalProy = scoped.reduce((acc, r) => acc + Number(r.escenarios?.[escenario] || 0), 0);
   const geoOkCount = scoped.filter(r => r._pctGeo >= 0.5).length;
   const geoOkPct = scoped.length ? Math.round((geoOkCount / scoped.length) * 100) : 0;
 
   let nivel = "departamento";
-  let tituloGraf = "Casos por departamento (clic para abrir provincias)";
-  let items = aggregateBy(scoped, r => r._depCode);
+  let tituloGraf = `Acum. SE ${SE_RANGE_MIN}–${SE_RANGE_MAX} por departamento (clic para provincias)`;
+  let items = aggregateBy(scoped, r => r._depCode, getAcum26_51);
 
   if (activeDep && !drillProvincia) {
     nivel = "provincia";
-    tituloGraf = `Provincias de ${activeDep.replace(/_/g, " ")} (clic para distritos)`;
-    items = aggregateBy(scoped, r => r._prov);
+    tituloGraf = `Provincias de ${activeDep.replace(/_/g, " ")} · Acum. SE ${SE_RANGE_MIN}–${SE_RANGE_MAX} (clic para distritos)`;
+    items = aggregateBy(scoped, r => r._prov, getAcum26_51);
   } else if (drillProvincia) {
     nivel = "distrito";
-    tituloGraf = `Distritos de ${drillProvincia} — Proy. ${labelEscenario(escenario)}`;
+    tituloGraf = `Distritos de ${drillProvincia} · Acum. SE ${SE_RANGE_MIN}–${SE_RANGE_MAX} — Proy. ${labelEscenario(escenario)}`;
     items = scoped
       .slice()
-      .sort((a, b) => b._casos - a._casos)
+      .sort((a, b) => getAcum26_51(b) - getAcum26_51(a))
       .map(r => ({
         key: r._dist,
         ubigeo: r.ubigeo,
-        casos: r._casos,
+        casos: getAcum26_51(r),
         proy: Number(r.escenarios?.[escenario] || 0),
         pctGeo: r._pctGeo
       }));
@@ -1526,7 +1601,7 @@ function renderPanel() {
     </div>
 
     <div class="summary-strip">
-      <div class="kpi-box"><div class="lbl">Casos SE</div><div class="val">${totalCasos}</div></div>
+      <div class="kpi-box"><div class="lbl">Acum. ${SE_RANGE_MIN}–${SE_RANGE_MAX}</div><div class="val">${totalCasos}</div></div>
       <div class="kpi-box"><div class="lbl">Proy. 6s</div><div class="val">${totalProy}</div></div>
       <div class="kpi-box"><div class="lbl">Colegios</div><div class="val">${totalColegios}</div></div>
     </div>
