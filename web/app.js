@@ -133,6 +133,59 @@ function clearMapNotice() {
   document.getElementById("map-status-notice")?.remove();
 }
 
+function ensurePanelTooltip() {
+  let tip = document.getElementById("proj-hover-tooltip");
+  if (!tip) {
+    tip = document.createElement("div");
+    tip.id = "proj-hover-tooltip";
+    tip.style.position = "fixed";
+    tip.style.zIndex = "50";
+    tip.style.pointerEvents = "none";
+    tip.style.display = "none";
+    tip.style.background = "rgba(15, 23, 42, 0.94)";
+    tip.style.color = "#f8fafc";
+    tip.style.padding = "5px 8px";
+    tip.style.borderRadius = "6px";
+    tip.style.fontSize = "0.72rem";
+    tip.style.lineHeight = "1.25";
+    tip.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.2)";
+    tip.style.whiteSpace = "nowrap";
+    document.body.appendChild(tip);
+  }
+  return tip;
+}
+
+function bindSvgPointTooltips(containerEl) {
+  if (!containerEl) return;
+  const tip = ensurePanelTooltip();
+
+  const showTip = (e, target) => {
+    const text = target.getAttribute("data-tip");
+    if (!text) return;
+    tip.textContent = text;
+    tip.style.display = "block";
+    const offset = 12;
+    const maxX = window.innerWidth - tip.offsetWidth - 8;
+    const x = Math.min(maxX, Math.max(8, e.clientX + offset));
+    const y = Math.max(8, e.clientY - tip.offsetHeight - 8);
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+  };
+
+  containerEl.onpointermove = (e) => {
+    const target = e.target.closest("[data-tip]");
+    if (!target) {
+      tip.style.display = "none";
+      return;
+    }
+    showTip(e, target);
+  };
+
+  containerEl.onpointerleave = () => {
+    tip.style.display = "none";
+  };
+}
+
 function normDepa(val) {
   return String(val || "")
     .normalize("NFD")
@@ -220,13 +273,8 @@ function loadSenamhiAviso24hWms() {
   const layerId = "senamhi-aviso24h-wms";
 
   const wmsTiles = [
-    "https://idesep.senamhi.gob.pe/geoserver/g_prono_pp_24h/wms" +
-      "?service=WMS&version=1.1.1&request=GetMap" +
-      "&layers=g_prono_pp_24h:view_aviso24h" +
-      "&styles=" +
-      "&format=image/png" +
-      "&transparent=true" +
-      "&srs=EPSG:3857" +
+    "/api/senamhi/aviso24h/wms" +
+      "?srs=EPSG:3857" +
       "&width=256&height=256" +
       "&bbox={bbox-epsg-3857}"
   ];
@@ -421,6 +469,18 @@ function renderFenNinezSvg(acc, sexoKey = "total") {
     return `<polyline fill="none" stroke="${c}" stroke-width="2" points="${pts}" />`;
   }).join("");
 
+  const hoverPts = anos.map(ano => {
+    const c = colores[ano] || "#475569";
+    return Array.from(acc.get(ano).entries())
+      .sort((a, b) => a[0] - b[0])
+      .map(([sem, v]) => {
+        const val = Math.round(v[sexoKey] || 0);
+        const tipTxt = `${ano} · SE ${sem}: ${val}`;
+        return `<circle cx="${xAt(sem).toFixed(1)}" cy="${yAt(val).toFixed(1)}" r="5.5" fill="transparent" stroke="${c}" stroke-opacity="0" data-tip="${tipTxt}" style="cursor:crosshair;" />`;
+      })
+      .join("");
+  }).join("");
+
   const legend = anos.map(ano => {
     const c = colores[ano] || "#475569";
     return `<span style="display:inline-flex;align-items:center;gap:4px;font-size:0.7rem;color:#334155;"><span style="width:10px;height:3px;background:${c};display:inline-block;"></span>${ano}</span>`;
@@ -430,6 +490,7 @@ function renderFenNinezSvg(acc, sexoKey = "total") {
     <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;">
       ${yTicks}
       ${lines}
+      ${hoverPts}
       ${xTicks}
     </svg>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">${legend}</div>
@@ -449,6 +510,7 @@ async function renderFenNinezPanel() {
   );
 
   wrap.innerHTML = renderFenNinezSvg(acc, fenNinezSexo);
+  bindSvgPointTooltips(wrap);
 
   if (kpis) {
     let totF = 0, totM = 0, pico2023 = 0;
@@ -459,11 +521,11 @@ async function renderFenNinezPanel() {
         if (ano === "2023") pico2023 = Math.max(pico2023, v[fenNinezSexo] || 0);
       }
     }
-    const tot = totF + totM;
+    const tot = Math.round(totF + totM);
     kpis.innerHTML = `
       <div class="proj-pill"><span>Total 0–11a</span><strong>${tot}</strong></div>
-      <div class="proj-pill"><span>Pico 2023</span><strong>${pico2023 || "—"}</strong></div>
-      <div class="proj-pill"><span>F / M</span><strong>${totF} / ${totM}</strong></div>
+      <div class="proj-pill"><span>Pico 2023</span><strong>${pico2023 ? Math.round(pico2023) : "—"}</strong></div>
+      <div class="proj-pill"><span>F / M</span><strong>${Math.round(totF)} / ${Math.round(totM)}</strong></div>
     `;
   }
 }
@@ -522,6 +584,8 @@ function ensureRightProjectionPanel() {
 
   document.getElementById("proj-close-btn").onclick = () => {
     panel.classList.add("collapsed");
+    const tip = document.getElementById("proj-hover-tooltip");
+    if (tip) tip.style.display = "none";
   };
 
   document.getElementById("proj-dep-select").onchange = async (e) => {
@@ -666,7 +730,7 @@ async function loadDistrictObservedSeries(row) {
     return validas.map(s => ({
       label: String(s.se || "").replace("-2026", ""),
       se: s.se,
-      value: s.casos,
+      value: Math.round(s.casos),
       active: s.se === targetSe,
       aproximado: Boolean(s.aproximado)
     }));
@@ -679,7 +743,7 @@ async function loadDistrictObservedSeries(row) {
   return cortes.map((c, idx) => ({
     label: String(c.se || "").replace("-2026", ""),
     se: c.se,
-    value: idx === cortes.length - 1 ? Number(row._casos || 0) : null,
+    value: idx === cortes.length - 1 ? Math.round(Number(row._casos || 0)) : null,
     active: c.se === targetSe,
     aproximado: false
   }));
@@ -702,7 +766,7 @@ async function getDistrictSeRangeSum(row, seMin = SE_RANGE_MIN, seMax = SE_RANGE
     const seNum = parseSeNumber(pt.se || pt.label);
     if (seNum == null || seNum < seMin || seNum > seMax) continue;
     if (typeof pt.value === "number" && Number.isFinite(pt.value)) {
-      sum += pt.value;
+      sum += Math.round(pt.value);
       count += 1;
       minFound = minFound == null ? seNum : Math.min(minFound, seNum);
       maxFound = maxFound == null ? seNum : Math.max(maxFound, seNum);
@@ -710,7 +774,7 @@ async function getDistrictSeRangeSum(row, seMin = SE_RANGE_MIN, seMax = SE_RANGE
   }
 
   const result = {
-    sum: count > 0 ? sum : Number(row._casos || 0),
+    sum: Math.round(count > 0 ? sum : Number(row._casos || 0)),
     count,
     seMin: minFound,
     seMax: maxFound,
@@ -738,19 +802,19 @@ async function hydrateRangeSumsForRows(rows) {
   for (let i = 0; i < missing.length; i += batchSize) {
     if (seq !== rangeSumRefreshSeq) return;
     await Promise.all(missing.slice(i, i + batchSize).map(r => getDistrictSeRangeSum(r)));
+
+    if (seq === rangeSumRefreshSeq) {
+      renderPanel();
+    }
   }
 
   // Actualiza el acumulado departamental en caché cuando se hidrata un departamento completo
   if (selectedDepartamento !== "ALL" && !drillProvincia) {
     const depSum = rows.reduce((acc, r) => {
       const cached = districtRangeSumCache.get(`${r.ubigeo}:${SE_RANGE_MIN}-${SE_RANGE_MAX}`);
-      return acc + (cached ? cached.sum : r._casos);
+      return acc + Math.round(cached ? cached.sum : Number(r._casos || 0));
     }, 0);
-    deptRangeSumCache.set(`${selectedDepartamento}:${SE_RANGE_MIN}-${SE_RANGE_MAX}`, depSum);
-  }
-
-  if (seq === rangeSumRefreshSeq) {
-    renderPanel();
+    deptRangeSumCache.set(`${selectedDepartamento}:${SE_RANGE_MIN}-${SE_RANGE_MAX}`, Math.round(depSum));
   }
 }
 
@@ -759,7 +823,7 @@ async function loadAggregatedObservedSeries(rows) {
   if (rows.length === 1) return loadDistrictObservedSeries(rows[0]);
 
   if (rows.length > 300) {
-    const totalCasos = rows.reduce((acc, r) => acc + Number(r._casos || 0), 0);
+    const totalCasos = Math.round(rows.reduce((acc, r) => acc + Number(r._casos || 0), 0));
     const seFull = activeSe || "SE 51-2026";
     const labelSe = seFull.replace("-2026", "");
     return [{ label: labelSe, se: seFull, value: totalCasos, active: true, aproximado: false }];
@@ -790,7 +854,7 @@ async function loadAggregatedObservedSeries(rows) {
       }
       const cur = accByLabel.get(pt.label);
       if (typeof pt.value === "number" && Number.isFinite(pt.value)) {
-        cur.value += pt.value;
+        cur.value += Math.round(pt.value);
         cur.hasValue = true;
       }
       if (pt.active) cur.active = true;
@@ -799,7 +863,7 @@ async function loadAggregatedObservedSeries(rows) {
 
   return order.map(label => {
     const cur = accByLabel.get(label);
-    return { label, se: cur.se, value: cur.hasValue ? cur.value : null, active: cur.active };
+    return { label, se: cur.se, value: cur.hasValue ? Math.round(cur.value) : null, active: cur.active };
   });
 }
 
@@ -851,7 +915,14 @@ function renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo) {
 
   const pointsSvg = segments
     .flat()
-    .map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="#0f172a" />`)
+    .map(p => {
+      const label = safeObs[p.idx]?.se || safeObs[p.idx]?.label || `SE ${p.idx + 1}`;
+      const tipTxt = `${label}: ${Math.round(p.value)} casos`;
+      return `
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="#0f172a" />
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="transparent" data-tip="${tipTxt}" style="cursor:crosshair;" />
+      `;
+    })
     .join("");
 
   const activePoint = segments.flat().find(p => p.active);
@@ -911,9 +982,9 @@ function renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo) {
       ${polylinesSvg}
       ${pointsSvg}
       ${activeRingSvg}
-      <circle cx="${projX.toFixed(1)}" cy="${yMalo.toFixed(1)}" r="3.5" fill="#dc2626" />
-      <circle cx="${projX.toFixed(1)}" cy="${yReg.toFixed(1)}" r="4" fill="#2563eb" />
-      <circle cx="${projX.toFixed(1)}" cy="${yBueno.toFixed(1)}" r="3.5" fill="#16a34a" />
+      <circle cx="${projX.toFixed(1)}" cy="${yMalo.toFixed(1)}" r="5" fill="#dc2626" data-tip="Superior (Malo) +6s: ${Math.round(malo6)}" style="cursor:crosshair;" />
+      <circle cx="${projX.toFixed(1)}" cy="${yReg.toFixed(1)}" r="5.5" fill="#2563eb" data-tip="Central (Regular) +6s: ${Math.round(regular6)}" style="cursor:crosshair;" />
+      <circle cx="${projX.toFixed(1)}" cy="${yBueno.toFixed(1)}" r="5" fill="#16a34a" data-tip="Inferior (Bueno) +6s: ${Math.round(bueno6)}" style="cursor:crosshair;" />
       ${xLabels}
       <text x="${projX.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeColor}">+6s</text>
     </svg>
@@ -1095,9 +1166,9 @@ async function renderDistrictProjectionPanel(openPanel = false) {
 
   const ratio = dssBaseSum > 0 && canUseHistBase ? baseSum / dssBaseSum : 1;
   const useRatio = ratio > 1.15 || ratio < 0.85;
-  const bueno6 = useRatio ? Math.round(rawBueno6 * ratio) : rawBueno6;
-  const regular6 = useRatio ? Math.round(rawRegular6 * ratio) : rawRegular6;
-  const malo6 = useRatio ? Math.round(rawMalo6 * ratio) : rawMalo6;
+  const bueno6 = Math.round(useRatio ? rawBueno6 * ratio : rawBueno6);
+  const regular6 = Math.round(useRatio ? rawRegular6 * ratio : rawRegular6);
+  const malo6 = Math.round(useRatio ? rawMalo6 * ratio : rawMalo6);
 
   if (isAccumulated) {
     const tituloScope = drillProvincia
@@ -1117,7 +1188,9 @@ async function renderDistrictProjectionPanel(openPanel = false) {
       `${row._prov} — ${row._depCode.replace(/_/g, " ")} · Base ${seBaseLabel}: ${baseSum} casos`;
   }
 
-  document.getElementById("proj-chart-wrap").innerHTML = renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo);
+  const projChartWrap = document.getElementById("proj-chart-wrap");
+  projChartWrap.innerHTML = renderFanSvg(obs, bueno6, regular6, malo6, escenarioActivo);
+  bindSvgPointTooltips(projChartWrap);
 
   document.getElementById("proj-kpis").innerHTML = `
     <div class="proj-pill"><span>Superior (Malo)</span><strong>${malo6}</strong></div>
@@ -1528,7 +1601,7 @@ function aggregateBy(rows, keyFn, valueFn = (r) => r._casos) {
     const k = keyFn(r);
     if (!k) continue;
     const prev = mapAcc.get(k) || { key: k, casos: 0, colegios: 0, distritos: 0, geoOk: 0 };
-    prev.casos += Number(valueFn(r) || 0);
+    prev.casos += Math.round(Number(valueFn(r) || 0));
     prev.colegios += r._colegios;
     prev.distritos += 1;
     if (r._pctGeo >= 0.5) prev.geoOk += 1;
@@ -1559,12 +1632,12 @@ function renderPanel() {
 
   const getAcum26_51 = (r) => {
     const cached = districtRangeSumCache.get(`${r.ubigeo}:${SE_RANGE_MIN}-${SE_RANGE_MAX}`);
-    return cached ? cached.sum : r._casos;
+    return Math.round(cached ? cached.sum : Number(r._casos || 0));
   };
 
-  const totalCasos = scoped.reduce((acc, r) => acc + getAcum26_51(r), 0);
+  const totalCasos = Math.round(scoped.reduce((acc, r) => acc + getAcum26_51(r), 0));
   const totalColegios = scoped.reduce((acc, r) => acc + r._colegios, 0);
-  const totalProy = scoped.reduce((acc, r) => acc + Number(r.escenarios?.[escenario] || 0), 0);
+  const totalProy = Math.round(scoped.reduce((acc, r) => acc + Number(r.escenarios?.[escenario] || 0), 0));
   const geoOkCount = scoped.filter(r => r._pctGeo >= 0.5).length;
   const geoOkPct = scoped.length ? Math.round((geoOkCount / scoped.length) * 100) : 0;
 
@@ -1586,14 +1659,15 @@ function renderPanel() {
         key: r._dist,
         ubigeo: r.ubigeo,
         casos: getAcum26_51(r),
-        proy: Number(r.escenarios?.[escenario] || 0),
+        proy: Math.round(Number(r.escenarios?.[escenario] || 0)),
         pctGeo: r._pctGeo
       }));
   }
 
   const maxVal = Math.max(1, ...items.map(i => i.casos));
   const barsHtml = items.slice(0, 12).map(it => {
-    const pct = Math.max(2, Math.round((it.casos / maxVal) * 100));
+    const casosInt = Math.round(it.casos);
+    const pct = Math.max(2, Math.round((casosInt / maxVal) * 100));
     const leafClass = nivel === "distrito" ? "leaf" : "";
     const extra = nivel === "distrito"
       ? ` title="Proy: ${it.proy} · Geo: ${Math.round(it.pctGeo * 100)}%"`
@@ -1602,7 +1676,7 @@ function renderPanel() {
       <div class="bar-row ${leafClass}"${extra}>
         <div class="bar-label" title="${it.key}">${it.key.replace(/_/g, " ")}</div>
         <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-        <div class="bar-val">${it.casos}</div>
+        <div class="bar-val">${casosInt}</div>
       </div>
     `;
   }).join("");
@@ -1945,6 +2019,7 @@ async function hydrateDashboard() {
     cargarScreeningEcmwf(selectedDepartamento)
   ]);
   await initTimelineControl();
+  await hydrateRangeSumsForRows(getEnrichedDistritos());
   await renderDistrictProjectionPanel(true);
   map.resize();
 }
@@ -1955,7 +2030,11 @@ map.on("error", (e) => {
 
   if (msg.toLowerCase().includes("webgl")) {
     showMapNotice("WebGL no disponible; revisa aceleración por hardware.");
-  } else if (msg.includes("idesep.senamhi.gob.pe") || msg.includes("view_aviso24h")) {
+  } else if (
+    msg.includes("idesep.senamhi.gob.pe") ||
+    msg.includes("view_aviso24h") ||
+    msg.includes("/api/senamhi/aviso24h/wms")
+  ) {
     setSenamhiAviso24hVisibility(false);
     showMapNotice("WMS SENAMHI 24h no disponible; se mantuvo el resto del mapa.");
   } else if (styleFallbackStage === 0 && msg.includes("tile.openstreetmap.org")) {
