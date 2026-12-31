@@ -99,6 +99,7 @@ const districtHistoryCache = new Map();
 const SE_RANGE_MIN = 26;
 const SE_RANGE_MAX = 51;
 const districtRangeSumCache = new Map();
+const deptRangeSumCache = new Map();
 let rangeSumRefreshSeq = 0;
 
 // Caché liviana del histórico infantil FEN/Yaku (35.1 KB)
@@ -721,18 +722,31 @@ async function getDistrictSeRangeSum(row, seMin = SE_RANGE_MIN, seMax = SE_RANGE
 
 async function hydrateRangeSumsForRows(rows) {
   const seq = ++rangeSumRefreshSeq;
-  // Evita saturar Render con cientos de requests simultáneos en vista nacional
-  if (!rows.length || rows.length > 350) return;
+  if (!rows.length) return;
 
-  const missing = rows.filter(
+  // En vista nacional (ALL), prioriza los distritos con mayor peso para hidratar rápido sin saturar Render
+  const orderedRows = rows.length > 400
+    ? [...rows].sort((a, b) => Number(b._casos || 0) - Number(a._casos || 0)).slice(0, 300)
+    : rows;
+
+  const missing = orderedRows.filter(
     r => !districtRangeSumCache.has(`${r.ubigeo}:${SE_RANGE_MIN}-${SE_RANGE_MAX}`)
   );
   if (!missing.length) return;
 
-  const batchSize = 20;
+  const batchSize = 25;
   for (let i = 0; i < missing.length; i += batchSize) {
     if (seq !== rangeSumRefreshSeq) return;
     await Promise.all(missing.slice(i, i + batchSize).map(r => getDistrictSeRangeSum(r)));
+  }
+
+  // Actualiza el acumulado departamental en caché cuando se hidrata un departamento completo
+  if (selectedDepartamento !== "ALL" && !drillProvincia) {
+    const depSum = rows.reduce((acc, r) => {
+      const cached = districtRangeSumCache.get(`${r.ubigeo}:${SE_RANGE_MIN}-${SE_RANGE_MAX}`);
+      return acc + (cached ? cached.sum : r._casos);
+    }, 0);
+    deptRangeSumCache.set(`${selectedDepartamento}:${SE_RANGE_MIN}-${SE_RANGE_MAX}`, depSum);
   }
 
   if (seq === rangeSumRefreshSeq) {
